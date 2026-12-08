@@ -136,7 +136,7 @@ dialog .row{justify-content:flex-end;margin-top:18px}
 
 <div id="v-app" hidden>
   <header class="top"><b>Gestione</b>
-    <div class="tabs"><button class="btn sm" data-tab="projects" aria-pressed="true">Progetti</button><button class="btn sm" data-tab="settings" aria-pressed="false">Impostazioni</button></div>
+    <div class="tabs"><button class="btn sm" data-tab="projects" aria-pressed="true">Progetti</button><button class="btn sm" data-tab="insp" aria-pressed="false">Ispirazioni</button><button class="btn sm" data-tab="settings" aria-pressed="false">Impostazioni</button></div>
     <a class="btn sm" href="../index.html" target="_blank" rel="noopener">Vedi il sito ↗</a><button class="btn sm" id="lock">Blocca</button>
   </header>
   <main>
@@ -144,6 +144,11 @@ dialog .row{justify-content:flex-end;margin-top:18px}
       <div class="bar"><button class="btn pri" id="new">Nuovo progetto</button><button class="btn" id="del-demo" hidden>Elimina gli esempi</button><span class="mono dim sp" id="where"></span></div>
       <ul class="pl" id="plist"></ul>
       <p class="dim" id="pempty" hidden style="margin-top:20px">Nessun progetto. Creane uno con «Nuovo progetto».</p>
+    </div>
+    <div id="t-insp" hidden>
+      <p class="dim" style="font-size:14px">Libri, film, album, artisti e tutto ciò che ti ispira: sul sito formano il nucleo dentro il punto centrale. Sono sempre pubbliche.</p>
+      <div class="bar"><button class="btn pri" id="inew">Nuova ispirazione</button><button class="btn" id="idel-demo" hidden>Elimina gli esempi</button></div>
+      <ul class="pl" id="ilist"></ul><p class="dim" id="iempty" hidden style="margin-top:20px">Nessuna ispirazione.</p>
     </div>
     <div id="t-editor" hidden></div>
     <div id="t-settings" hidden></div>
@@ -248,7 +253,7 @@ async function pickDir(){if(!window.showDirectoryPicker)throw new Error('Questo 
   await idbSet('dir',d).catch(()=>{});return d}
 
 /* ---------- stato ---------- */
-let VAULT=null,DK=null,DKRAW=null,CFG=null,store=null,vaultDirty=false,DB={settings:{},list:[]},ED=null,pendingCode=null;
+let VAULT=null,DK=null,DKRAW=null,CFG=null,store=null,vaultDirty=false,DB={settings:{},list:[],insp:[]},ED=null,pendingCode=null;
 const URLC={};const ROOT='../';
 const res=p=>!p?'':/^(https?:|blob:|data:)/.test(p)?p:(URLC[p]||ROOT+p);
 const vaultText=()=>'window.__VAULT__='+JSON.stringify(VAULT)+';\n';
@@ -276,7 +281,7 @@ async function route(){
   try{const d=await idbGet('dir');if(d&&await d.queryPermission({mode:'readwrite'})==='granted'&&await validDir(d)){store=new LocalStore(d);return enter()}}catch(e){}
   show('v-folder')}
 async function enter(){busy('Carico i progetti…');
-  try{if(vaultDirty)await writeVault();await loadDB();renderList();renderSettings();$('#where').textContent=store.label();show('v-app')}
+  try{if(vaultDirty)await writeVault();await loadDB();renderList();renderInsp();renderSettings();$('#where').textContent=store.label();show('v-app')}
   catch(e){busy('');if(store.kind==='github'){err('e-gh',e.message);$('#gh-back').hidden=true;show('v-github')}else{err('e-folder',e.message);show('v-folder')}return}
   busy('')}
 
@@ -336,10 +341,10 @@ async function loadDB(){
   if(dt){try{drafts=JSON.parse(dec.decode(await unseal(DK,JSON.parse(dt))))}catch(e){toast('Le bozze esistenti non sono leggibili con questa chiave.')}}
   const list=(site.projects||[]).map(p=>({...p,status:'public'}));
   drafts.sort((a,b)=>a.pos-b.pos).forEach(d=>{const{pos,...r}=d;list.splice(Math.min(pos??list.length,list.length),0,{...r,status:'draft'})});
-  DB={settings:site.settings||{},list};$('#v-app').dataset.ready=1}
+  DB={settings:site.settings||{},list,insp:site.inspirations||[]};$('#v-app').dataset.ready=1}
 async function saveDB(msg){const pub=[],dr=[];
   DB.list.forEach((p,i)=>{if(p.status==='public')pub.push(clean(p));else dr.push({...clean(p),pos:i})});
-  const site={version:1,updated:new Date().toISOString(),settings:DB.settings,projects:pub};
+  const site={version:1,updated:new Date().toISOString(),settings:DB.settings,projects:pub,inspirations:DB.insp.map(clean)};
   await store.write('data/projects.js','window.SITE='+JSON.stringify(site,null,1)+';\n',msg||'Aggiorna progetti');
   await store.write('data/drafts.enc.json',JSON.stringify(await seal(DK,enc.encode(JSON.stringify(dr)))),msg||'Aggiorna bozze')}
 function parseEmbed(raw){let s=String(raw).trim();const m0=s.match(/src=["']([^"']+)["']/);if(m0)s=m0[1];s=s.replace(/&amp;/g,'&');
@@ -373,7 +378,7 @@ $('#del-demo').onclick=async()=>{const n=DB.list.filter(p=>p.demo).length;if(!aw
   DB.list=DB.list.filter(p=>!p.demo);renderList();if(await guard('Elimino…',()=>saveDB('Elimina esempi')))toast('Esempi eliminati')};
 $('#new').onclick=()=>openEditor(null);
 $$('.tabs button').forEach(b=>b.onclick=()=>tab(b.dataset.tab));
-function tab(t){ED=null;$$('.tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tab===t));$('#t-projects').hidden=t!=='projects';$('#t-settings').hidden=t!=='settings';$('#t-editor').hidden=true;scrollTo(0,0)}
+function tab(t){ED=null;$$('.tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tab===t));$('#t-projects').hidden=t!=='projects';$('#t-insp').hidden=t!=='insp';$('#t-settings').hidden=t!=='settings';$('#t-editor').hidden=true;scrollTo(0,0)}
 
 /* ---------- immagini e video ---------- */
 const slug=(name,fb)=>((name||'').replace(/\.[^.]+$/,'').toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40)||fb||'file')+'-'+b64(rnd(3)).replace(/[^a-zA-Z0-9]/g,'x').toLowerCase();
@@ -474,6 +479,40 @@ async function saveProject(){err('e-err','');const p=ED;
     for(const t of new Set(p._trash)){const used=JSON.stringify(c).includes(JSON.stringify(t));if(!used)await store.remove(t).catch(()=>{})}
     busy('');toast(p.status==='public'?'Salvato e pubblico':'Bozza salvata');tab('projects');renderList()}
   catch(e){busy('');console.error(e);err('e-err',e.message||String(e));const b=$('#e-save');if(b)b.disabled=false}}
+
+/* ---------- ispirazioni ---------- */
+const iThumb=x=>x._url||(x.img&&res(x.img.set?x.img.set[0].src:x.img.src))||'';
+function renderInsp(){const L=DB.insp;$('#iempty').hidden=L.length>0;$('#idel-demo').hidden=!L.some(x=>x.demo);
+  $('#ilist').innerHTML=L.map((x,i)=>`<li>${thumb(iThumb(x))}<div><div class="tt">${esc(x.t||'Senza titolo')}</div><div class="ss">${x.demo?'<span class="tag">Esempio</span>':''}${esc([x.a,x.k,x.y].filter(Boolean).join(' · '))}</div></div>
+    <div class="acts" data-i="${i}"><button class="btn sm" data-a="edit">Modifica</button><button class="btn sm ic" data-a="up" aria-label="Sposta su" ${i?'':'disabled'}>↑</button><button class="btn sm ic" data-a="down" aria-label="Sposta giù" ${i<L.length-1?'':'disabled'}>↓</button><button class="btn sm ic dng" data-a="del" aria-label="Elimina">✕</button></div></li>`).join('')}
+$('#ilist').onclick=async e=>{const b=e.target.closest('[data-a]');if(!b)return;const i=+b.parentNode.dataset.i,x=DB.insp[i],a=b.dataset.a;
+  if(a==='edit')return openIEditor(x);
+  if(a==='up'||a==='down'){const j=i+(a==='up'?-1:1);[DB.insp[i],DB.insp[j]]=[DB.insp[j],DB.insp[i]];renderInsp();await guard('Salvo…',()=>saveDB('Riordina ispirazioni'))}
+  if(a==='del'){if(!await ask(`Eliminare «${x.t}»?`,'Elimina'))return;DB.insp.splice(i,1);renderInsp();if(await guard('Elimino…',async()=>{await saveDB('Elimina ispirazione: '+x.t);await store.removeDir('media/insp/'+x.id)}))toast('Eliminata')}};
+$('#idel-demo').onclick=async()=>{if(!await ask('Eliminare le ispirazioni di esempio?','Elimina'))return;DB.insp=DB.insp.filter(x=>!x.demo);renderInsp();if(await guard('Elimino…',()=>saveDB('Elimina ispirazioni di esempio')))toast('Esempi eliminati')};
+$('#inew').onclick=()=>openIEditor(null);
+function openIEditor(x){const n=!x;ED=x?JSON.parse(JSON.stringify(x)):{id:'i'+b64(rnd(6)).replace(/[^a-zA-Z0-9]/g,'x').toLowerCase(),t:''};ED._trash=[];
+  $('#t-insp').hidden=true;const E=$('#t-editor');E.hidden=false;
+  const F=(k,l,t)=>`<div class="f"><label for="ie-${k}">${l}</label><input type="${t||'text'}" id="ie-${k}" data-k="${k}" value="${esc(ED[k])}" autocomplete="off"></div>`;
+  E.innerHTML=`<div class="bar"><button class="btn sm" id="ie-back">← Ispirazioni</button></div><h1>${n?'Nuova ispirazione':'Modifica ispirazione'}</h1><div style="height:18px"></div>
+   ${F('t','Titolo')}<div class="row">${F('a','Autore, artista o regista')}${F('k','Tipo (Libro, Film, Album, Artista…)')}${F('y','Anno','number')}</div>
+   <div class="f"><label for="ie-n">Perché ti ispira (facoltativo) — i link si scrivono [testo](https://indirizzo)</label><textarea id="ie-n" data-k="n">${esc(ED.n)}</textarea></div>
+   ${F('url','Link (facoltativo)','url')}
+   <div class="box"><h2>Immagine</h2><p class="dim" style="font-size:14px">Copertina, locandina o foto, in qualsiasi formato: il riquadro sul sito prende le sue proporzioni. Senza immagine compare un riquadro con il tipo.</p>
+     <div class="slot" id="ie-img"></div><input type="file" id="ie-file" accept="image/*" hidden></div>
+   <p class="err" id="ie-err" hidden></p><div class="sticky"><button class="btn pri" id="ie-save">Salva</button><button class="btn" id="ie-cancel">Annulla</button></div>`;
+  E.oninput=e=>{const k=e.target.dataset&&e.target.dataset.k;if(k)ED[k]=e.target.value};
+  $('#ie-back').onclick=$('#ie-cancel').onclick=()=>{tab('insp');renderInsp()};
+  const slot=()=>{const u=iThumb(ED);$('#ie-img').innerHTML=(u?thumb(u):'<span class="th">nessuna</span>')+`<button class="btn sm" data-s="pick">${u?'Sostituisci':'Carica'}</button>${u?'<button class="btn sm" data-s="rm">Rimuovi</button>':''}`};
+  $('#ie-img').onclick=e=>{const a=e.target.dataset.s;if(a==='pick')$('#ie-file').click();if(a==='rm'){ED._trash.push(...filesOf(ED.img));ED.img=null;ED._file=ED._url=null;slot()}};
+  $('#ie-file').onchange=e=>{const f=e.target.files[0];if(!f)return;ED._trash.push(...filesOf(ED.img));ED.img=null;ED._file=f;ED._url=URL.createObjectURL(f);e.target.value='';slot()};
+  $('#ie-save').onclick=async()=>{err('ie-err','');if(!String(ED.t||'').trim())return err('ie-err','Manca il titolo.');if(ED.url&&!/^https?:\/\//.test(ED.url))return err('ie-err','Il link deve iniziare con https://');
+    $('#ie-save').disabled=true;try{
+      if(ED._file){ED.img=await procImage(ED._file,'media/insp/'+ED.id,slug(ED._file.name,'img'));ED._file=null}
+      if(ED.y)ED.y=+ED.y||ED.y;delete ED.demo;const c=clean(ED),i=DB.insp.findIndex(v=>v.id===ED.id);if(i<0)DB.insp.unshift(c);else DB.insp[i]=c;
+      busy('Salvo…');await saveDB((n?'Nuova ispirazione: ':'Aggiorna ispirazione: ')+ED.t);for(const t of new Set(ED._trash))await store.remove(t).catch(()=>{});
+      busy('');toast('Ispirazione salvata');tab('insp');renderInsp()}catch(x){busy('');err('ie-err',x.message||String(x));$('#ie-save').disabled=false}};
+  slot();scrollTo(0,0);$('#ie-t').focus()}
 
 /* ---------- impostazioni ---------- */
 function renderSettings(){const S=DB.settings,T=$('#t-settings');

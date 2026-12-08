@@ -1,6 +1,6 @@
 window.SITE={
  "version": 1,
- "updated": "2026-12-08T17:53:07.302Z",
+ "updated": "2026-12-08T20:58:25.588Z",
  "settings": {
   "name": "Gianluca Schiralli",
   "role": "VFX Artist / Designer",
@@ -306,6 +306,104 @@ window.SITE={
    "id": "old-the-college-dropout",
    "slug": "the-college-dropout",
    "h": 75
+  }
+ ],
+ "inspirations": [
+  {
+   "id": "i-college-dropout",
+   "t": "The College Dropout",
+   "a": "Kanye West",
+   "k": "Album",
+   "y": 2004,
+   "n": "Un disco sul cercare la propria strada. Ne ho rifatto la copertina in 3D, da zero."
+  },
+  {
+   "id": "i-find-a-way",
+   "t": "Find a Way",
+   "a": "A Tribe Called Quest",
+   "k": "Brano",
+   "y": 1998,
+   "n": "Uno dei miei primi progetti personali è nato da questo pezzo."
+  },
+  {
+   "id": "demo-i1",
+   "demo": true,
+   "t": "Titolo del film",
+   "a": "Regista",
+   "k": "Film",
+   "n": "Esempio: sostituiscilo o eliminalo dalla gestione."
+  },
+  {
+   "id": "demo-i2",
+   "demo": true,
+   "t": "Titolo del libro",
+   "a": "Autore",
+   "k": "Libro",
+   "n": "Esempio: sostituiscilo o eliminalo dalla gestione."
+  },
+  {
+   "id": "demo-i3",
+   "demo": true,
+   "t": "Titolo dell'album",
+   "a": "Artista",
+   "k": "Album",
+   "n": "Esempio: sostituiscilo o eliminalo dalla gestione."
+  },
+  {
+   "id": "demo-i4",
+   "demo": true,
+   "t": "Nome dell'artista",
+   "a": "Arte visiva",
+   "k": "Artista",
+   "n": "Esempio: sostituiscilo o eliminalo dalla gestione."
+  },
+  {
+   "id": "demo-i5",
+   "demo": true,
+   "t": "Serie fotografica",
+   "a": "Fotografo",
+   "k": "Fotografia",
+   "n": "Esempio: sostituiscilo o eliminalo dalla gestione."
+  },
+  {
+   "id": "demo-i6",
+   "demo": true,
+   "t": "Titolo del gioco",
+   "a": "Studio",
+   "k": "Videogioco",
+   "n": "Esempio: sostituiscilo o eliminalo dalla gestione."
+  },
+  {
+   "id": "demo-i7",
+   "demo": true,
+   "t": "Un altro film",
+   "a": "Regista",
+   "k": "Film",
+   "n": "Esempio: sostituiscilo o eliminalo dalla gestione."
+  },
+  {
+   "id": "demo-i8",
+   "demo": true,
+   "t": "Un altro libro",
+   "a": "Autore",
+   "k": "Libro",
+   "n": "Esempio: sostituiscilo o eliminalo dalla gestione."
+  },
+  {
+   "id": "demo-i9",
+   "demo": true,
+   "t": "Un altro album",
+   "a": "Artista",
+   "k": "Album",
+   "n": "Esempio: sostituiscilo o eliminalo dalla gestione."
+  },
+  {
+   "id": "demo-i10",
+   "demo": true,
+   "t": "Un luogo",
+   "a": "Città",
+   "k": "Luogo",
+   "n": "Esempio: sostituiscilo o eliminalo dalla gestione."
   }
  ]
 };
