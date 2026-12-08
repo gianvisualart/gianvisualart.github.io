@@ -1,17 +1,17 @@
 window.SITE={
  "version": 1,
- "updated": "2026-12-08T20:58:25.588Z",
+ "updated": "2026-12-08T23:09:01.524Z",
  "settings": {
   "name": "Gianluca Schiralli",
   "role": "VFX Artist / Designer",
   "email": "gianvisualart@gmail.com",
-  "instagram": "https://www.instagram.com/gianvisualart/"
+  "instagram": "https://www.instagram.com/gianvisual/"
  },
  "projects": [
   {
    "t": "FIFA World Cup Hospitality",
-   "c": "Official ADV",
-   "k": "Spot",
+   "c": "Official ad",
+   "k": "Commercial",
    "ru": "CG Generalist",
    "s": "63FX",
    "y": 2025,
@@ -23,7 +23,7 @@ window.SITE={
     }
    ],
    "ig": "https://www.instagram.com/p/DYwwchHsWxj/",
-   "d": "Campagna ufficiale FIFA World Cup Hospitality. VFX di 63FX: modellazione, simulazione di folla, texturing, compositing e match move. Ho lavorato come CG Generalist.",
+   "d": "Official FIFA World Cup Hospitality campaign. VFX by 63FX: modeling, crowd simulation, texturing, compositing and match move. I worked as CG Generalist.",
    "id": "old-fifa-world-cup-hospitality",
    "slug": "fifa-world-cup-hospitality",
    "h": 0
@@ -31,7 +31,7 @@ window.SITE={
   {
    "t": "Dr. Bombay x Deel",
    "c": "Campaign",
-   "k": "Spot",
+   "k": "Commercial",
    "ru": "Lead CG Artist",
    "s": "63FX",
    "y": 2025,
@@ -42,7 +42,7 @@ window.SITE={
      "ar": "16/9"
     }
    ],
-   "d": "Campagna Dr. Bombay x Deel con VFX di 63FX. Lead CG Artist; compositing di Giovanni De Luca, screen replacement e roto di Gennaro Prisco e Tanver Ahammed Akash.",
+   "d": "Dr. Bombay x Deel campaign with VFX by 63FX. Lead CG Artist; compositing by Giovanni De Luca, screen replacement and roto by Gennaro Prisco and Tanver Ahammed Akash.",
    "id": "old-dr-bombay-x-deel",
    "slug": "dr-bombay-x-deel",
    "h": 53
@@ -50,7 +50,7 @@ window.SITE={
   {
    "t": "Crown",
    "c": "EXO · SM Entertainment",
-   "k": "Videoclip",
+   "k": "Music Video",
    "ru": "CGI · Crown Scene",
    "s": "63FX",
    "y": 2025,
@@ -61,7 +61,7 @@ window.SITE={
     }
    ],
    "ig": "https://www.instagram.com/p/DTvbTeKDXvg/",
-   "d": "Video ufficiale di «Crown» degli EXO, prodotto da SL8 per SM Entertainment. Con Giovanni De Luca per 63FX ho realizzato la scena della corona.",
+   "d": "Official music video for EXO’s “Crown”, produced by SL8 for SM Entertainment. With Giovanni De Luca at 63FX I created the crown scene.",
    "id": "old-crown",
    "slug": "crown",
    "h": 106
@@ -69,7 +69,7 @@ window.SITE={
   {
    "t": "PUNG!",
    "c": "MADEIN",
-   "k": "Videoclip",
+   "k": "Music Video",
    "ru": "CG Lighting",
    "s": "63FX",
    "y": 2025,
@@ -80,7 +80,7 @@ window.SITE={
     }
    ],
    "ig": "https://www.instagram.com/reel/DVdfUZXgcue/",
-   "d": "Video ufficiale di «PUNG!» delle MADEIN. Post produzione 815POST; per 63FX mi sono occupato di illuminazione e GI.",
+   "d": "Official music video for MADEIN’s “PUNG!”. Post production by 815POST; at 63FX I handled lighting and GI.",
    "id": "old-pung",
    "slug": "pung",
    "h": 159
@@ -88,7 +88,7 @@ window.SITE={
   {
    "t": "HomeRUN",
    "c": "Nowz",
-   "k": "Videoclip",
+   "k": "Music Video",
    "ru": "Lighting",
    "s": "63FX",
    "y": 2025,
@@ -98,7 +98,7 @@ window.SITE={
      "id": "7f8P8eg7Olw"
     }
    ],
-   "d": "Video ufficiale di «HomeRUN» di Nowz. Nel team 3D guidato da 6iod3 ho curato il lighting.",
+   "d": "Official music video for Nowz’s “HomeRUN”. Lighting, within the 3D team led by 6iod3.",
    "id": "old-homerun",
    "slug": "homerun",
    "h": 212
@@ -106,7 +106,7 @@ window.SITE={
   {
    "t": "Going Professional",
    "c": "Kai Cenat",
-   "k": "Videoclip",
+   "k": "Music Video",
    "ru": "Graffiti Design",
    "s": "Shortcut Creatives",
    "y": 2024,
@@ -118,7 +118,7 @@ window.SITE={
     }
    ],
    "ig": "https://www.instagram.com/p/DAau8SdOZ3P/",
-   "d": "Prodotto da Blackscreen Productions, VFX di Shortcut Creatives. Ho disegnato i graffiti.",
+   "d": "Produced by Blackscreen Productions, VFX by Shortcut Creatives. I designed the graffiti.",
    "id": "old-going-professional",
    "slug": "going-professional",
    "h": 265
@@ -126,7 +126,7 @@ window.SITE={
   {
    "t": "Pilates",
    "c": "Kairo Keiz",
-   "k": "Videoclip",
+   "k": "Music Video",
    "ru": "Graphic Design",
    "y": 2025,
    "media": [
@@ -136,7 +136,7 @@ window.SITE={
     }
    ],
    "ig": "https://www.instagram.com/p/DNLHmIGMcZO/",
-   "d": "Video ufficiale di «Pilates» di Kairo Keiz, prodotto da DON Production. Graphic design.",
+   "d": "Official music video for Kairo Keiz’s “Pilates”, produced by DON Production. Graphic design.",
    "id": "old-pilates",
    "slug": "pilates",
    "h": 318
@@ -144,7 +144,7 @@ window.SITE={
   {
    "t": "NMB",
    "c": "Sfera Ebbasta & Shiva",
-   "k": "Videoclip",
+   "k": "Music Video",
    "ru": "VFX",
    "y": 2025,
    "media": [
@@ -154,7 +154,7 @@ window.SITE={
     }
    ],
    "ig": "https://www.instagram.com/p/DBLyoeONkkg/",
-   "d": "Video ufficiale di «NMB», prodotto da Oceancode con la regia di Late Milk. VFX artist insieme a 6iod3 e Alessandro Manoli.",
+   "d": "Official music video for “NMB”, produced by Oceancode and directed by Late Milk. VFX artist alongside 6iod3 and Alessandro Manoli.",
    "id": "old-nmb",
    "slug": "nmb",
    "h": 11
@@ -171,7 +171,7 @@ window.SITE={
      "id": "1Xv4K9B052s"
     }
    ],
-   "d": "Contenuti per il brano «BIANCA», per Spotify e YouTube, realizzati interamente in 3D. Direzione creativa di Domzdaay.",
+   "d": "Visuals for “BIANCA”, made for Spotify and YouTube, created entirely in 3D. Creative direction by Domzdaay.",
    "id": "old-bianca",
    "slug": "bianca",
    "h": 64
@@ -190,7 +190,7 @@ window.SITE={
      "ar": "16/9"
     }
    ],
-   "d": "Trailer e contenuti per Vins, regia di Domzdaay. Ho curato la CGI.",
+   "d": "Trailer and content for Vins, directed by Domzdaay. I handled the CGI.",
    "id": "old-altomare-whisky",
    "slug": "altomare-whisky",
    "h": 117
@@ -209,7 +209,7 @@ window.SITE={
      "ar": "16/9"
     }
    ],
-   "d": "Trailer di Going Hard 3 di Tony Boy, diretto da Lorenzo Coltella. VFX di Shortcut Creatives con supervisione di Mario Stabile; nel team CGI.",
+   "d": "Trailer for Tony Boy’s Going Hard 3, directed by Lorenzo Coltella. VFX by Shortcut Creatives, supervised by Mario Stabile; part of the CGI team.",
    "id": "old-going-hard-3",
    "slug": "going-hard-3",
    "h": 170
@@ -217,7 +217,7 @@ window.SITE={
   {
    "t": "Calcolatrici",
    "c": "Sfera Ebbasta",
-   "k": "Videoclip",
+   "k": "Music Video",
    "ru": "Title Card & HUD",
    "s": "Shortcut Creatives",
    "y": 2024,
@@ -228,7 +228,7 @@ window.SITE={
     }
    ],
    "ig": "https://www.instagram.com/p/C2xLlDtNB_S/",
-   "d": "Video ufficiale di «Calcolatrici», regia di Reyken. Ho realizzato la title card e la grafica HUD del GPS.",
+   "d": "Official music video for “Calcolatrici”, directed by Reyken. I created the title card and the GPS HUD graphics.",
    "id": "old-calcolatrici",
    "slug": "calcolatrici",
    "h": 223
@@ -236,7 +236,7 @@ window.SITE={
   {
    "t": "Ancora",
    "c": "Vins",
-   "k": "Videoclip",
+   "k": "Music Video",
    "ru": "Title Design",
    "s": "Expresso",
    "y": 2024,
@@ -247,7 +247,7 @@ window.SITE={
     }
    ],
    "ig": "https://www.instagram.com/p/C-cx2NptAJx/",
-   "d": "Video ufficiale di «Ancora» di Vins, una produzione Expresso Creative. Titoli e crediti.",
+   "d": "Official music video for Vins’s “Ancora”, an Expresso Creative production. Titles and credits.",
    "id": "old-ancora",
    "slug": "ancora",
    "h": 276
@@ -255,7 +255,7 @@ window.SITE={
   {
    "t": "PLUH",
    "c": "Shiva",
-   "k": "Videoclip",
+   "k": "Music Video",
    "ru": "Title Design",
    "s": "Shortcut Creatives",
    "y": 2024,
@@ -265,7 +265,7 @@ window.SITE={
      "id": "aZ7ijVhq0zw"
     }
    ],
-   "d": "Video ufficiale di «PLUH» di Shiva. Title design; VFX di 6iod3, 3D di Domo.",
+   "d": "Official music video for Shiva’s “PLUH”. Title design; VFX by 6iod3, 3D by Domo.",
    "id": "old-pluh",
    "slug": "pluh",
    "h": 329
@@ -273,7 +273,7 @@ window.SITE={
   {
    "t": "Mentalità Antica",
    "c": "Rrari dal Tacco",
-   "k": "Videoclip",
+   "k": "Music Video",
    "ru": "CGI + VHS",
    "s": "Shortcut Creatives",
    "y": 2024,
@@ -283,15 +283,15 @@ window.SITE={
      "id": "Y44ai0XLMok"
     }
    ],
-   "d": "Video prodotto da Shortcut Creatives con la regia di Domzdaay. CGI ed effetto VHS.",
+   "d": "Music video produced by Shortcut Creatives and directed by Domzdaay. CGI and VHS look.",
    "id": "old-mentalita-antica",
    "slug": "mentalita-antica",
    "h": 22
   },
   {
    "t": "The College Dropout",
-   "c": "Kanye West · Cover Remake",
-   "k": "Personale",
+   "c": "Kanye West · Cover remake",
+   "k": "Personal",
    "ru": "3D",
    "y": 2024,
    "media": [
@@ -302,7 +302,7 @@ window.SITE={
     }
    ],
    "ig": "https://www.instagram.com/p/C_20aK2tSl-/",
-   "d": "Rifacimento della copertina di The College Dropout, realizzato da zero: modellazione, simulazioni e animazione. Un album che parla di trovare la propria strada: per me un nuovo inizio dopo la scuola.",
+   "d": "A remake of The College Dropout cover, built from scratch: modeling, simulation and animation. An album about finding your own path, which for me marked a new beginning after school.",
    "id": "old-the-college-dropout",
    "slug": "the-college-dropout",
    "h": 75
@@ -315,95 +315,103 @@ window.SITE={
    "a": "Kanye West",
    "k": "Album",
    "y": 2004,
-   "n": "Un disco sul cercare la propria strada. Ne ho rifatto la copertina in 3D, da zero."
+   "n": "An album about finding your own path. I rebuilt its cover in 3D from scratch."
   },
   {
    "id": "i-find-a-way",
    "t": "Find a Way",
    "a": "A Tribe Called Quest",
-   "k": "Brano",
+   "k": "Song",
    "y": 1998,
-   "n": "Uno dei miei primi progetti personali è nato da questo pezzo."
+   "n": "One of my first personal projects started from this track."
   },
   {
-   "id": "demo-i1",
+   "id": "sample-i1",
    "demo": true,
-   "t": "Titolo del film",
-   "a": "Regista",
+   "t": "Blade Runner",
+   "a": "Ridley Scott",
    "k": "Film",
-   "n": "Esempio: sostituiscilo o eliminalo dalla gestione."
+   "n": "Light, rain and atmosphere as storytelling.",
+   "y": 1982
   },
   {
-   "id": "demo-i2",
+   "id": "sample-i2",
    "demo": true,
-   "t": "Titolo del libro",
-   "a": "Autore",
-   "k": "Libro",
-   "n": "Esempio: sostituiscilo o eliminalo dalla gestione."
-  },
-  {
-   "id": "demo-i3",
-   "demo": true,
-   "t": "Titolo dell'album",
-   "a": "Artista",
-   "k": "Album",
-   "n": "Esempio: sostituiscilo o eliminalo dalla gestione."
-  },
-  {
-   "id": "demo-i4",
-   "demo": true,
-   "t": "Nome dell'artista",
-   "a": "Arte visiva",
-   "k": "Artista",
-   "n": "Esempio: sostituiscilo o eliminalo dalla gestione."
-  },
-  {
-   "id": "demo-i5",
-   "demo": true,
-   "t": "Serie fotografica",
-   "a": "Fotografo",
-   "k": "Fotografia",
-   "n": "Esempio: sostituiscilo o eliminalo dalla gestione."
-  },
-  {
-   "id": "demo-i6",
-   "demo": true,
-   "t": "Titolo del gioco",
-   "a": "Studio",
-   "k": "Videogioco",
-   "n": "Esempio: sostituiscilo o eliminalo dalla gestione."
-  },
-  {
-   "id": "demo-i7",
-   "demo": true,
-   "t": "Un altro film",
-   "a": "Regista",
+   "t": "2001: A Space Odyssey",
+   "a": "Stanley Kubrick",
    "k": "Film",
-   "n": "Esempio: sostituiscilo o eliminalo dalla gestione."
+   "n": "Practical effects that still hold up decades later.",
+   "y": 1968
   },
   {
-   "id": "demo-i8",
+   "id": "sample-i3",
    "demo": true,
-   "t": "Un altro libro",
-   "a": "Autore",
-   "k": "Libro",
-   "n": "Esempio: sostituiscilo o eliminalo dalla gestione."
+   "t": "Akira",
+   "a": "Katsuhiro Otomo",
+   "k": "Film",
+   "n": "Every frame designed with obsessive detail.",
+   "y": 1988
   },
   {
-   "id": "demo-i9",
+   "id": "sample-i4",
    "demo": true,
-   "t": "Un altro album",
-   "a": "Artista",
+   "t": "Arrival",
+   "a": "Denis Villeneuve",
+   "k": "Film",
+   "n": "Restraint and scale: VFX that serve the idea.",
+   "y": 2016
+  },
+  {
+   "id": "sample-i5",
+   "demo": true,
+   "t": "Discovery",
+   "a": "Daft Punk",
    "k": "Album",
-   "n": "Esempio: sostituiscilo o eliminalo dalla gestione."
+   "n": "Music and visuals conceived as one thing.",
+   "y": 2001
   },
   {
-   "id": "demo-i10",
+   "id": "sample-i6",
    "demo": true,
-   "t": "Un luogo",
-   "a": "Città",
-   "k": "Luogo",
-   "n": "Esempio: sostituiscilo o eliminalo dalla gestione."
+   "t": "Syd Mead",
+   "a": "Visual futurist",
+   "k": "Artist",
+   "n": "Concept design that made the future feel real."
+  },
+  {
+   "id": "sample-i7",
+   "demo": true,
+   "t": "Moebius",
+   "a": "Jean Giraud",
+   "k": "Artist",
+   "n": "Line, colour and impossible worlds."
+  },
+  {
+   "id": "sample-i8",
+   "demo": true,
+   "t": "Stalker",
+   "a": "Andrei Tarkovsky",
+   "k": "Film",
+   "n": "Time, texture and silence.",
+   "y": 1979
+  },
+  {
+   "id": "sample-i9",
+   "demo": true,
+   "t": "The Matrix",
+   "a": "The Wachowskis",
+   "k": "Film",
+   "n": "The moment effects became language.",
+   "y": 1999
+  },
+  {
+   "id": "sample-i10",
+   "demo": true,
+   "t": "Ghost in the Shell",
+   "a": "Mamoru Oshii",
+   "k": "Film",
+   "n": "Cities, screens and identity.",
+   "y": 1995
   }
  ]
 };

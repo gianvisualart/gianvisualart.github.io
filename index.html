@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Gianluca Schiralli</title>
-<meta name="claude:search" content="Sito portfolio di Gianluca Schiralli, VFX artist e designer: ogni progetto è una miniatura con nome e ruolo, collegata da linee curve leggermente vibranti a un minuscolo punto luminoso. Tre viste (sfera 3D, due ruote contrapposte, lista) e una scheda progetto con carosello di video, embed YouTube e foto di formati diversi. Bianco e nero con tema scuro o chiaro, immagini retinate a 1 bit e una grana leggerissima da schermo LCD.">
+<meta name="claude:search" content="Portfolio of Gianluca Schiralli, VFX artist and designer: every project is a thumbnail linked by gently moving curved lines to a tiny glowing point. Three views (3D sphere, two opposed wheels, list) and a project panel with videos, YouTube embeds and photos in any format; inside the point, a nucleus of inspirations linked to each other. Black and white, dark or light theme, 1-bit dithered placeholders and a faint LCD grain.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -56,6 +56,7 @@ html:not(.kb) :focus-visible{outline:none}
 #hub:hover .hl,#hub:focus-visible .hl{opacity:1}
 @media (hover:none){#hub .hl{opacity:.7}}
 body.insp #hub,#stage.list #hub{opacity:0;pointer-events:none}
+.zfx{position:fixed;left:0;top:0;width:300vmax;height:300vmax;border-radius:50%;pointer-events:none;z-index:2500;background:radial-gradient(circle,var(--ink) 0,var(--glow) 4%,var(--glow2) 14%,transparent 42%)}
 .icard{position:absolute;left:0;top:0;width:120px;height:120px;padding:0;border:0;background:var(--bg);cursor:pointer;transform-origin:50% 50%;will-change:transform,opacity}
 .icard img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
 .icard:focus-visible{outline:1px solid var(--ink);outline-offset:calc(3px*var(--is,1))}
@@ -66,9 +67,9 @@ body.insp #iempty{opacity:1}
 :root.light #grain{opacity:.03;mix-blend-mode:multiply}
 @media(max-width:700px){.meta b{font-size:16px}.meta small{font-size:11px;margin-top:2px}.meta{padding-left:12px}}
 </style>
-<div id="stage" aria-label="Progetti">
+<div id="stage" aria-label="Projects">
   <canvas id="bgc"></canvas><canvas id="lines"></canvas>
-  <span id="hub" role="button" tabindex="0" aria-label="Apri le ispirazioni"><span class="hl">ispirazioni</span></span>
+  <span id="hub" role="button" tabindex="0" aria-label="Open inspirations"><span class="hl">inspirations</span></span>
 </div>
 <div id="grain" aria-hidden="true"></div><div id="lcd" aria-hidden="true"></div>
 
@@ -102,17 +103,17 @@ body.insp .vw{display:none}body.insp .ibk{display:flex}
   <button class="brand" id="brand">Gianluca Schiralli<span>VFX Artist / Designer</span></button>
   <div class="hr">
     <a class="lk" href="mailto:gianvisualart@gmail.com" aria-label="Email gianvisualart@gmail.com"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6 8.5 7 8.5-7"/></svg><span class="tx">gianvisualart@gmail.com</span></a>
-    <button class="lk ic" id="theme" aria-label="Tema chiaro"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
+    <button class="lk ic" id="theme" aria-label="Light theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
   </div>
 </header>
 <footer>
-  <div class="vw" role="group" aria-label="Vista">
+  <div class="vw" role="group" aria-label="View">
     <span>VIEW</span>
-    <button data-v="sfera" aria-label="Vista sfera" aria-pressed="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3.5 9h17M3.5 15h17"/></svg></button>
-    <button data-v="ruote" aria-label="Vista ruote" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M2.5 3.5a8.5 8.5 0 0 1 0 17M21.5 3.5a8.5 8.5 0 0 0 0 17M2.5 8.5a3.5 3.5 0 0 1 0 7M21.5 8.5a3.5 3.5 0 0 0 0 7"/></svg></button>
-    <button data-v="lista" aria-label="Vista lista" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 6h3M9 6h12M3 12h3M9 12h12M3 18h3M9 18h12"/></svg></button>
+    <button data-v="sfera" aria-label="Sphere view" aria-pressed="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3.5 9h17M3.5 15h17"/></svg></button>
+    <button data-v="ruote" aria-label="Wheels view" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M2.5 3.5a8.5 8.5 0 0 1 0 17M21.5 3.5a8.5 8.5 0 0 0 0 17M2.5 8.5a3.5 3.5 0 0 1 0 7M21.5 8.5a3.5 3.5 0 0 0 0 7"/></svg></button>
+    <button data-v="lista" aria-label="List view" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 6h3M9 6h12M3 12h3M9 12h12M3 18h3M9 18h12"/></svg></button>
   </div>
-  <div class="ibk"><span>Ispirazioni</span><button id="iback">← Progetti</button></div>
+  <div class="ibk"><span>Inspirations</span><button id="iback">← Projects</button></div>
 </footer>
 
 <style>
@@ -159,8 +160,8 @@ body.insp .vw{display:none}body.insp .ibk{display:flex}
 @media(max-width:700px){#vbody{padding:0}.mc{padding:0}.info{padding:18px 16px max(28px,env(safe-area-inset-bottom))}.mnav{padding:10px 16px 0}
   .info dl.ab{grid-template-columns:6.5em minmax(0,1fr);font-size:14px}.info .mt{gap:12px 26px;margin:22px 0 20px}.vnav button{flex:1}}
 </style>
-<div id="view" role="dialog" aria-label="Progetto" aria-hidden="true">
-  <div class="vbar"><button id="close">Chiudi ✕</button></div>
+<div id="view" role="dialog" aria-label="Project" aria-hidden="true">
+  <div class="vbar"><button id="close">Close ✕</button></div>
   <div id="vbody"></div>
 </div>
 
@@ -187,10 +188,10 @@ body.insp .vw{display:none}body.insp .ibk{display:flex}
 </style>
 <div class="wl" id="wlL" aria-live="polite"><div class="in"><h3></h3><p></p></div></div>
 <div class="wl" id="wlR" aria-live="polite"><div class="in"><h3></h3><p></p></div></div>
-<div id="lb" role="dialog" aria-modal="true" aria-label="Media a schermo intero" aria-hidden="true">
-  <button class="lbb" id="lbx">Chiudi ✕</button>
+<div id="lb" role="dialog" aria-modal="true" aria-label="Fullscreen media" aria-hidden="true">
+  <button class="lbb" id="lbx">Close ✕</button>
   <div class="mc" id="lbc"></div>
-  <div class="lbbar"><button class="lbb" data-l="-1" aria-label="Precedente">←</button><span id="lbn"></span><button class="lbb" data-l="1" aria-label="Successivo">→</button></div>
+  <div class="lbbar"><button class="lbb" data-l="-1" aria-label="Previous">←</button><span id="lbn"></span><button class="lbb" data-l="1" aria-label="Next">→</button></div>
 </div>
 
 <style>
@@ -203,7 +204,7 @@ body.insp .vw{display:none}body.insp .ibk{display:flex}
 .bar i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--ink)}
 .pc{display:flex;justify-content:space-between;margin-top:10px;font:12px var(--mono);color:var(--dim)}
 </style>
-<div id="ld" aria-live="polite"><div class="ldi"><h1>Gianluca Schiralli</h1><p>VFX Artist / Designer</p><div class="bar"><i></i></div><div class="pc"><span>Caricamento</span><span id="pcn">000</span></div></div></div>
+<div id="ld" aria-live="polite"><div class="ldi"><h1>Gianluca Schiralli</h1><p>VFX Artist / Designer</p><div class="bar"><i></i></div><div class="pc"><span>Loading</span><span id="pcn">000</span></div></div></div>
 
 <script src="data/projects.js"></script>
 <script>
@@ -218,7 +219,7 @@ const ytThumb=id=>`https://i.ytimg.com/vi/${String(id).replace(/[^\w-]/g,'')}/hq
 function coverOf(p){if(p.cover&&p.cover.src)return p.cover;const pv=p.preview;if(pv&&pv.poster)return{src:pv.poster};if(pv&&pv.type==='image'&&pv.src)return{src:pv.src};
   for(const m of p.media){if(m.type==='image'&&m.src)return m;if(m.type==='video'&&m.poster)return{src:m.poster};if(m.type==='youtube'&&m.id)return{src:ytThumb(m.id)}}return null}
 const COV=P.map(coverOf);
-const slugify=t=>String(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'progetto';
+const slugify=t=>String(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'project';
 {const used={};P.forEach(p=>{let b=slugify(p.slug||p.t),k=b,n=2;while(used[k])k=b+'-'+n++;used[k]=1;p.slug=k})}
 const bySlug=h=>P.findIndex(p=>p.slug===decodeURIComponent(h||''));
 const setURL=i=>{const u=location.pathname+location.search+(i>=0?'#'+P[i].slug:'');if(location.pathname+location.search+location.hash!==u)history.replaceState(null,'',u);
@@ -330,17 +331,20 @@ const IE=[];{const seen=new Set();for(let j=0;j<NI;j++){const d=IP.map((p,k)=>[k
   for(const [k] of d){const key=Math.min(j,k)+'-'+Math.max(j,k);if(!seen.has(key)){seen.add(key);IE.push([j,k])}}}}
 const IR=I.map((_,j)=>j).filter(j=>j%Math.max(2,Math.round(NI/6))===0).slice(0,7);
 const ist=I.map(()=>({x:0,y:0,s:.02,o:0,z:0}));
-let irx=-.2,iry=0,ivx=0,ivy=.0012,izoom=1,ihov=-1,OI=-1,prev='sfera',zacc=0;
+let zT=0,irx=-.2,iry=0,ivx=0,ivy=.0012,izoom=1,ihov=-1,OI=-1,prev='sfera',zacc=0;
 function setIHov(j){if(j===ihov)return;if(ihov>=0)icards[ihov].classList.remove('hov');ihov=j;if(j>=0)icards[j].classList.add('hov')}
-if(!NI){const e=document.createElement('p');e.id='iempty';e.textContent='Nessuna ispirazione, per ora.';document.body.appendChild(e)}
-function setTheme(l){LIGHT=l;root.classList.toggle('light',l);INK=l?'#000':'#fff';$('#theme').setAttribute('aria-label',l?'Tema scuro':'Tema chiaro');
+if(!NI){const e=document.createElement('p');e.id='iempty';e.textContent='No inspirations yet.';document.body.appendChild(e)}
+function setTheme(l){LIGHT=l;root.classList.toggle('light',l);INK=l?'#000':'#fff';$('#theme').setAttribute('aria-label',l?'Dark theme':'Light theme');
   try{localStorage.setItem('gs-theme',l?'light':'dark')}catch(e){}thumbs();I.forEach(x=>{});icards.forEach(b=>{delete b.querySelector('img').dataset.ok});ithumbs();if(hov>=0&&!COV[CP[hov]])paint(AC,CP[hov],tick/60)}
 $('#theme').onclick=()=>setTheme(!LIGHT);setTheme(LIGHT);
 
 /* viste */
 function setMode(m){if(m===mode&&stage.dataset.m)return;if(V.classList.contains('on'))closeV();
-  if(m==='insp'&&mode!=='insp'){prev=mode||'sfera';izoom=1;setHov(-1)}if(m!=='insp')setIHov(-1);document.body.classList.toggle('insp',m==='insp');
-  {const h=location.hash.slice(1),u=location.pathname+location.search;if(m==='insp'&&h!=='ispirazioni')history.replaceState(null,'',u+'#ispirazioni');else if(m!=='insp'&&h==='ispirazioni')history.replaceState(null,'',u)}
+  if((m==='insp')!==(mode==='insp')&&stage.dataset.m)zT=performance.now();
+  if(m==='insp'&&mode!=='insp'){prev=mode||'sfera';izoom=1;setHov(-1);
+    if(!RM){const z=document.createElement('div');z.className='zfx';z.style.left=HS.x+'px';z.style.top=HS.y+'px';document.body.appendChild(z);
+      z.animate([{transform:'translate(-50%,-50%) scale(0)',opacity:1},{transform:'translate(-50%,-50%) scale(1)',opacity:0}],{duration:500,easing:'cubic-bezier(.7,0,.3,1)'}).finished.then(()=>z.remove(),()=>z.remove())}}if(m!=='insp')setIHov(-1);document.body.classList.toggle('insp',m==='insp');
+  {const h=location.hash.slice(1),u=location.pathname+location.search;if(m==='insp'&&h!=='inspirations')history.replaceState(null,'',u+'#inspirations');else if(m!=='insp'&&(h==='inspirations'||h==='ispirazioni'))history.replaceState(null,'',u)}
   mode=m;stage.dataset.m=m;stage.classList.toggle('list',m==='lista');sv=0;
   if(m!=='sfera'){setHov(-1);for(let c=0;c<N;c++)if(CP[c]!==c)setCard(c,c)}
   for(const b of document.querySelectorAll('.vw button'))b.setAttribute('aria-pressed',b.dataset.v===m);
@@ -351,8 +355,8 @@ $('#iback').onclick=()=>{zoom=W<700?1.45:1.45;exitInsp()};
 hub.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();setMode('insp')}});
 let pend=-1,pendI=false;
 {const h=location.hash.slice(1),old={sfera:'sfera',ruote:'ruote',lista:'lista',sphere:'sfera',wheels:'ruote',list:'lista'};setMode(old[h]||'sfera');
-  if(old[h])history.replaceState(null,'',location.pathname+location.search);else if(h==='ispirazioni')pendI=true;else pend=bySlug(h)}
-addEventListener('hashchange',()=>{if(location.hash==='#ispirazioni'){if(mode!=='insp')setMode('insp');return}if(mode==='insp'&&!location.hash)return exitInsp();const i=bySlug(location.hash.slice(1));if(i>=0){if(i!==open)openP(i)}else if(V.classList.contains('on')&&open>=0)closeV()});
+  if(old[h])history.replaceState(null,'',location.pathname+location.search);else if(h==='inspirations'||h==='ispirazioni')pendI=true;else pend=bySlug(h)}
+addEventListener('hashchange',()=>{if(location.hash==='#inspirations'||location.hash==='#ispirazioni'){if(mode!=='insp')setMode('insp');return}if(mode==='insp'&&!location.hash)return exitInsp();const i=bySlug(location.hash.slice(1));if(i>=0){if(i!==open)openP(i)}else if(V.classList.contains('on')&&open>=0)closeV()});
 
 /* puntatore */
 stage.addEventListener('pointerdown',e=>{if(e.button||busy)return;drag={x:e.clientX,y:e.clientY,m:0,t:e.target.closest('.card,.icard,#hub')};sv=0;va=0;
@@ -396,10 +400,10 @@ const MS=RM?0:560;
 function place(r){V.style.left=r.left+'px';V.style.top=r.top+'px';V.style.width=r.width+'px';V.style.height=r.height+'px'}
 const fullR=()=>({left:0,top:0,width:innerWidth,height:innerHeight});
 const dockR=()=>{const l=G.dl||W*.5;return{left:l,top:84,width:Math.max(300,W-l-28),height:H-84-92}};
-const MX='<button class="mx" aria-label="Schermo intero"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>';
+const MX='<button class="mx" aria-label="Fullscreen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>';
 function mediaItem(m,i,k,big){const ar=esc(m.ar||'16/9'),X=big?'':MX;
   if(m.type==='youtube'){const id=String(m.id||'').replace(/[^\w-]/g,'');
-    return `<div class="mi" style="--ar:16/9">${id?`<iframe src="https://www.youtube-nocookie.com/embed/${id}?rel=0${+m.start?`&start=${+m.start}`:''}" title="Video YouTube" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe>`:'<div class="yt"><b>Embed YouTube</b><span>inserisci l\'ID del video nel campo id</span></div>'}${X}</div>`}
+    return `<div class="mi" style="--ar:16/9">${id?`<iframe src="https://www.youtube-nocookie.com/embed/${id}?rel=0${+m.start?`&start=${+m.start}`:''}" title="YouTube video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe>`:'<div class="yt"><b>YouTube embed</b><span>add the video ID</span></div>'}${X}</div>`}
   if(m.type==='embed'&&/^https:\/\//.test(m.src||''))return `<div class="mi" style="--ar:${ar}"><iframe src="${esc(m.src)}" title="Video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe>${X}</div>`;
   if(m.type==='video')return `<div class="mi" style="--ar:${ar}"><video src="${esc(m.src)}" ${m.poster?`poster="${esc(m.poster)}"`:''} controls playsinline preload="metadata"></video>${X}</div>`;
   if(m.type==='image'){const set=(m.set||[]).map(v=>`${esc(v.src)} ${+v.w}w`).join(', ');
@@ -410,12 +414,12 @@ function fill(i){const p=P[i],dk=V.classList.contains('dock'),r=dk?dockR():fullR
   const M=p.media,m0=M[0]||{},a0=String(m0.type==='youtube'?'16/9':m0.ar||'16/9').split('/').map(Number),ar0=(a0[0]/a0[1])||16/9,
     mh=dk?Math.min(r.width/ar0,r.height*(ar0>=1.3?.92:.72)):Math.min(r.width/ar0,r.height*.86);
   $('#vbody').innerHTML=`<div class="media"${M.length?'':' hidden'}><div class="mc${dk?'':' fitw'}" style="--mh:${Math.round(mh)}px">${M.map((m,k)=>mediaItem(m,i,k)).join('')}</div>
-    ${M.length>1?`<div class="mnav"><span>1 / ${M.length}</span><button data-m="-1" aria-label="Media precedente">←</button><button data-m="1" aria-label="Media successivo">→</button></div>`:''}</div>
+    ${M.length>1?`<div class="mnav"><span>1 / ${M.length}</span><button data-m="-1" aria-label="Previous media">←</button><button data-m="1" aria-label="Next media">→</button></div>`:''}</div>
     <div class="info"><h2 data-f="t"></h2>${p.c?'<p class="cl" data-f="c"></p>':''}
-    <dl class="mt">${p.k?'<div><dt>Tipo</dt><dd data-f="k"></dd></div>':''}${p.ru?'<div><dt>Ruolo</dt><dd data-f="ru"></dd></div>':''}${p.s?'<div><dt>Studio</dt><dd data-f="s"></dd></div>':''}</dl>
+    <dl class="mt">${p.k?'<div><dt>Type</dt><dd data-f="k"></dd></div>':''}${p.ru?'<div><dt>Role</dt><dd data-f="ru"></dd></div>':''}${p.s?'<div><dt>Studio</dt><dd data-f="s"></dd></div>':''}</dl>
     <div class="ds">${md(p.d||'')}</div>
-    ${p.ig?`<a class="igp" href="${esc(p.ig)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg>Vedi il post su Instagram ↗</a>`:''}
-    <div class="vnav"><button data-s="-1">← Precedente</button><button data-s="1">Successivo →</button></div></div>`;
+    ${p.ig?`<a class="igp" href="${esc(p.ig)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg>View on Instagram ↗</a>`:''}
+    <div class="vnav"><button data-s="-1">← Previous</button><button data-s="1">Next →</button></div></div>`;
   for(const el of document.querySelectorAll('#vbody [data-f]'))el.textContent=p[el.dataset.f];
   const mc=$('#vbody .mc');mc.addEventListener('scroll',()=>{const s=$('#vbody .mnav span');if(!s)return;const its=[...mc.children],c=mc.scrollLeft+mc.clientWidth/2;
     let k=0;its.forEach((el,j)=>{if(el.offsetLeft<=c)k=j});s.textContent=`${k+1} / ${its.length}`},{passive:true});
@@ -447,9 +451,9 @@ function fillI(j){const x=I[j],dk=V.classList.contains('dock'),r=dk?inspR():full
   const mh=Math.min(r.height*(dk?.62:.6),r.width/a),set=m&&m.set?m.set.map(v=>`${esc(v.src)} ${+v.w}w`).join(', '):'';
   $('#vbody').innerHTML=`<div class="media"><div class="mc${dk?'':' fitw'}" style="--mh:${Math.round(mh)}px"><div class="mi" style="--ar:${a}">${m?`<img src="${esc(m.src)}"${set?` srcset="${set}" sizes="(max-width:999px) 100vw, 44vw"`:''} alt="">`:''}</div></div></div>
     <div class="info"><h2 data-f="t"></h2>${x.a?'<p class="cl" data-f="a"></p>':''}
-    <dl class="mt">${x.k?'<div><dt>Tipo</dt><dd data-f="k"></dd></div>':''}${x.y?'<div><dt>Anno</dt><dd data-f="y"></dd></div>':''}</dl>
-    <div class="ds">${md(x.n||'')}</div>${x.url&&/^https?:\/\//.test(x.url)?`<a class="igp" href="${esc(x.url)}" target="_blank" rel="noopener">Approfondisci ↗</a>`:''}
-    ${NI>1?'<div class="vnav"><button data-is="-1">← Precedente</button><button data-is="1">Successivo →</button></div>':''}</div>`;
+    <dl class="mt">${x.k?'<div><dt>Type</dt><dd data-f="k"></dd></div>':''}${x.y?'<div><dt>Year</dt><dd data-f="y"></dd></div>':''}</dl>
+    <div class="ds">${md(x.n||'')}</div>${x.url&&/^https?:\/\//.test(x.url)?`<a class="igp" href="${esc(x.url)}" target="_blank" rel="noopener">Learn more ↗</a>`:''}
+    ${NI>1?'<div class="vnav"><button data-is="-1">← Previous</button><button data-is="1">Next →</button></div>':''}</div>`;
   for(const el of document.querySelectorAll('#vbody [data-f]'))el.textContent=x[el.dataset.f];
   if(!m){const c=iGen(j,720,true);$('#vbody .mi').appendChild(c)}V.scrollTop=0}
 function openI(j,dir){if(busy||j<0||j>=NI)return;
@@ -482,12 +486,6 @@ function openP(i,dir,src){if(busy)return;if(mode==='insp'){if(V.classList.contai
   let c=i;if(mode==='sfera'){c=src?+src.dataset.c:-1;if(c<0||CP[c]!==i){c=-1;let bz=9;for(let k=0;k<NS;k++)if(CP[k]===i&&st[k].z<bz){c=k;bz=st[k].z}
     if(c<0){for(let k=0;k<NS;k++)if(st[k].z<bz){c=k;bz=st[k].z}setCard(c,i)}}}
   OC=c;open=i;V.classList.toggle('dock',dockOK());fill(i);grow(cards[c],dockOK());cards[c].style.visibility='hidden';setURL(i)}
-function openAbout(){if(busy||V.classList.contains('on'))return;open=-1;V.classList.remove('dock');V.setAttribute('aria-label','Gianluca Schiralli');
-  $('#vbody').innerHTML=`<div id="vabout">Gianluca<br>Schiralli</div><div class="info"><p class="ix">VFX Artist / Designer</p>
-   <p>Effetti visivi per spot, film e videoclip: tracking, compositing, CG e simulazioni, dal set alla consegna. Ogni rettangolo è un progetto collegato al punto.</p>
-   <dl class="ab"><dt>Ruoli</dt><dd>CGI, FX, Compositing, Tracking, Design, Supervisor</dd><dt>Email</dt><dd><a href="mailto:gianvisualart@gmail.com">gianvisualart@gmail.com</a></dd>
-   <dt>Instagram</dt><dd><a href="${$('#ig').href}" target="_blank" rel="noopener">Instagram</a></dd></dl></div>`;
-  grow($('#brand'),false)}
 function closeV(){if(busy||!V.classList.contains('on'))return;closeLB();busy=true;if(OI<0)setURL(-1);stopMedia();V.classList.remove('full');V.scrollTop=0;
   const el=OI>=0?icards[OI]:open>=0&&OC>=0?cards[OC]:$('#brand');place(el.getBoundingClientRect());
   setTimeout(()=>{V.classList.remove('on','tr','dock');V.setAttribute('aria-hidden','true');$('#vbody').innerHTML='';
@@ -505,7 +503,7 @@ function restart(){if(LB.classList.contains('on'))closeLB();
   if(V.classList.contains('on')){stopMedia();V.classList.remove('on','tr','dock','full');V.setAttribute('aria-hidden','true');$('#vbody').innerHTML='';if(OC>=0)cards[OC].style.visibility='';if(OI>=0)icards[OI].style.visibility='';V.classList.remove('insp');open=-1;OC=-1;OI=-1;busy=false}
   setHov(-1);setIHov(-1);setURL(-1);pend=-1;pendI=false;setMode('sfera');for(const q of ist){q.x=W/2;q.y=H/2;q.s=.02;q.o=0}rx=-.25;ry=0;vx=0;vy=0;zoom=1.45;scroll=0;sv=0;wa=wt=0;va=0;bgA=0;
   for(const s of st){s.x=W/2;s.y=H/2;s.s=.05;s.o=0}runLoader()}
-$('#brand').onclick=restart;$('#brand').setAttribute('aria-label','Gianluca Schiralli, ricomincia');
+$('#brand').onclick=restart;$('#brand').setAttribute('aria-label','Gianluca Schiralli, start over');
 addEventListener('resize',()=>{if(!V.classList.contains('full'))return;if(V.classList.contains('dock')&&!dockOK())V.classList.remove('dock');
   place(V.classList.contains('dock')?(OI>=0?inspR():dockR()):fullR())});
 
@@ -555,7 +553,7 @@ function frame(){
     else if(c<N){tx=lx0;ty=top+c*rowH+ch/2-scroll;ts=lw;to=ty<top-ch*.2-40||ty>H+ch?0:1;tz=0;if(hv)ts*=1.06}
     if(mode==='insp'){tx=W/2+(tx-W/2)*3.2;ty=H/2+(ty-H/2)*3.2;ts*=3.2;to=0}
     if(!intro||now<intro+(RM?0:c*32)){tx=W/2;ty=H/2;ts=.05;to=0}
-    const s=st[c],kk=drag?.45:intro&&now<intro+1600?.075:.2;s.x=L(s.x,tx,kk);s.y=L(s.y,ty,kk);s.s=L(s.s,ts,kk);s.o=L(s.o,to,.15);s.z=tz;
+    const zf=now-zT<520,s=st[c],kk=drag?.45:zf?.3:intro&&now<intro+1600?.075:.2;s.x=L(s.x,tx,kk);s.y=L(s.y,ty,kk);s.s=L(s.s,ts,kk);s.o=L(s.o,to,zf?.28:.15);s.z=tz;
     const el=cards[c];if(!(s.op===0&&to===0&&s.o<.005)){const tf=`translate3d(${(s.x-CW/2).toFixed(1)}px,${(s.y-CH/2).toFixed(1)}px,0) scale(${s.s.toFixed(4)})`;if(tf!==s.tf){s.tf=tf;el.style.transform=tf}}
     {const is=Math.round(Math.min(3,1/s.s)*50)/50;if(is!==s.is){s.is=is;el.style.setProperty('--is',is)}
      const op=Math.round(s.o*100)/100;if(op!==s.op){s.op=op;el.style.opacity=op}
@@ -570,7 +568,7 @@ function frame(){
   for(let j=0;j<NI;j++){let tx=W/2,ty=H/2,ts=.02,to=0,tz=1;const hv=j===ihov;
     if(mode==='insp'){const p=IP[j],x1=p.x*jc+p.z*jsn,z1=-p.x*jsn+p.z*jc,y2=p.y*ic-z1*isn,z2=p.y*isn+z1*ic,k=fi/(fi+z2*Ri);
       tx=W/2+x1*Ri*k;ty=H/2+y2*Ri*k;ts=isw*k;to=.35+.65*(1-(z2+1)/2);tz=z2;if(hv){ts=Math.max(ts*1.3,mob?1.3:1.9);to=1}}
-    const s=ist[j],kk=drag?.45:.14;s.x=L(s.x,tx,kk);s.y=L(s.y,ty,kk);s.s=L(s.s,ts,kk);s.o=L(s.o,to,.12);s.z=tz;
+    const zf=performance.now()-zT<520,s=ist[j],kk=drag?.45:zf?.3:.14;s.x=L(s.x,tx,kk);s.y=L(s.y,ty,kk);s.s=L(s.s,ts,kk);s.o=L(s.o,to,zf?.26:.12);s.z=tz;
     const el=icards[j],w=el._w||120,h=el._h||120;
     if(!(s.op===0&&to===0&&s.o<.005)){const tf=`translate3d(${(s.x-w/2).toFixed(1)}px,${(s.y-h/2).toFixed(1)}px,0) scale(${s.s.toFixed(4)})`;if(tf!==s.tf){s.tf=tf;el.style.transform=tf}}
     {const is=Math.round(Math.min(3,1/s.s)*50)/50;if(is!==s.is){s.is=is;el.style.setProperty('--is',is)}
@@ -587,7 +585,7 @@ function frame(){
   /* linee con leggero rumore e freccine */
   ctx.clearRect(0,0,W,H);const S=28,pts=new Array(S+1);
   if(QL>0)bx.clearRect(0,0,W,H);
-  bgA=L(bgA,mode==='sfera'&&intro&&performance.now()>intro+500?1:0,.03);
+  bgA=L(bgA,mode==='sfera'&&intro&&performance.now()>intro+500?1:0,performance.now()-zT<520?.14:.03);
   if(bgA>.01&&QL>0){const Rb=R*1.34,its=[];bx.imageSmoothingQuality='low';
     for(const b of BG){const x1=b.x*cy+b.z*sny,z1=-b.x*sny+b.z*cy,y2=b.y*cr-z1*sr,z2=b.y*sr+z1*cr,k=f/Math.max(R*.9,f+z2*Rb);its.push([z2,W/2+x1*Rb*k,H/2+y2*Rb*k,k,b.i])}
     its.sort((a,b)=>b[0]-a[0]);
@@ -643,7 +641,7 @@ function frame(){
   $('#brand').firstChild.textContent=nm;$('#brand span').textContent=rl;$('#ld h1').textContent=nm;$('#ld p').textContent=rl;
   const ig=$('#ig');if(SET.instagram&&/^https?:\/\//.test(SET.instagram))ig.href=SET.instagram;else ig.hidden=true;
   const ml=document.querySelector('header a[href^="mailto:"]');if(SET.email){ml.href='mailto:'+SET.email;ml.setAttribute('aria-label','Email '+SET.email);ml.querySelector('.tx').textContent=SET.email}else ml.hidden=true;
-  if(!N){const e=document.createElement('p');e.textContent='Nessun progetto pubblicato.';e.style.cssText='position:fixed;left:0;right:0;top:50%;text-align:center;margin:20px 0 0;color:var(--dim);font:13px var(--mono);z-index:10';document.body.appendChild(e)}
+  if(!N){const e=document.createElement('p');e.textContent='No projects yet.';e.style.cssText='position:fixed;left:0;right:0;top:50%;text-align:center;margin:20px 0 0;color:var(--dim);font:13px var(--mono);z-index:10';document.body.appendChild(e)}
   /* accesso riservato alla gestione: Ctrl+Shift+E, oppure tieni premuto VIEW per 2 secondi */
   const goAdmin=()=>{location.href='admin/index.html'};
   addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.shiftKey&&e.code==='KeyE'){e.preventDefault();goAdmin()}});
