@@ -246,8 +246,9 @@ const AC=document.createElement('canvas');AC.width=272;AC.height=168;AC.classNam
   g.putImageData(im,0,0);$('#grain').style.backgroundImage=`url(${c.toDataURL()})`}
 
 /* schede: un insieme di "posti". In lista e ruote il posto c mostra il progetto c;
-   nella sfera ci sono sempre NS posti: se i progetti sono pochi si ripetono, se sono tanti cambiano quando passano dietro. */
-const NS=N?20:0,NC=Math.max(N,NS),CP=Array.from({length:NC},(_,c)=>c%Math.max(1,N)),LAST=new Array(N).fill(0);
+   nella sfera ci sono almeno 20 posti: se i progetti sono meno, alcuni si ripetono in punti opposti della sfera
+   (mai due uguali davanti). I progetti non cambiano mai di posto. */
+const NS=N?Math.max(20,N):0,NC=Math.max(N,NS),CP=Array.from({length:NC},(_,c)=>c%Math.max(1,N)),LAST=new Array(N).fill(0);
 const cards=CP.map((_,c)=>{const b=document.createElement('button');b.className='card';b.dataset.c=c;
   b.innerHTML='<img alt="" decoding="async"><canvas class="bk" width="104" height="64"></canvas><span class="co"></span><span class="ro"></span><span class="meta"><b></b><small></small></span>';stage.insertBefore(b,hub);return b});
 const TH=[],BLUR=[];
@@ -269,16 +270,12 @@ function thumbs(){P.forEach((p,i)=>{const cvr=COV[i];
   im.onload=()=>{try{BLUR[i]=blurOf(im,im.naturalWidth,im.naturalHeight);CP.forEach((k,c)=>{if(k===i)drawBk(c)})}catch(e){}};
   im.onerror=()=>{COV[i]=null;genThumb(i);CP.forEach((k,c)=>{if(k===i)setCard(c,i)})};im.src=cvr.src});
   CP.forEach((i,c)=>setCard(c,i))}
-let Q=NS-1;
-function recycle(c){const cur=CP[c];
-  if(N>NS){const shown=new Set();for(let k=0;k<NS;k++)if(k!==c)shown.add(CP[k]);
-    for(let t=0;t<N;t++){Q=(Q+1)%N;if(!shown.has(Q)){if(Q!==cur)setCard(c,Q);return}}return}
-  const cnt=new Array(N).fill(0);for(let k=0;k<NS;k++)if(k!==c&&st[k].z<.3)cnt[CP[k]]++;
-  if(!cnt[cur])return;let best=cur;for(let j=0;j<N;j++)if(cnt[j]<cnt[best]||(cnt[j]===cnt[best]&&LAST[j]<LAST[best]))best=j;if(best!==cur)setCard(c,best)}
 const st=CP.map(()=>({x:0,y:0,s:.05,o:0,z:0}));
 
 const GA=Math.PI*(3-Math.sqrt(5));
 const base=Array.from({length:NS},(_,i)=>{const y=1-2*(i+.5)/NS,r=Math.sqrt(1-y*y),f=i*GA;return{x:Math.cos(f)*r,y,z:Math.sin(f)*r}});
+{const use=new Array(N).fill(1);for(let c=N;c<NS;c++){let best=0,bd=9;
+  for(let j=0;j<N;j++){const d=use[j]*3+(base[c].x*base[j].x+base[c].y*base[j].y+base[c].z*base[j].z);if(d<bd){bd=d;best=j}}use[best]++;CP[c]=best}}
 const HALF=Math.ceil(N/2),STEP=Math.PI*2/HALF;
 const BGH=Array.from({length:64},(_,j)=>{const y=1-2*(j+.5)/64,r=Math.sqrt(1-y*y),f=j*GA+2.1;return{x:Math.cos(f)*r,y,z:Math.sin(f)*r,i:(j*5)%N}});
 const NB=84,BG=Array.from({length:NB},(_,j)=>{const y=1-2*(j+.5)/NB,r=Math.sqrt(1-y*y),f=j*GA+.9;return{x:Math.cos(f)*r,y,z:Math.sin(f)*r,i:(j*11)%N}});
@@ -476,9 +473,7 @@ function frame(){
     if(mode==='sfera'){if(c<NS){const b=base[c],x1=b.x*cy+b.z*sny,z1=-b.x*sny+b.z*cy,y2=b.y*cr-z1*sr,z2=b.y*sr+z1*cr,k=f/(f+z2*R);
       tx=W/2+x1*R*k;ty=H/2+y2*R*k;ts=sw*k;to=.28+.72*(1-(z2+1)/2);tz=z2;
       if(hv){ts=Math.max(ts*1.15,mob?1.6:2.6);to=1}
-      if(c!==OC&&!hv){const q=st[c];if(z2<0)q.sw=0;
-        if(z2>.3||!intro){let dup=false;for(let k=0;k<NS;k++)if(k!==c&&CP[k]===CP[c]&&(st[k].z<.3||(!intro&&k<c))){dup=true;break}
-          if(dup)recycle(c);else if(N>NS&&z2>.5&&!q.sw&&intro){q.sw=1;recycle(c)}}}}}
+}}
     else if(c<N&&mode==='ruote'){const side=c<HALF?0:1,j=side?c-HALF:c,t=wa+j*STEP,cc=Math.cos(t),sn=Math.sin(t);
       if(vert){tx=W/2-sn*Rw;ty=side?H-cc*Rw:cc*Rw}else{tx=side?W-cc*Rw:cc*Rw;ty=H/2+sn*Rw}
       {const e=Math.pow(Math.max(0,cc),5);ts=wsc*(.5+.85*e);to=cc>.08?.2+.45*cc+.35*e:0;tz=-cc-e}
