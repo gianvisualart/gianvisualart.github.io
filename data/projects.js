@@ -1,316 +1,311 @@
 window.SITE={
  "version": 1,
- "updated": "2026-12-08T16:20:15.537Z",
+ "updated": "2026-12-08T17:53:07.302Z",
  "settings": {
   "name": "Gianluca Schiralli",
   "role": "VFX Artist / Designer",
   "email": "gianvisualart@gmail.com",
-  "instagram": "https://www.instagram.com/"
+  "instagram": "https://www.instagram.com/gianvisualart/"
  },
  "projects": [
   {
-   "id": "demo01",
-   "demo": true,
-   "t": "Corsa notturna",
-   "c": "Casa automobilistica",
+   "t": "FIFA World Cup Hospitality",
+   "c": "Official ADV",
    "k": "Spot",
-   "ru": "CGI",
-   "y": 2026,
-   "d": "Auto interamente in CG su plate girato in strada bagnata. Riflessi ricostruiti da HDRI on-set, pioggia simulata e integrata in compositing.",
-   "h": 210,
+   "ru": "CG Generalist",
    "s": "63FX",
-   "ig": "https://www.instagram.com/"
-  },
-  {
-   "id": "demo02",
-   "demo": true,
-   "t": "Cratere",
-   "c": "Produzione indipendente",
-   "k": "Film",
-   "ru": "FX",
    "y": 2025,
-   "d": "Estensione di set di un cratere d'impatto vista dal drone: terreno procedurale, detriti e polvere volumetrica.",
-   "h": 95
-  },
-  {
-   "id": "demo03",
-   "demo": true,
-   "t": "Linea d'acqua",
-   "c": "Brand di orologi",
-   "k": "Spot",
-   "ru": "Tracking",
-   "y": 2026,
-   "d": "Macro sott'acqua con caustiche ricostruite e particelle in sospensione aggiunte in post.",
-   "h": 195,
-   "ig": "https://www.instagram.com/"
-  },
-  {
-   "id": "demo04",
-   "demo": true,
-   "t": "Neon 63",
-   "c": "Etichetta musicale",
-   "k": "Videoclip",
-   "ru": "Design",
-   "y": 2025,
-   "d": "Insegne al neon generate in CG e fuse con le luci pratiche del set, con flicker sincronizzato alla traccia.",
-   "h": 320
-  },
-  {
-   "id": "demo05",
-   "demo": true,
-   "t": "Tempesta di neve",
-   "c": "Progetto personale",
-   "k": "3D / Motion",
-   "ru": "CGI / FX",
-   "y": 2026,
-   "d": "Villaggio innevato chiuso in una sfera: tempesta volumetrica e volo camera fino all'interno della casa principale.",
-   "h": 200,
-   "s": "63FX"
-  },
-  {
-   "id": "demo06",
-   "demo": true,
-   "t": "Stadio vuoto",
-   "c": "Brand sportivo",
-   "k": "Spot",
-   "ru": "Supervisor",
-   "y": 2026,
-   "d": "Spalti riempiti con folla procedurale e cielo sostituito per l'ora blu.",
-   "h": 140,
-   "s": "63FX"
-  },
-  {
-   "id": "demo07",
-   "demo": true,
-   "t": "Frammenti",
-   "c": "Artista emergente",
-   "k": "Videoclip",
-   "ru": "FX",
-   "y": 2024,
-   "d": "Il performer si frantuma in schegge di vetro a ritmo; simulazione rigid body guidata dall'audio.",
-   "h": 20,
-   "ig": "https://www.instagram.com/"
-  },
-  {
-   "id": "demo08",
-   "demo": true,
-   "t": "Altopiano",
-   "c": "Documentario",
-   "k": "Film",
-   "ru": "Design",
-   "y": 2025,
-   "d": "Panorami 2.5D proiettati su geometria per movimenti camera lenti sopra l'altopiano.",
-   "h": 40
-  },
-  {
-   "id": "demo09",
-   "demo": true,
-   "t": "Fumo bianco",
-   "c": "Studio di design",
-   "k": "3D / Motion",
-   "ru": "CGI",
-   "y": 2024,
-   "d": "Loop astratti di fumo per un'installazione a parete, renderizzati a 4K.",
+   "media": [
+    {
+     "type": "embed",
+     "src": "https://www-ccv.adobe.io/v1/player/ccv/C52hrSJrxY5/embed?bgcolor=%23191919&lazyLoading=true&api_key=BehancePro2View",
+     "ar": "16/9"
+    }
+   ],
+   "ig": "https://www.instagram.com/p/DYwwchHsWxj/",
+   "d": "Campagna ufficiale FIFA World Cup Hospitality. VFX di 63FX: modellazione, simulazione di folla, texturing, compositing e match move. Ho lavorato come CG Generalist.",
+   "id": "old-fifa-world-cup-hospitality",
+   "slug": "fifa-world-cup-hospitality",
    "h": 0
   },
   {
-   "id": "demo11",
-   "demo": true,
-   "t": "Flusso",
-   "c": "Bevanda energetica",
+   "t": "Dr. Bombay x Deel",
+   "c": "Campaign",
    "k": "Spot",
-   "ru": "FX",
-   "y": 2026,
-   "d": "Splash liquido in slow motion attorno alla lattina, con schiuma e gocce in sim.",
-   "h": 175
-  },
-  {
-   "id": "demo12",
-   "demo": true,
-   "t": "Rosso pista",
-   "c": "Marchio moto",
-   "k": "Spot",
-   "ru": "Compositing",
+   "ru": "Lead CG Artist",
+   "s": "63FX",
    "y": 2025,
-   "d": "Pulizia di cavi e rig, velocità aumentata con blur vettoriale e scintille aggiunte.",
-   "h": 5
+   "media": [
+    {
+     "type": "embed",
+     "src": "https://www-ccv.adobe.io/v1/player/ccv/SE6sgjHH55z/embed?bgcolor=%23191919&lazyLoading=true&api_key=BehancePro2View",
+     "ar": "16/9"
+    }
+   ],
+   "d": "Campagna Dr. Bombay x Deel con VFX di 63FX. Lead CG Artist; compositing di Giovanni De Luca, screen replacement e roto di Gennaro Prisco e Tanver Ahammed Akash.",
+   "id": "old-dr-bombay-x-deel",
+   "slug": "dr-bombay-x-deel",
+   "h": 53
   },
   {
-   "id": "demo13",
-   "demo": true,
-   "t": "Archivio",
-   "c": "Mostra temporanea",
-   "k": "3D / Motion",
-   "ru": "Design",
-   "y": 2026,
-   "d": "Centinaia di documenti sospesi nello spazio e collegati tra loro: concept per un allestimento.",
-   "h": 30
-  },
-  {
-   "id": "demo14",
-   "demo": true,
-   "t": "Ghiacciaio",
-   "c": "Cortometraggio",
-   "k": "Film",
-   "ru": "CGI",
-   "y": 2024,
-   "d": "Crepacci e seracchi in CG, neve soffiata dal vento per le inquadrature larghe.",
-   "h": 190
-  },
-  {
-   "id": "demo15",
-   "demo": true,
-   "t": "Dissolvenza",
-   "c": "Band rock",
+   "t": "Crown",
+   "c": "EXO · SM Entertainment",
    "k": "Videoclip",
-   "ru": "FX",
+   "ru": "CGI · Crown Scene",
+   "s": "63FX",
    "y": 2025,
-   "d": "I musicisti si disgregano in particelle luminose nel ritornello finale.",
-   "h": 270
+   "media": [
+    {
+     "type": "youtube",
+     "id": "BWfKkqo1Mk8"
+    }
+   ],
+   "ig": "https://www.instagram.com/p/DTvbTeKDXvg/",
+   "d": "Video ufficiale di «Crown» degli EXO, prodotto da SL8 per SM Entertainment. Con Giovanni De Luca per 63FX ho realizzato la scena della corona.",
+   "id": "old-crown",
+   "slug": "crown",
+   "h": 106
   },
   {
-   "id": "demo16",
-   "demo": true,
-   "t": "Città sommersa",
-   "c": "Produzione europea",
-   "k": "Film",
-   "ru": "Supervisor",
-   "y": 2026,
-   "d": "Piazza storica allagata: superficie d'acqua simulata e interazione con i personaggi.",
-   "h": 185,
-   "s": "63FX"
-  },
-  {
-   "id": "demo17",
-   "demo": true,
-   "t": "Canyon",
-   "c": "Fuoristrada",
-   "k": "Spot",
-   "ru": "FX",
-   "y": 2024,
-   "d": "Scie di polvere dietro il veicolo e pareti del canyon estese in altezza.",
-   "h": 25
-  },
-  {
-   "id": "demo18",
-   "demo": true,
-   "t": "Ologramma",
-   "c": "Azienda tech",
-   "k": "3D / Motion",
-   "ru": "Tracking",
-   "y": 2025,
-   "d": "Interfacce olografiche tracciate sulle mani del presentatore.",
-   "h": 180
-  },
-  {
-   "id": "demo19",
-   "demo": true,
-   "t": "Campo di grano",
-   "c": "Pastificio",
-   "k": "Spot",
-   "ru": "CGI",
-   "y": 2026,
-   "d": "Distesa di spighe in CG mossa dal vento, raccordata con il campo reale in primo piano.",
-   "h": 55
-  },
-  {
-   "id": "demo20",
-   "demo": true,
-   "t": "Notte in metro",
-   "c": "Rapper",
+   "t": "PUNG!",
+   "c": "MADEIN",
    "k": "Videoclip",
-   "ru": "Compositing",
+   "ru": "CG Lighting",
+   "s": "63FX",
    "y": 2025,
-   "d": "Rimozione della troupe dai riflessi dei vetri e transizioni glitch tra i vagoni.",
-   "h": 250
+   "media": [
+    {
+     "type": "youtube",
+     "id": "aer_X9NmhTc"
+    }
+   ],
+   "ig": "https://www.instagram.com/reel/DVdfUZXgcue/",
+   "d": "Video ufficiale di «PUNG!» delle MADEIN. Post produzione 815POST; per 63FX mi sono occupato di illuminazione e GI.",
+   "id": "old-pung",
+   "slug": "pung",
+   "h": 159
   },
   {
-   "id": "demo21",
-   "demo": true,
-   "t": "Eruzione",
-   "c": "Docufiction",
-   "k": "Film",
-   "ru": "FX",
-   "y": 2026,
-   "d": "Colata lavica e colonna di cenere per la ricostruzione di un'eruzione storica.",
-   "h": 12
-  },
-  {
-   "id": "demo22",
-   "demo": true,
-   "t": "Riflessi",
-   "c": "Occhiali da sole",
-   "k": "Spot",
-   "ru": "Compositing",
-   "y": 2024,
-   "d": "Paesaggi inseriti nelle lenti con distorsione corretta frame per frame.",
-   "h": 45
-  },
-  {
-   "id": "demo23",
-   "demo": true,
-   "t": "Orbita",
-   "c": "Festival",
-   "k": "3D / Motion",
-   "ru": "Design",
-   "y": 2025,
-   "d": "Sigla del festival: anelli di immagini in orbita attorno al logo.",
-   "h": 230
-  },
-  {
-   "id": "demo24",
-   "demo": true,
-   "t": "Bosco",
-   "c": "Fiction",
-   "k": "Film",
-   "ru": "CGI",
-   "y": 2024,
-   "d": "Nebbia volumetrica tra gli alberi e una creatura intravista solo nelle silhouette.",
-   "h": 110
-  },
-  {
-   "id": "demo25",
-   "demo": true,
-   "t": "Sabbia",
-   "c": "Cantautrice",
+   "t": "HomeRUN",
+   "c": "Nowz",
    "k": "Videoclip",
-   "ru": "FX",
-   "y": 2026,
-   "d": "Il volto della cantante si forma e si disfa in sabbia portata dal vento.",
-   "h": 35
-  },
-  {
-   "id": "demo26",
-   "demo": true,
-   "t": "Folla",
-   "c": "Operatore telefonico",
-   "k": "Spot",
-   "ru": "Compositing",
+   "ru": "Lighting",
+   "s": "63FX",
    "y": 2025,
-   "d": "Trenta comparse moltiplicate in una piazza piena, con tiling a camera mossa.",
-   "h": 340
+   "media": [
+    {
+     "type": "youtube",
+     "id": "7f8P8eg7Olw"
+    }
+   ],
+   "d": "Video ufficiale di «HomeRUN» di Nowz. Nel team 3D guidato da 6iod3 ho curato il lighting.",
+   "id": "old-homerun",
+   "slug": "homerun",
+   "h": 212
   },
   {
-   "id": "demo27",
-   "demo": true,
-   "t": "Laboratorio",
-   "c": "Azienda farmaceutica",
-   "k": "3D / Motion",
-   "ru": "Design",
+   "t": "Going Professional",
+   "c": "Kai Cenat",
+   "k": "Videoclip",
+   "ru": "Graffiti Design",
+   "s": "Shortcut Creatives",
    "y": 2024,
-   "d": "Animazione di molecole e strumenti per un video istituzionale.",
-   "h": 160
+   "media": [
+    {
+     "type": "youtube",
+     "id": "EGV27DF0Z18",
+     "start": 74
+    }
+   ],
+   "ig": "https://www.instagram.com/p/DAau8SdOZ3P/",
+   "d": "Prodotto da Blackscreen Productions, VFX di Shortcut Creatives. Ho disegnato i graffiti.",
+   "id": "old-going-professional",
+   "slug": "going-professional",
+   "h": 265
   },
   {
-   "id": "demo28",
-   "demo": true,
-   "t": "Ultima luce",
-   "c": "Lungometraggio",
-   "k": "Film",
-   "ru": "Supervisor",
-   "y": 2026,
-   "d": "Scene girate di giorno trasformate in notte, con cielo stellato e luci di città.",
-   "h": 28
+   "t": "Pilates",
+   "c": "Kairo Keiz",
+   "k": "Videoclip",
+   "ru": "Graphic Design",
+   "y": 2025,
+   "media": [
+    {
+     "type": "youtube",
+     "id": "i4dy_WG_ouI"
+    }
+   ],
+   "ig": "https://www.instagram.com/p/DNLHmIGMcZO/",
+   "d": "Video ufficiale di «Pilates» di Kairo Keiz, prodotto da DON Production. Graphic design.",
+   "id": "old-pilates",
+   "slug": "pilates",
+   "h": 318
+  },
+  {
+   "t": "NMB",
+   "c": "Sfera Ebbasta & Shiva",
+   "k": "Videoclip",
+   "ru": "VFX",
+   "y": 2025,
+   "media": [
+    {
+     "type": "youtube",
+     "id": "cOYBSHln0Ag"
+    }
+   ],
+   "ig": "https://www.instagram.com/p/DBLyoeONkkg/",
+   "d": "Video ufficiale di «NMB», prodotto da Oceancode con la regia di Late Milk. VFX artist insieme a 6iod3 e Alessandro Manoli.",
+   "id": "old-nmb",
+   "slug": "nmb",
+   "h": 11
+  },
+  {
+   "t": "BIANCA",
+   "c": "Rrari dal Tacco ft. Kid Yugi",
+   "k": "Visual",
+   "ru": "CGI",
+   "y": 2025,
+   "media": [
+    {
+     "type": "youtube",
+     "id": "1Xv4K9B052s"
+    }
+   ],
+   "d": "Contenuti per il brano «BIANCA», per Spotify e YouTube, realizzati interamente in 3D. Direzione creativa di Domzdaay.",
+   "id": "old-bianca",
+   "slug": "bianca",
+   "h": 64
+  },
+  {
+   "t": "Altomare / Whisky",
+   "c": "Vins",
+   "k": "Trailer",
+   "ru": "CGI",
+   "s": "Expresso × Shortcut Creatives",
+   "y": 2025,
+   "media": [
+    {
+     "type": "embed",
+     "src": "https://www-ccv.adobe.io/v1/player/ccv/Qj8mbNGbXCk/embed?bgcolor=%23191919&lazyLoading=true&api_key=BehancePro2View",
+     "ar": "16/9"
+    }
+   ],
+   "d": "Trailer e contenuti per Vins, regia di Domzdaay. Ho curato la CGI.",
+   "id": "old-altomare-whisky",
+   "slug": "altomare-whisky",
+   "h": 117
+  },
+  {
+   "t": "Going Hard 3",
+   "c": "Tony Boy",
+   "k": "Trailer",
+   "ru": "CGI",
+   "s": "Shortcut Creatives",
+   "y": 2025,
+   "media": [
+    {
+     "type": "embed",
+     "src": "https://www-ccv.adobe.io/v1/player/ccv/RE4cbXrVN5N/embed?bgcolor=%23191919&lazyLoading=true&api_key=BehancePro2View",
+     "ar": "16/9"
+    }
+   ],
+   "d": "Trailer di Going Hard 3 di Tony Boy, diretto da Lorenzo Coltella. VFX di Shortcut Creatives con supervisione di Mario Stabile; nel team CGI.",
+   "id": "old-going-hard-3",
+   "slug": "going-hard-3",
+   "h": 170
+  },
+  {
+   "t": "Calcolatrici",
+   "c": "Sfera Ebbasta",
+   "k": "Videoclip",
+   "ru": "Title Card & HUD",
+   "s": "Shortcut Creatives",
+   "y": 2024,
+   "media": [
+    {
+     "type": "youtube",
+     "id": "N4pqbTEvM_8"
+    }
+   ],
+   "ig": "https://www.instagram.com/p/C2xLlDtNB_S/",
+   "d": "Video ufficiale di «Calcolatrici», regia di Reyken. Ho realizzato la title card e la grafica HUD del GPS.",
+   "id": "old-calcolatrici",
+   "slug": "calcolatrici",
+   "h": 223
+  },
+  {
+   "t": "Ancora",
+   "c": "Vins",
+   "k": "Videoclip",
+   "ru": "Title Design",
+   "s": "Expresso",
+   "y": 2024,
+   "media": [
+    {
+     "type": "youtube",
+     "id": "iz6o_alaO9k"
+    }
+   ],
+   "ig": "https://www.instagram.com/p/C-cx2NptAJx/",
+   "d": "Video ufficiale di «Ancora» di Vins, una produzione Expresso Creative. Titoli e crediti.",
+   "id": "old-ancora",
+   "slug": "ancora",
+   "h": 276
+  },
+  {
+   "t": "PLUH",
+   "c": "Shiva",
+   "k": "Videoclip",
+   "ru": "Title Design",
+   "s": "Shortcut Creatives",
+   "y": 2024,
+   "media": [
+    {
+     "type": "youtube",
+     "id": "aZ7ijVhq0zw"
+    }
+   ],
+   "d": "Video ufficiale di «PLUH» di Shiva. Title design; VFX di 6iod3, 3D di Domo.",
+   "id": "old-pluh",
+   "slug": "pluh",
+   "h": 329
+  },
+  {
+   "t": "Mentalità Antica",
+   "c": "Rrari dal Tacco",
+   "k": "Videoclip",
+   "ru": "CGI + VHS",
+   "s": "Shortcut Creatives",
+   "y": 2024,
+   "media": [
+    {
+     "type": "youtube",
+     "id": "Y44ai0XLMok"
+    }
+   ],
+   "d": "Video prodotto da Shortcut Creatives con la regia di Domzdaay. CGI ed effetto VHS.",
+   "id": "old-mentalita-antica",
+   "slug": "mentalita-antica",
+   "h": 22
+  },
+  {
+   "t": "The College Dropout",
+   "c": "Kanye West · Cover Remake",
+   "k": "Personale",
+   "ru": "3D",
+   "y": 2024,
+   "media": [
+    {
+     "type": "embed",
+     "src": "https://www-ccv.adobe.io/v1/player/ccv/Jh7EMHW77Pr/embed?bgcolor=%23191919&lazyLoading=true&api_key=BehancePro2View",
+     "ar": "16/9"
+    }
+   ],
+   "ig": "https://www.instagram.com/p/C_20aK2tSl-/",
+   "d": "Rifacimento della copertina di The College Dropout, realizzato da zero: modellazione, simulazioni e animazione. Un album che parla di trovare la propria strada: per me un nuovo inizio dopo la scuola.",
+   "id": "old-the-college-dropout",
+   "slug": "the-college-dropout",
+   "h": 75
   }
  ]
 };

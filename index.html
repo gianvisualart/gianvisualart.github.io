@@ -6,15 +6,17 @@
 <title>Gianluca Schiralli</title>
 <meta name="claude:search" content="Sito portfolio di Gianluca Schiralli, VFX artist e designer: ogni progetto è una miniatura con nome e ruolo, collegata da linee curve leggermente vibranti a un minuscolo punto luminoso. Tre viste (sfera 3D, due ruote contrapposte, lista) e una scheda progetto con carosello di video, embed YouTube e foto di formati diversi. Bianco e nero con tema scuro o chiaro, immagini retinate a 1 bit e una grana leggerissima da schermo LCD.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;700&family=Fragment+Mono&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
+@font-face{font-family:"DM Mono";src:url(fonts/DMMono-Medium.woff) format("woff"),url(fonts/DMMono-Medium.ttf) format("truetype");font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:"DM Mono";src:url(fonts/DMMono-MediumItalic.woff) format("woff"),url(fonts/DMMono-MediumItalic.ttf) format("truetype");font-weight:100 900;font-style:italic;font-display:swap}
 /* VOICE: asciutto, tecnico, come un vecchio terminale monocromatico.
    IDEA: la finestra di un camera tracker: ogni progetto è un punto tracciato, legato a un minuscolo punto luminoso.
    PICTURE: la costellazione a tutto schermo: sfera, due ruote contrapposte o lista a ventaglio; immagini retinate a 1 bit.
    COLOUR and TYPE: solo bianco e nero (tema scuro o chiaro, invertito); grotesk stile Neue Haas per i testi, mono per le etichette.
    LAYOUT: nome e contatti in alto, VIEW in basso al centro, progetto aperto a destra della lista (a tutto schermo su telefono). */
 :root{color-scheme:dark;--bg:#000;--ink:#fff;--dim:rgba(255,255,255,.58);--line:rgba(255,255,255,.28);--pill:#151515;--pillh:#2a2a2a;--glow:rgba(255,255,255,.5);--glow2:rgba(255,255,255,.12);
-  --sans:"Neue Haas Grotesk Display Pro","Neue Haas Grotesk Text Pro","Helvetica Neue",Helvetica,"Inter Tight",Arial,sans-serif;--mono:"Fragment Mono",ui-monospace,monospace}
+  --sans:"Neue Haas Grotesk Display Pro","Neue Haas Grotesk Text Pro","Helvetica Neue",Helvetica,"Inter Tight",Arial,sans-serif;--mono:"DM Mono",ui-monospace,monospace}
 :root.light{color-scheme:light;--bg:#fff;--ink:#000;--dim:rgba(0,0,0,.55);--line:rgba(0,0,0,.28);--pill:#ececec;--pillh:#d9d9d9;--glow:rgba(0,0,0,.35);--glow2:rgba(0,0,0,.08)}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
@@ -37,7 +39,7 @@ html:not(.kb) :focus-visible{outline:none}
 .anim{position:absolute;inset:0}
 .card.hov,.card:focus-visible{border-color:var(--ink);outline:none}
 .co,.ro{position:absolute;left:-1px;white-space:nowrap;pointer-events:none;text-align:left;line-height:1.2;font-family:var(--mono);transition:opacity .3s}
-.co{bottom:calc(100% + 4px);transform-origin:0 100%;transform:scale(var(--is,1));font-size:10px;font-weight:500}
+.co{bottom:calc(100% + 4px);transform-origin:0 100%;transform:scale(var(--is,1));font:500 12px/1.1 var(--sans);letter-spacing:-.01em}
 .ro{top:calc(100% + 4px);transform-origin:0 0;transform:scale(var(--is,1));font-size:9px;color:var(--dim)}
 .meta{position:absolute;left:100%;top:-1px;transform-origin:0 0;transform:scale(var(--is,1));width:var(--mw,250px);padding-left:16px;
   text-align:left;opacity:0;pointer-events:none;transition:opacity .4s}
@@ -198,6 +200,11 @@ const ytThumb=id=>`https://i.ytimg.com/vi/${String(id).replace(/[^\w-]/g,'')}/hq
 function coverOf(p){if(p.cover&&p.cover.src)return p.cover;const pv=p.preview;if(pv&&pv.poster)return{src:pv.poster};if(pv&&pv.type==='image'&&pv.src)return{src:pv.src};
   for(const m of p.media){if(m.type==='image'&&m.src)return m;if(m.type==='video'&&m.poster)return{src:m.poster};if(m.type==='youtube'&&m.id)return{src:ytThumb(m.id)}}return null}
 const COV=P.map(coverOf);
+const slugify=t=>String(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'progetto';
+{const used={};P.forEach(p=>{let b=slugify(p.slug||p.t),k=b,n=2;while(used[k])k=b+'-'+n++;used[k]=1;p.slug=k})}
+const bySlug=h=>P.findIndex(p=>p.slug===decodeURIComponent(h||''));
+const setURL=i=>{const u=location.pathname+location.search+(i>=0?'#'+P[i].slug:'');if(location.pathname+location.search+location.hash!==u)history.replaceState(null,'',u);
+  document.title=i>=0?`${P[i].t} — ${SET.name||'Gianluca Schiralli'}`:(SET.name||'Gianluca Schiralli')};
 const N=P.length,$=s=>document.querySelector(s),root=document.documentElement;
 const stage=$('#stage'),cv=$('#lines'),ctx=cv.getContext('2d'),hub=$('#hub'),V=$('#view');
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -277,10 +284,12 @@ $('#theme').onclick=()=>setTheme(!LIGHT);setTheme(LIGHT);
 function setMode(m){if(m===mode&&stage.dataset.m)return;if(V.classList.contains('on'))closeV();
   mode=m;stage.dataset.m=m;stage.classList.toggle('list',m==='lista');sv=0;
   for(const b of document.querySelectorAll('.vw button'))b.setAttribute('aria-pressed',b.dataset.v===m);
-  if(location.hash.slice(1)!==m)history.replaceState(null,'','#'+m)}
+}
 document.querySelector('.vw').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setMode(b.dataset.v)});
-const fromHash=()=>{const h=location.hash.slice(1);setMode(['sfera','ruote','lista'].includes(h)?h:'sfera')};
-addEventListener('hashchange',fromHash);fromHash();
+let pend=-1;
+{const h=location.hash.slice(1),old={sfera:'sfera',ruote:'ruote',lista:'lista',sphere:'sfera',wheels:'ruote',list:'lista'};setMode(old[h]||'sfera');
+  if(old[h])history.replaceState(null,'',location.pathname+location.search);else pend=bySlug(h)}
+addEventListener('hashchange',()=>{const i=bySlug(location.hash.slice(1));if(i>=0){if(i!==open)openP(i)}else if(V.classList.contains('on')&&open>=0)closeV()});
 
 /* puntatore */
 stage.addEventListener('pointerdown',e=>{if(e.button||busy)return;drag={x:e.clientX,y:e.clientY,m:0,t:e.target.closest('.card')};sv=0;va=0;
@@ -324,7 +333,8 @@ const dockR=()=>{const l=G.dl||W*.5;return{left:l,top:84,width:Math.max(300,W-l-
 const MX='<button class="mx" aria-label="Schermo intero"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>';
 function mediaItem(m,i,k,big){const ar=esc(m.ar||'16/9'),X=big?'':MX;
   if(m.type==='youtube'){const id=String(m.id||'').replace(/[^\w-]/g,'');
-    return `<div class="mi" style="--ar:16/9">${id?`<iframe src="https://www.youtube-nocookie.com/embed/${id}?rel=0" title="Video YouTube" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe><a class="ytl" href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener">Apri su YouTube</a>`:'<div class="yt"><b>Embed YouTube</b><span>inserisci l\'ID del video nel campo id</span></div>'}${X}</div>`}
+    return `<div class="mi" style="--ar:16/9">${id?`<iframe src="https://www.youtube-nocookie.com/embed/${id}?rel=0${+m.start?`&start=${+m.start}`:''}" title="Video YouTube" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe><a class="ytl" href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener">Apri su YouTube</a>`:'<div class="yt"><b>Embed YouTube</b><span>inserisci l\'ID del video nel campo id</span></div>'}${X}</div>`}
+  if(m.type==='embed'&&/^https:\/\//.test(m.src||''))return `<div class="mi" style="--ar:${ar}"><iframe src="${esc(m.src)}" title="Video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe>${X}</div>`;
   if(m.type==='video')return `<div class="mi" style="--ar:${ar}"><video src="${esc(m.src)}" ${m.poster?`poster="${esc(m.poster)}"`:''} controls playsinline preload="metadata"></video>${X}</div>`;
   if(m.type==='image'){const set=(m.set||[]).map(v=>`${esc(v.src)} ${+v.w}w`).join(', ');
     return `<div class="mi" style="--ar:${ar}"><img src="${esc(m.src)}"${set?` srcset="${set}" sizes="${big?'92vw':'(max-width:999px) 100vw, 55vw'}"`:''} alt="" loading="lazy" decoding="async">${X}</div>`}
@@ -374,7 +384,7 @@ function stopMedia(){for(const v of document.querySelectorAll('#vbody video'))v.
 let swapping=false;
 async function swapTo(i,dir){if(swapping||i===open)return;swapping=true;const b=$('#vbody');
   if(!RM)await b.animate([{opacity:1,transform:'none',filter:'none'},{opacity:0,transform:`translateX(${-dir*48}px)`,filter:'blur(2px)'}],{duration:180,easing:'cubic-bezier(.5,0,.9,.4)'}).finished.catch(()=>{});
-  stopMedia();if(open>=0)cards[open].style.visibility='';open=i;cards[i].style.visibility='hidden';fill(i);
+  stopMedia();if(open>=0)cards[open].style.visibility='';open=i;cards[i].style.visibility='hidden';fill(i);setURL(i);
   if(V.classList.contains('dock')){const y=G.top+i*G.rowH-scroll;if(y<G.top-20||y>H-G.ch-90)scrollTo(i)}
   if(!RM)b.animate([{opacity:0,transform:`translateX(${dir*48}px)`,filter:'blur(2px)'},{opacity:1,transform:'none',filter:'none'}],{duration:340,easing:'cubic-bezier(.1,.6,.2,1)'});
   swapping=false}
@@ -385,14 +395,14 @@ function openP(i,dir){if(busy)return;
     if(mode!=='lista'){setMode('lista');scrollTo(i);busy=true;setTimeout(()=>{busy=false;openP(i)},RM?60:760);return}
     const y=G.top+i*G.rowH-scroll;if(y<G.top-20||y>H-G.ch-90){scrollTo(i);busy=true;setTimeout(()=>{busy=false;openP(i)},RM?60:450);return}
   }
-  open=i;V.classList.toggle('dock',dockOK());fill(i);grow(cards[i],dockOK());cards[i].style.visibility='hidden'}
+  open=i;V.classList.toggle('dock',dockOK());fill(i);grow(cards[i],dockOK());cards[i].style.visibility='hidden';setURL(i)}
 function openAbout(){if(busy||V.classList.contains('on'))return;open=-1;V.classList.remove('dock');V.setAttribute('aria-label','Gianluca Schiralli');
   $('#vbody').innerHTML=`<div id="vabout">Gianluca<br>Schiralli</div><div class="info"><p class="ix">VFX Artist / Designer</p>
    <p>Effetti visivi per spot, film e videoclip: tracking, compositing, CG e simulazioni, dal set alla consegna. Ogni rettangolo è un progetto collegato al punto.</p>
    <dl class="ab"><dt>Ruoli</dt><dd>CGI, FX, Compositing, Tracking, Design, Supervisor</dd><dt>Email</dt><dd><a href="mailto:gianvisualart@gmail.com">gianvisualart@gmail.com</a></dd>
    <dt>Instagram</dt><dd><a href="${$('#ig').href}" target="_blank" rel="noopener">Instagram</a></dd></dl></div>`;
   grow($('#brand'),false)}
-function closeV(){if(busy||!V.classList.contains('on'))return;closeLB();busy=true;stopMedia();V.classList.remove('full');V.scrollTop=0;
+function closeV(){if(busy||!V.classList.contains('on'))return;closeLB();busy=true;setURL(-1);stopMedia();V.classList.remove('full');V.scrollTop=0;
   const el=open>=0?cards[open]:$('#brand');place(el.getBoundingClientRect());
   setTimeout(()=>{V.classList.remove('on','tr','dock');V.setAttribute('aria-hidden','true');$('#vbody').innerHTML='';
     if(open>=0){cards[open].style.visibility='';cards[open].focus({preventScroll:true})}open=-1;busy=false},MS)}
@@ -402,11 +412,11 @@ function runLoader(){const ld=$('#ld'),bar=ld.querySelector('.bar i'),pc=$('#pcn
   const step=()=>{const t=Math.min(1,(performance.now()-T0)/D),e=t<.35?t*1.5:t<.6?.525+(t-.35)*.25:t<.8?.59+(t-.6)*1.5:.89+(t-.8)*.55;
     p=Math.max(p,Math.min(1,t<1?e:1));bar.style.width=(p*100).toFixed(1)+'%';pc.textContent=String(Math.round(p*100)).padStart(3,'0');
     if(t<1)return requestAnimationFrame(step);
-    setTimeout(()=>{ld.classList.add('out');intro=performance.now()+250;vy=RM?0:.014;setTimeout(()=>{ld.hidden=true},800)},RM?0:260)};
+    setTimeout(()=>{ld.classList.add('out');intro=performance.now()+250;vy=RM?0:.014;setTimeout(()=>{ld.hidden=true},800);if(pend>=0){const i=pend;pend=-1;setTimeout(()=>openP(i),RM?100:1400)}},RM?0:260)};
   requestAnimationFrame(step)}
 function restart(){if(LB.classList.contains('on'))closeLB();
   if(V.classList.contains('on')){stopMedia();V.classList.remove('on','tr','dock','full');V.setAttribute('aria-hidden','true');$('#vbody').innerHTML='';if(open>=0)cards[open].style.visibility='';open=-1;busy=false}
-  setHov(-1);setMode('sfera');rx=-.25;ry=0;vx=0;vy=0;zoom=1.45;scroll=0;sv=0;wa=wt=0;va=0;bgA=0;
+  setHov(-1);setURL(-1);pend=-1;setMode('sfera');rx=-.25;ry=0;vx=0;vy=0;zoom=1.45;scroll=0;sv=0;wa=wt=0;va=0;bgA=0;
   for(const s of st){s.x=W/2;s.y=H/2;s.s=.05;s.o=0}runLoader()}
 $('#brand').onclick=restart;$('#brand').setAttribute('aria-label','Gianluca Schiralli, ricomincia');
 addEventListener('resize',()=>{if(!V.classList.contains('full'))return;if(V.classList.contains('dock')&&!dockOK())V.classList.remove('dock');
@@ -452,7 +462,8 @@ function frame(){
     const c=cards[i];c.style.transform=`translate3d(${s.x-CW/2}px,${s.y-CH/2}px,0) scale(${s.s})`;
     c.style.setProperty('--is',Math.min(3,1/s.s).toFixed(3));
     c.style.opacity=s.o.toFixed(3);c.style.zIndex=i===hov?1500:Math.round(1000-tz*400);
-    c.style.pointerEvents=s.o<.15?'none':'';c.tabIndex=s.o<.15?-1:0;
+    const off=s.o<.15||(mode==='sfera'&&tz>.08&&i!==hov);c.style.pointerEvents=off?'none':'';c.tabIndex=off?-1:0;
+    if(i===hov&&mode==='sfera'&&tz>.35)setHov(-1);
     const bl=mode==='sfera'&&i!==hov?Math.round(Math.max(0,tz-.05)*6)/2:0;if(bl!==s.b){s.b=bl;c.style.filter=bl?`blur(${bl}px)`:''}
   }
   hub.style.transform=`translate3d(${hx}px,${hy}px,0)`;

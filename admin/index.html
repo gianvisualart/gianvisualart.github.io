@@ -7,10 +7,11 @@
 <meta name="referrer" content="no-referrer">
 <title>Gestione</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;700&family=Fragment+Mono&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
+@font-face{font-family:"DM Mono";src:url(../fonts/DMMono-Medium.woff) format("woff"),url(../fonts/DMMono-Medium.ttf) format("truetype");font-weight:100 900;font-display:swap}
 :root{color-scheme:dark;--bg:#000;--ink:#fff;--dim:rgba(255,255,255,.58);--line:rgba(255,255,255,.2);--pill:#151515;--pillh:#2a2a2a;
-  --sans:"Neue Haas Grotesk Display Pro","Helvetica Neue",Helvetica,"Inter Tight",Arial,sans-serif;--mono:"Fragment Mono",ui-monospace,monospace}
+  --sans:"Neue Haas Grotesk Display Pro","Helvetica Neue",Helvetica,"Inter Tight",Arial,sans-serif;--mono:"DM Mono",ui-monospace,monospace}
 :root.light{color-scheme:light;--bg:#fff;--ink:#000;--dim:rgba(0,0,0,.58);--line:rgba(0,0,0,.2);--pill:#ececec;--pillh:#d9d9d9}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--sans)}
@@ -341,6 +342,11 @@ async function saveDB(msg){const pub=[],dr=[];
   const site={version:1,updated:new Date().toISOString(),settings:DB.settings,projects:pub};
   await store.write('data/projects.js','window.SITE='+JSON.stringify(site,null,1)+';\n',msg||'Aggiorna progetti');
   await store.write('data/drafts.enc.json',JSON.stringify(await seal(DK,enc.encode(JSON.stringify(dr)))),msg||'Aggiorna bozze')}
+function parseEmbed(raw){let s=String(raw).trim();const m0=s.match(/src=["']([^"']+)["']/);if(m0)s=m0[1];s=s.replace(/&amp;/g,'&');
+  const id=ytId(s);if(id){const t=s.match(/[?&](?:t|start)=(\d+)/);return t?{type:'youtube',id,start:+t[1]}:{type:'youtube',id}}
+  let v=s.match(/vimeo\.com\/(?:video\/)?(\d+)/);if(v)return{type:'embed',src:'https://player.vimeo.com/video/'+v[1],ar:'16/9'};
+  if(/^https:\/\/www-ccv\.adobe\.io\/v1\/player\/ccv\/[\w-]+\/embed/.test(s))return{type:'embed',src:s,ar:'16/9'};
+  if(/^https:\/\/[\w.-]+\/\S+$/.test(s)&&/embed|player/.test(s))return{type:'embed',src:s,ar:'16/9'};return null}
 const ytId=s=>{s=String(s).trim();const m=s.match(/(?:youtu\.be\/|[?&]v=|\/shorts\/|\/embed\/|\/live\/)([\w-]{11})/);return m?m[1]:/^[\w-]{11}$/.test(s)?s:''};
 const ytThumb=id=>`https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
 function coverSrc(p){if(p._coverUrl)return p._coverUrl;if(p.cover&&p.cover.src)return res(p.cover.set?p.cover.set[0].src:p.cover.src);
@@ -411,10 +417,10 @@ function openEditor(p){
      <label>Anteprima animata (video breve .mp4/.webm oppure GIF)</label><div class="slot" id="e-prev"></div><div style="height:14px"></div>
      <label>Copertina (immagine)</label><div class="slot" id="e-cover"></div></div>
    <div class="box"><h2>Contenuti</h2>
-     <p class="dim" style="font-size:14px">Foto, video ed embed YouTube, in qualsiasi formato e ordine: sul sito diventano il carosello del progetto. Le foto vengono ottimizzate in più risoluzioni; i video restano come li carichi.</p>
+     <p class="dim" style="font-size:14px">Foto, video ed embed (YouTube, Vimeo, Adobe…), in qualsiasi formato e ordine: sul sito diventano il carosello del progetto. Le foto vengono ottimizzate in più risoluzioni; i video restano come li carichi.</p>
      <ul class="ml" id="e-media"></ul>
      <div class="row"><button class="btn sm" id="e-addf">Aggiungi foto o video</button>
-       <div style="display:flex;gap:8px;flex:1 1 280px"><input type="text" id="e-yt" placeholder="Link o ID di YouTube" aria-label="Link o ID di YouTube"><button class="btn sm" id="e-addyt">Aggiungi</button></div></div>
+       <div style="display:flex;gap:8px;flex:1 1 280px"><input type="text" id="e-yt" placeholder="Link YouTube, Vimeo o codice embed" aria-label="Link YouTube, Vimeo o codice embed"><button class="btn sm" id="e-addyt">Aggiungi</button></div></div>
      <input type="file" id="e-files" accept="image/*,video/*" multiple hidden><input type="file" id="e-pfile" accept="video/mp4,video/webm,image/gif,image/*" hidden><input type="file" id="e-cfile" accept="image/*" hidden></div>
    <label>Stato</label><div class="seg"><label><input type="radio" name="e-st" value="draft" ${ED.status!=='public'?'checked':''}>Bozza (solo tu la vedi)</label><label><input type="radio" name="e-st" value="public" ${ED.status==='public'?'checked':''}>Pubblico</label></div>
    <p class="err" id="e-err" hidden></p>
@@ -424,7 +430,7 @@ function openEditor(p){
   $('#e-addf').onclick=()=>$('#e-files').click();
   $('#e-files').onchange=e=>{for(const f of e.target.files){const isV=f.type.startsWith('video/');if(!isV&&!f.type.startsWith('image/'))continue;
     ED.media.push({type:isV?'video':'image',_file:f,_url:URL.createObjectURL(f),_name:f.name})}e.target.value='';drawMedia()};
-  const addYt=()=>{const id=ytId($('#e-yt').value);if(!id)return err('e-err','Link YouTube non riconosciuto.');err('e-err','');ED.media.push({type:'youtube',id});$('#e-yt').value='';drawMedia()};
+  const addYt=()=>{const m=parseEmbed($('#e-yt').value);if(!m)return err('e-err','Link non riconosciuto: usa un link YouTube, Vimeo o il codice embed di un player.');err('e-err','');ED.media.push(m);$('#e-yt').value='';drawMedia()};
   $('#e-addyt').onclick=addYt;$('#e-yt').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();addYt()}};
   $('#e-media').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;const i=+b.dataset.i,a=b.dataset.m,M=ED.media;
     if(a==='del'){ED._trash.push(...filesOf(M[i]));M.splice(i,1)}else{const j=i+(a==='up'?-1:1);[M[i],M[j]]=[M[j],M[i]]}drawMedia()};
@@ -441,7 +447,8 @@ function drawSlots(){
   $('#e-cover').innerHTML=(cu?thumb(cu):'<span class="th">automatica</span>')+`<button class="btn sm" data-s="pick">${cu?'Sostituisci':'Carica'}</button>${cu?'<button class="btn sm" data-s="rm">Rimuovi</button>':''}`}
 function drawMedia(){const M=ED.media;
   $('#e-media').innerHTML=M.length?M.map((m,i)=>{let t,l;
-    if(m.type==='youtube'){t=thumb(m.id?ytThumb(m.id):'');l='YouTube · '+(m.id||'da impostare')}
+    if(m.type==='youtube'){t=thumb(m.id?ytThumb(m.id):'');l='YouTube · '+(m.id||'da impostare')+(m.start?' · da '+m.start+'s':'')}
+    else if(m.type==='embed'){t='<span class="th">embed</span>';let h='';try{h=new URL(m.src).hostname}catch(e){}l='Embed · '+h}
     else if(m.type==='video'){t=m._url?`<video class="th" src="${esc(m._url)}" muted preload="metadata"></video>`:thumb(res(m.poster));l='Video · '+(m._name||m.src.split('/').pop())+(m._file?' · '+(m._file.size/1e6).toFixed(1)+' MB':'')}
     else if(m.type==='image'){t=thumb(m._url||res(m.set?m.set[0].src:m.src));l='Foto · '+(m._name||m.src.split('/').pop())+(m.w?` · ${m.w}×${m.h}`:'')}
     else{t=thumb('');l='Segnaposto di esempio · '+(m.ar||'')}
