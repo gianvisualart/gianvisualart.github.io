@@ -1,6 +1,6 @@
 window.SITE={
  "version": 1,
- "updated": "2026-12-08T15:07:04.645Z",
+ "updated": "2026-12-08T16:20:15.537Z",
  "settings": {
   "name": "Gianluca Schiralli",
   "role": "VFX Artist / Designer",
@@ -112,17 +112,6 @@ window.SITE={
    "y": 2024,
    "d": "Loop astratti di fumo per un'installazione a parete, renderizzati a 4K.",
    "h": 0
-  },
-  {
-   "id": "demo10",
-   "demo": true,
-   "t": "Porto",
-   "c": "Serie TV",
-   "k": "Film",
-   "ru": "Supervisor",
-   "y": 2025,
-   "d": "Porto d'epoca ricostruito oltre il primo piano reale, con navi e gru in CG.",
-   "h": 220
   },
   {
    "id": "demo11",
