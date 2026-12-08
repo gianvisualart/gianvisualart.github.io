@@ -259,7 +259,9 @@ const pwCheck=(a,b)=>a.length<10?'La password deve avere almeno 10 caratteri.':a
 
 /* ---------- accesso ---------- */
 async function boot(){
-  if(!window.crypto||!crypto.subtle){$('#v-load p').textContent='Questa pagina va aperta da https o da file locale, con un browser aggiornato.';return}
+  if(!window.crypto||!crypto.subtle){const P=$('#v-load p');
+    if(location.protocol==='http:'){const u='https://'+location.host+location.pathname;P.innerHTML='La gestione funziona solo in modo sicuro (https).<br>Se il certificato del dominio è già attivo: <a href="'+esc(u)+'">'+esc(u)+'</a><br><br>Altrimenti attivalo su GitHub: Settings → Pages → Enforce HTTPS.';P.classList.remove('dim');P.style.font='15px/1.6 var(--sans)'}
+    else P.textContent='Questa pagina va aperta da https o da file locale, con un browser aggiornato.';return}
   await new Promise(r=>{const s=document.createElement('script');s.src='vault.js?t='+Date.now();s.onload=s.onerror=r;document.head.appendChild(s)});
   let v=window.__VAULT__||null;try{const l=JSON.parse(localStorage.getItem('gs-vault')||'null');if(l&&(!v||l.ts>v.ts))v=l}catch(e){}
   VAULT=v;if(!VAULT)return show('v-setup');
