@@ -329,7 +329,7 @@ function ithumbs(){I.forEach((x,j)=>{iSize(j);const im=icards[j].querySelector('
 const IP=I.map((_,j)=>{const y=1-2*(j+.5)/Math.max(NI,1),r=Math.sqrt(1-y*y),f=j*GA+.4,rr=.42+.58*((j*.618034+.3)%1);return{x:Math.cos(f)*r*rr,y:y*rr,z:Math.sin(f)*r*rr}});
 const IE=[];{const seen=new Set();for(let j=0;j<NI;j++){const d=IP.map((p,k)=>[k,(p.x-IP[j].x)**2+(p.y-IP[j].y)**2+(p.z-IP[j].z)**2]).filter(v=>v[0]!==j).sort((a,b)=>a[1]-b[1]).slice(0,3);
   for(const [k] of d){const key=Math.min(j,k)+'-'+Math.max(j,k);if(!seen.has(key)){seen.add(key);IE.push([j,k])}}}}
-const IR=I.map((_,j)=>j).filter(j=>j%Math.max(2,Math.round(NI/6))===0).slice(0,7);
+const IR=[];I.forEach((_,j)=>{IR.push([j,0]);if(j%2===0)IR.push([j,.55]);if(j%3===0)IR.push([j,-.6])});
 const ist=I.map(()=>({x:0,y:0,s:.02,o:0,z:0}));
 let zT=0,TRd=0,irx=-.2,iry=0,ivx=0,ivy=.0012,izoom=1,ihov=-1,OI=-1,prev='sfera',zacc=0;
 function setIHov(j){if(j===ihov)return;if(ihov>=0)icards[ihov].classList.remove('hov');ihov=j;if(j>=0)icards[j].classList.add('hov')}
@@ -573,7 +573,7 @@ function frame(){
       tx=W/2+x1*Ri*k;ty=H/2+y2*Ri*k;ts=isw*k;to=.35+.65*(1-(z2+1)/2);tz=z2;if(hv){ts=Math.max(ts*1.3,mob?1.3:1.9);to=1}}
     const trt=(performance.now()-zT)/1000;let kk=drag?.45:.14,ko=.12;
     if(TRd===1&&mode==='insp'){if(trt<.9){tx=W/2;ty=H/2;ts=.02;to=0;kk=1;ko=1}else if(trt<1.8){kk=.11;ko=.08}}
-    if(TRd===-1&&trt<.6){kk=.3;ko=.3}
+    if(TRd===-1&&trt<1.3){kk=.05;ko=.035}
     const s=ist[j];s.x=L(s.x,tx,kk);s.y=L(s.y,ty,kk);s.s=L(s.s,ts,kk);s.o=L(s.o,to,ko);s.z=tz;
     const el=icards[j],w=el._w||120,h=el._h||120;
     if(!(s.op===0&&to===0&&s.o<.005)){const tf=`translate3d(${(s.x-w/2).toFixed(1)}px,${(s.y-h/2).toFixed(1)}px,0) scale(${s.s.toFixed(4)})`;if(tf!==s.tf){s.tf=tf;el.style.transform=tf}}
@@ -614,19 +614,22 @@ function frame(){
       const R1=MR*r,R2=R1+MR*(.015+sp*.42)*v*(.3+r);ctx.globalAlpha=env*(.12+.55*r)*(TRd===1?1:.7);
       ctx.beginPath();ctx.moveTo(W/2+Math.cos(ang)*R1,H/2+Math.sin(ang)*R1);ctx.lineTo(W/2+Math.cos(ang)*R2,H/2+Math.sin(ang)*R2);ctx.stroke()}
     ctx.globalAlpha=1}}
-  /* linee del nucleo: tutte collegate tra loro, qualcuna parte verso l'esterno */
+  /* linee del nucleo: tutte collegate tra loro, molte partono verso l'esterno; frecce in entrambe le direzioni */
+  const arrow=(x,y,a,z)=>{ctx.beginPath();ctx.moveTo(x+Math.cos(a)*z,y+Math.sin(a)*z);ctx.lineTo(x+Math.cos(a+2.5)*z,y+Math.sin(a+2.5)*z);ctx.lineTo(x+Math.cos(a-2.5)*z,y+Math.sin(a-2.5)*z);ctx.closePath();ctx.fill()};
   if(NI&&ist.some(q=>q.o>.05)){ctx.strokeStyle=ctx.fillStyle=INK;
     for(const [a,b] of IE){const A=ist[a],B=ist[b],al=Math.min(A.o,B.o);if(al<.05)continue;
       const dx=B.x-A.x,dy=B.y-A.y,len=Math.hypot(dx,dy)||1,w=len*.12*Math.sin(tm*.6+a*1.7+b),mx=(A.x+B.x)/2-dy/len*w,my=(A.y+B.y)/2+dx/len*w;
       const hl=a===ihov||b===ihov;ctx.globalAlpha=al*(hl?.9:.22+.38*(1-((A.z+B.z)/2+1)/2));ctx.lineWidth=hl?1.1:.6;
-      ctx.beginPath();ctx.moveTo(A.x,A.y);ctx.quadraticCurveTo(mx,my,B.x,B.y);ctx.stroke()}
-    for(const j of IR){const A=ist[j];if(A.o<.05)continue;let dx=A.x-W/2,dy=A.y-H/2,l=Math.hypot(dx,dy);if(l<1){dx=Math.cos(j);dy=Math.sin(j);l=1}
+      ctx.beginPath();ctx.moveTo(A.x,A.y);ctx.quadraticCurveTo(mx,my,B.x,B.y);ctx.stroke();
+      for(const [t,d] of [[.36,-1],[.64,1]]){const u=1-t,bx=u*u*A.x+2*u*t*mx+t*t*B.x,by=u*u*A.y+2*u*t*my+t*t*B.y,
+        a0=Math.atan2(2*u*(my-A.y)+2*t*(B.y-my),2*u*(mx-A.x)+2*t*(B.x-mx))+(d<0?Math.PI:0);arrow(bx,by,a0,hl?4:3)}}
+    for(const [j,ao] of IR){const A=ist[j];if(A.o<.05)continue;let dx=A.x-W/2,dy=A.y-H/2,l=Math.hypot(dx,dy);if(l<1){dx=Math.cos(j);dy=Math.sin(j);l=1}
+      if(ao){const c0=Math.cos(ao),s0=Math.sin(ao),rx=dx*c0-dy*s0;dy=dx*s0+dy*c0;dx=rx}
       const ex=A.x+dx/l*Math.max(W,H),ey=A.y+dy/l*Math.max(W,H),L2=Math.hypot(ex-A.x,ey-A.y),nx=-(ey-A.y)/L2,ny=(ex-A.x)/L2;
-      ctx.globalAlpha=A.o*.5;ctx.lineWidth=.7;ctx.beginPath();const S2=20,pp=[];
+      ctx.globalAlpha=A.o*(ao?.32:.5);ctx.lineWidth=.7;ctx.beginPath();const S2=20,pp=[];
       for(let k=0;k<=S2;k++){const t=k/S2,bend=Math.sin(t*Math.PI)*L2*.12,n=(Math.sin(t*19+tm*2.6+j*3)*.6+Math.sin(t*41-tm*3.8+j)*.4)*1.2*Math.sin(t*Math.PI);
         const x=A.x+(ex-A.x)*t+nx*(bend+n),y=A.y+(ey-A.y)*t+ny*(bend+n);pp.push([x,y]);k?ctx.lineTo(x,y):ctx.moveTo(x,y)}ctx.stroke();
-      for(const k of [6,11]){const a=Math.atan2(pp[k+1][1]-pp[k-1][1],pp[k+1][0]-pp[k-1][0]),[bx,by]=pp[k],z=3.5;
-        ctx.beginPath();ctx.moveTo(bx+Math.cos(a)*z,by+Math.sin(a)*z);ctx.lineTo(bx+Math.cos(a+2.5)*z,by+Math.sin(a+2.5)*z);ctx.lineTo(bx+Math.cos(a-2.5)*z,by+Math.sin(a-2.5)*z);ctx.closePath();ctx.fill()}}
+      for(const [k,d] of [[5,-1],[9,1]]){const a=Math.atan2(pp[k+1][1]-pp[k-1][1],pp[k+1][0]-pp[k-1][0])+(d<0?Math.PI:0);arrow(pp[k][0],pp[k][1],a,3.2)}}
     ctx.globalAlpha=1}
   const order=st.map((s,i)=>i).sort((a,b)=>st[b].z-st[a].z);
   for(const i of order){const s=st[i];if(s.o<.08||(i===OC&&isOpen))continue;
