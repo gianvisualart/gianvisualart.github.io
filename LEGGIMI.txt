@@ -1,0 +1,26 @@
+SITO PORTFOLIO — GIANLUCA SCHIRALLI
+
+index.html            il sito
+data/projects.js      progetti pubblici e impostazioni (lo scrive la gestione)
+data/drafts.enc.json  bozze, cifrate (compare dopo il primo salvataggio)
+media/                foto e video caricati dalla gestione
+admin/index.html      pagina di gestione, protetta da password
+admin/vault.js        chiavi cifrate dell'accesso (compare dopo la configurazione)
+
+APRIRE LA GESTIONE
+- doppio clic su admin/index.html (Chrome, Edge o Opera)
+- dal sito: Ctrl+Shift+E, oppure tieni premuto "VIEW" per 2 secondi
+
+PRIMA VOLTA
+Scegli la password, lascia "Cartella sul computer", premi Crea e seleziona
+QUESTA cartella. Salva il codice di recupero che viene mostrato.
+
+PASSWORD PERSA
+1) "Password dimenticata?" + codice di recupero -> nuova password.
+2) Senza codice: "ripartire da zero" (serve la cartella o il repository).
+   I progetti pubblici restano, le bozze vanno perse.
+
+QUANDO IL SITO SARA' SU GITHUB
+Gestione -> Impostazioni -> Collega GitHub (utente, repository, token
+fine-grained con permesso "Contents: Read and write" solo su quel repository).
+Da quel momento le modifiche vanno online da sole.

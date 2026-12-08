@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<title>Gestione</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;700&family=Fragment+Mono&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#000;--ink:#fff;--dim:rgba(255,255,255,.58);--line:rgba(255,255,255,.2);--pill:#151515;--pillh:#2a2a2a;
+  --sans:"Neue Haas Grotesk Display Pro","Helvetica Neue",Helvetica,"Inter Tight",Arial,sans-serif;--mono:"Fragment Mono",ui-monospace,monospace}
+:root.light{color-scheme:light;--bg:#fff;--ink:#000;--dim:rgba(0,0,0,.58);--line:rgba(0,0,0,.2);--pill:#ececec;--pillh:#d9d9d9}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--sans)}
+[hidden]{display:none!important}
+h1{font-size:clamp(30px,4vw,44px);line-height:1;letter-spacing:-.03em;margin:0 0 6px}
+h2{font-size:22px;line-height:1.1;letter-spacing:-.02em;margin:0 0 14px}
+p{margin:0 0 12px;max-width:62ch}.dim{color:var(--dim)}.mono{font:12px/1.4 var(--mono)}
+a{color:inherit}
+button,input,textarea,select{font:inherit;color:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:0 18px;border:0;border-radius:999px;background:var(--pill);cursor:pointer;font-size:15px;text-decoration:none;white-space:nowrap}
+.btn:hover{background:var(--pillh)}.btn.pri{background:var(--ink);color:var(--bg)}.btn.pri:hover{opacity:.85}
+.btn.sm{min-height:34px;padding:0 12px;font-size:13px}.btn.ic{width:34px;min-height:34px;padding:0}
+.btn.dng:hover{background:var(--ink);color:var(--bg)}
+.btn:disabled{opacity:.4;cursor:default}
+.lnk{background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px;color:var(--dim);font-size:14px}
+label{display:block;font:12px var(--mono);color:var(--dim);margin:0 0 5px}
+input[type=text],input[type=password],input[type=url],input[type=email],input[type=number],textarea{width:100%;background:none;border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:16px}
+textarea{min-height:130px;resize:vertical;line-height:1.5}
+input:focus,textarea:focus{outline:none;border-color:var(--ink)}
+:focus-visible{outline:1px solid var(--ink);outline-offset:2px}
+.f{margin-bottom:16px}.row{display:flex;flex-wrap:wrap;gap:12px}.row>.f{flex:1 1 180px}
+.err{color:var(--ink);font:13px var(--mono);border-left:2px solid var(--ink);padding-left:10px;margin:12px 0}
+.auth{min-height:100vh;display:grid;place-items:center;padding:24px}
+.auth>div{width:min(460px,100%)}
+.seg{display:flex;gap:6px;margin-bottom:16px}.seg label{flex:1;margin:0;border:1px solid var(--line);border-radius:8px;padding:10px 12px;cursor:pointer;font:15px var(--sans);color:var(--ink)}
+.seg input{margin-right:8px}.seg label:has(:checked){border-color:var(--ink)}
+.code{font:clamp(17px,3.4vw,24px) var(--mono);letter-spacing:.04em;border:1px solid var(--ink);border-radius:10px;padding:18px;text-align:center;margin:16px 0;word-break:break-word;user-select:all}
+header.top{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:14px max(3vw,16px);background:var(--bg);border-bottom:1px solid var(--line)}
+header.top b{font-size:17px;letter-spacing:-.01em;margin-right:auto}
+.tabs{display:flex;gap:4px}.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+main{padding:26px max(3vw,16px) 120px;max-width:1040px;margin:0 auto}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:18px}.bar .sp{margin-left:auto}
+.pl{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.pl li{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.th{width:96px;aspect-ratio:136/84;background:var(--pill);object-fit:cover;display:grid;place-items:center;font:11px var(--mono);color:var(--dim);overflow:hidden}
+img.th,video.th{display:block}
+.pl .tt{font-weight:500;font-size:17px;line-height:1.15;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pl .ss{font:12px var(--mono);color:var(--dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tag{display:inline-block;font:11px var(--mono);border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-right:6px}
+.tag.pub{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.acts{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+.box{border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:18px}
+.ml{list-style:none;margin:0 0 12px;padding:0}
+.ml li{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.ml .th{width:72px}
+.slot{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.slot .th{width:120px}
+.sticky{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:12px 0;display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+#busy{position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--ink);color:var(--bg);padding:12px 18px;font:13px var(--mono)}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:60;background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:14px;max-width:90vw}
+dialog{background:var(--bg);color:var(--ink);border:1px solid var(--ink);border-radius:14px;padding:22px;width:min(440px,92vw)}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+dialog .row{justify-content:flex-end;margin-top:18px}
+@media(max-width:640px){.pl li{grid-template-columns:72px minmax(0,1fr)}.pl .th{width:72px}.acts{grid-column:1/-1;justify-content:flex-start}}
+</style>
+</head>
+<body>
+
+<section class="auth" id="v-load"><div><p class="mono dim">Apertura…</p></div></section>
+
+<section class="auth" id="v-setup" hidden><div>
+  <h1>Configurazione</h1>
+  <p class="dim" id="setup-note">Scegli la password della pagina di gestione e dove salvare i dati del sito.</p>
+  <form id="f-setup">
+    <div class="f"><label for="s-pw1">Password (almeno 10 caratteri)</label><input type="password" id="s-pw1" autocomplete="new-password" required></div>
+    <div class="f"><label for="s-pw2">Ripeti la password</label><input type="password" id="s-pw2" autocomplete="new-password" required></div>
+    <label>Dove salvare</label>
+    <div class="seg"><label><input type="radio" name="s-be" value="local" checked>Cartella sul computer</label><label><input type="radio" name="s-be" value="github">GitHub</label></div>
+    <p class="dim mono" id="s-local-note">Dopo «Crea» scegli la cartella del sito (quella che contiene index.html).</p>
+    <div id="s-gh" hidden></div>
+    <p class="err" id="e-setup" hidden></p>
+    <div class="row"><button class="btn pri">Crea</button><button type="button" class="btn" id="setup-back" hidden>Annulla</button></div>
+  </form>
+</div></section>
+
+<section class="auth" id="v-code" hidden><div>
+  <h1>Codice di recupero</h1>
+  <p>Se dimentichi la password, questo codice ti fa rientrare e sceglierne una nuova. Viene mostrato solo adesso: salvalo in un posto sicuro, fuori dal sito.</p>
+  <div class="code" id="code"></div>
+  <div class="row" style="margin-bottom:16px"><button class="btn" id="code-copy">Copia</button><button class="btn" id="code-dl">Scarica .txt</button></div>
+  <label style="font:15px var(--sans);color:var(--ink)"><input type="checkbox" id="code-ok"> L'ho salvato</label>
+  <div class="row" style="margin-top:14px"><button class="btn pri" id="code-go" disabled>Continua</button></div>
+</div></section>
+
+<section class="auth" id="v-login" hidden><div>
+  <h1>Gestione</h1>
+  <form id="f-login">
+    <div class="f" style="margin-top:18px"><label for="l-pw">Password</label><input type="password" id="l-pw" autocomplete="current-password" required autofocus></div>
+    <p class="err" id="e-login" hidden></p>
+    <div class="row" style="align-items:center"><button class="btn pri">Entra</button><button type="button" class="lnk" id="to-recover">Password dimenticata?</button></div>
+  </form>
+</div></section>
+
+<section class="auth" id="v-recover" hidden><div>
+  <h1>Recupero</h1>
+  <p class="dim">Inserisci il codice di recupero e scegli una nuova password.</p>
+  <form id="f-recover">
+    <div class="f"><label for="r-code">Codice di recupero</label><input type="text" id="r-code" autocomplete="off" spellcheck="false" required></div>
+    <div class="f"><label for="r-pw1">Nuova password (almeno 10 caratteri)</label><input type="password" id="r-pw1" autocomplete="new-password" required></div>
+    <div class="f"><label for="r-pw2">Ripeti la password</label><input type="password" id="r-pw2" autocomplete="new-password" required></div>
+    <p class="err" id="e-recover" hidden></p>
+    <div class="row" style="align-items:center"><button class="btn pri">Reimposta password</button><button type="button" class="lnk" id="to-login">Torna indietro</button></div>
+  </form>
+  <p class="dim" style="margin-top:26px;font-size:14px">Non hai nemmeno il codice? Puoi <button class="lnk" id="to-reset">ripartire da zero</button>: serve l'accesso alla cartella del sito o al repository GitHub, che dimostrano che il sito è tuo. I progetti pubblici restano, le bozze vanno perse.</p>
+</div></section>
+
+<section class="auth" id="v-folder" hidden><div>
+  <h1>Cartella del sito</h1>
+  <p class="dim">Per leggere e salvare i progetti, il browser deve avere accesso alla cartella del sito sul tuo computer (quella che contiene index.html).</p>
+  <p class="err" id="e-folder" hidden></p>
+  <div class="row"><button class="btn pri" id="pick">Collega la cartella</button><button class="btn" id="folder-gh">Usa GitHub</button></div>
+</div></section>
+
+<section class="auth" id="v-github" hidden><div>
+  <h1>Collega GitHub</h1>
+  <p class="dim" id="gh-note">Le modifiche verranno salvate direttamente nel repository del sito.</p>
+  <form id="f-gh"><div id="gh-fields"></div>
+    <p class="err" id="e-gh" hidden></p>
+    <div class="row"><button class="btn pri">Collega</button><button type="button" class="btn" id="gh-back" hidden>Annulla</button></div>
+  </form>
+</div></section>
+
+<div id="v-app" hidden>
+  <header class="top"><b>Gestione</b>
+    <div class="tabs"><button class="btn sm" data-tab="projects" aria-pressed="true">Progetti</button><button class="btn sm" data-tab="settings" aria-pressed="false">Impostazioni</button></div>
+    <a class="btn sm" href="../index.html" target="_blank" rel="noopener">Vedi il sito ↗</a><button class="btn sm" id="lock">Blocca</button>
+  </header>
+  <main>
+    <div id="t-projects">
+      <div class="bar"><button class="btn pri" id="new">Nuovo progetto</button><button class="btn" id="del-demo" hidden>Elimina gli esempi</button><span class="mono dim sp" id="where"></span></div>
+      <ul class="pl" id="plist"></ul>
+      <p class="dim" id="pempty" hidden style="margin-top:20px">Nessun progetto. Creane uno con «Nuovo progetto».</p>
+    </div>
+    <div id="t-editor" hidden></div>
+    <div id="t-settings" hidden></div>
+  </main>
+</div>
+
+<div id="busy" hidden></div><div id="toast" hidden></div>
+<dialog id="dlg"><p id="dlg-t"></p><div class="row"><button class="btn" id="dlg-no">Annulla</button><button class="btn pri" id="dlg-ok">OK</button></div></dialog>
+
+<script>
+{
+'use strict';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const enc=new TextEncoder,dec=new TextDecoder;
+try{if(localStorage.getItem('gs-theme')==='light')document.documentElement.classList.add('light')}catch(e){}
+
+/* ---------- interfaccia di base ---------- */
+const VIEWS=['v-load','v-setup','v-code','v-login','v-recover','v-folder','v-github','v-app'];
+function show(id){for(const v of VIEWS)$('#'+v).hidden=v!==id;scrollTo(0,0)}
+function err(id,msg){const e=$('#'+id);e.textContent=msg||'';e.hidden=!msg}
+function busy(t){const b=$('#busy');b.textContent=t||'';b.hidden=!t}
+let toastT=0;function toast(t){const e=$('#toast');e.textContent=t;e.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>{e.hidden=true},3200)}
+function ask(text,ok){return new Promise(res=>{const d=$('#dlg');$('#dlg-t').textContent=text;$('#dlg-ok').textContent=ok||'OK';
+  const fin=v=>{d.close();$('#dlg-ok').onclick=$('#dlg-no').onclick=d.oncancel=null;res(v)};
+  $('#dlg-ok').onclick=()=>fin(true);$('#dlg-no').onclick=()=>fin(false);d.oncancel=e=>{e.preventDefault();fin(false)};d.showModal()})}
+const ghFields=p=>`<div class="row"><div class="f"><label for="${p}-owner">Utente o organizzazione</label><input type="text" id="${p}-owner" autocomplete="off" spellcheck="false" required></div>
+  <div class="f"><label for="${p}-repo">Repository</label><input type="text" id="${p}-repo" autocomplete="off" spellcheck="false" required></div></div>
+  <div class="row"><div class="f"><label for="${p}-branch">Branch</label><input type="text" id="${p}-branch" value="main" autocomplete="off" spellcheck="false" required></div>
+  <div class="f" style="flex:2 1 260px"><label for="${p}-token">Token di accesso (fine-grained, permesso «Contents: Read and write» solo su questo repository)</label><input type="password" id="${p}-token" autocomplete="off" required></div></div>`;
+$('#s-gh').innerHTML=ghFields('sg');$('#gh-fields').innerHTML=ghFields('gh');
+const ghRead=p=>({backend:'github',owner:$(`#${p}-owner`).value.trim(),repo:$(`#${p}-repo`).value.trim(),branch:$(`#${p}-branch`).value.trim()||'main',token:$(`#${p}-token`).value.trim()});
+
+/* ---------- crittografia (WebCrypto) ---------- */
+const ITER=600000;
+const b64=u=>{let s='';const a=new Uint8Array(u);for(let i=0;i<a.length;i+=0x8000)s+=String.fromCharCode.apply(null,a.subarray(i,i+0x8000));return btoa(s)};
+const ub64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const rnd=n=>crypto.getRandomValues(new Uint8Array(n));
+async function kdf(secret,salt,iter){const km=await crypto.subtle.importKey('raw',enc.encode(secret),'PBKDF2',false,['deriveKey']);
+  return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:iter,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
+const importDK=raw=>crypto.subtle.importKey('raw',raw,'AES-GCM',false,['encrypt','decrypt']);
+async function seal(key,bytes){const iv=rnd(12);return{iv:b64(iv),ct:b64(await crypto.subtle.encrypt({name:'AES-GCM',iv},key,bytes))}}
+async function unseal(key,o){return new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:ub64(o.iv)},key,ub64(o.ct)))}
+const ALPHA='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+function genCode(){const r=rnd(24);let s='';for(let i=0;i<24;i++){s+=ALPHA[r[i]%32];if(i%4===3&&i<23)s+='-'}return s}
+const normCode=s=>s.toUpperCase().replace(/[^A-Z0-9]/g,'');
+async function wrap(secret,raw,iter){const salt=rnd(16);return{salt:b64(salt),...await seal(await kdf(secret,salt,iter),raw)}}
+const unwrap=async(secret,w,iter)=>unseal(await kdf(secret,ub64(w.salt),iter),w);
+
+/* ---------- archivio: cartella locale oppure repository GitHub ---------- */
+class LocalStore{
+  constructor(dir){this.dir=dir;this.kind='local'}
+  async _d(parts,create){let d=this.dir;for(const p of parts)d=await d.getDirectoryHandle(p,{create});return d}
+  async read(path){try{const ps=path.split('/'),n=ps.pop(),d=await this._d(ps,false);return await(await(await d.getFileHandle(n)).getFile()).text()}
+    catch(e){if(e.name==='NotFoundError'||e.name==='TypeMismatchError')return null;throw e}}
+  async write(path,data){const ps=path.split('/'),n=ps.pop(),d=await this._d(ps,true),w=await(await d.getFileHandle(n,{create:true})).createWritable();await w.write(data);await w.close()}
+  async remove(path){try{const ps=path.split('/'),n=ps.pop();await(await this._d(ps,false)).removeEntry(n)}catch(e){if(e.name!=='NotFoundError')throw e}}
+  async removeDir(path){try{const ps=path.split('/'),n=ps.pop();await(await this._d(ps,false)).removeEntry(n,{recursive:true})}catch(e){if(e.name!=='NotFoundError')throw e}}
+  label(){return 'Cartella: '+this.dir.name}
+}
+const blobB64=data=>new Promise((res,rej)=>{const fr=new FileReader;fr.onload=()=>res(String(fr.result).split(',')[1]||'');fr.onerror=()=>rej(fr.error);fr.readAsDataURL(data instanceof Blob?data:new Blob([data]))});
+class GitHubStore{
+  constructor(c){this.c=c;this.kind='github';this.sha={};this.q=Promise.resolve()}
+  api(method,path,body){return fetch(`https://api.github.com/repos/${encodeURIComponent(this.c.owner)}/${encodeURIComponent(this.c.repo)}${path}`,
+    {method,cache:'no-store',headers:{Authorization:'Bearer '+this.c.token,Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'},body:body?JSON.stringify(body):undefined})}
+  u(path){return '/contents/'+path.split('/').map(encodeURIComponent).join('/')}
+  async fail(r,what){let m='';try{m=(await r.json()).message||''}catch(e){}
+    if(r.status===401)throw new Error('GitHub: token non valido o scaduto.');
+    if(r.status===403)throw new Error('GitHub: il token non ha il permesso di scrittura su questo repository.');
+    if(r.status===404)throw new Error('GitHub: repository o branch non trovato (o il token non lo vede).');
+    throw new Error(`GitHub: ${what} non riuscito (${r.status}${m?' — '+m:''}).`)}
+  async ping(){const r=await this.api('GET','');if(!r.ok)await this.fail(r,'accesso');const j=await r.json();
+    if(j.permissions&&j.permissions.push===false)throw new Error('GitHub: questo account non può scrivere nel repository.');
+    const b=await this.api('GET','/branches/'+encodeURIComponent(this.c.branch));if(!b.ok)throw new Error('GitHub: il branch «'+this.c.branch+'» non esiste.')}
+  async meta(path){const r=await this.api('GET',this.u(path)+'?ref='+encodeURIComponent(this.c.branch));if(r.status===404)return null;if(!r.ok)await this.fail(r,'lettura');return r.json()}
+  async read(path){const m=await this.meta(path);if(!m||Array.isArray(m))return null;this.sha[path]=m.sha;
+    if(m.content)return dec.decode(ub64(m.content.replace(/\s/g,'')));
+    const r=await fetch(`https://api.github.com/repos/${encodeURIComponent(this.c.owner)}/${encodeURIComponent(this.c.repo)}${this.u(path)}?ref=${encodeURIComponent(this.c.branch)}`,
+      {cache:'no-store',headers:{Authorization:'Bearer '+this.c.token,Accept:'application/vnd.github.raw+json'}});if(!r.ok)await this.fail(r,'lettura');return r.text()}
+  _run(fn){const p=this.q.catch(()=>{}).then(fn);this.q=p;return p}
+  write(path,data,msg){return this._run(async()=>{
+    if(!(path in this.sha)){const m=await this.meta(path);this.sha[path]=m&&!Array.isArray(m)?m.sha:null}
+    const body={message:msg||'Aggiorna '+path,content:await blobB64(data),branch:this.c.branch};if(this.sha[path])body.sha=this.sha[path];
+    let r=await this.api('PUT',this.u(path),body);
+    if(r.status===409||r.status===422){const m=await this.meta(path);if(m&&!Array.isArray(m))body.sha=m.sha;else delete body.sha;r=await this.api('PUT',this.u(path),body)}
+    if(!r.ok)await this.fail(r,'salvataggio di '+path);this.sha[path]=(await r.json()).content.sha})}
+  remove(path,msg){return this._run(async()=>{const m=await this.meta(path);if(!m||Array.isArray(m))return;
+    const r=await this.api('DELETE',this.u(path),{message:msg||'Elimina '+path,sha:m.sha,branch:this.c.branch});if(!r.ok&&r.status!==404)await this.fail(r,'eliminazione');delete this.sha[path]})}
+  async removeDir(path){const m=await this.meta(path);if(!Array.isArray(m))return;
+    for(const it of m){if(it.type==='dir')await this.removeDir(it.path);else await this.remove(it.path)}}
+  label(){return `GitHub: ${this.c.owner}/${this.c.repo}`}
+}
+const idb=()=>new Promise((res,rej)=>{const r=indexedDB.open('gs-admin',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});
+const idbGet=async k=>{const d=await idb();return new Promise((res,rej)=>{const r=d.transaction('kv').objectStore('kv').get(k);r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})};
+const idbSet=async(k,v)=>{const d=await idb();return new Promise((res,rej)=>{const t=d.transaction('kv','readwrite');t.objectStore('kv').put(v,k);t.oncomplete=()=>res();t.onerror=()=>rej(t.error)})};
+async function validDir(d){try{await d.getFileHandle('index.html');await d.getDirectoryHandle('admin');return true}catch(e){return false}}
+async function pickDir(){if(!window.showDirectoryPicker)throw new Error('Questo browser non può aprire cartelle: usa Chrome, Edge o Opera dal computer, oppure collega GitHub.');
+  let d=await idbGet('dir').catch(()=>null);
+  if(d){try{if(await d.requestPermission({mode:'readwrite'})!=='granted')d=null}catch(e){d=null}}
+  if(!d||!await validDir(d)){try{d=await showDirectoryPicker({mode:'readwrite',id:'gs-site'})}catch(e){if(e.name==='AbortError')throw new Error('Nessuna cartella scelta.');throw e}}
+  if(!await validDir(d))throw new Error('Cartella sbagliata: scegli quella che contiene index.html e la cartella admin.');
+  await idbSet('dir',d).catch(()=>{});return d}
+
+/* ---------- stato ---------- */
+let VAULT=null,DK=null,DKRAW=null,CFG=null,store=null,vaultDirty=false,DB={settings:{},list:[]},ED=null,pendingCode=null;
+const URLC={};const ROOT='../';
+const res=p=>!p?'':/^(https?:|blob:|data:)/.test(p)?p:(URLC[p]||ROOT+p);
+const vaultText=()=>'window.__VAULT__='+JSON.stringify(VAULT)+';\n';
+function keepVault(){try{localStorage.setItem('gs-vault',JSON.stringify(VAULT))}catch(e){}}
+async function writeVault(s){VAULT.ts=Date.now();keepVault();await(s||store).write('admin/vault.js',vaultText(),'Aggiorna accesso gestione');vaultDirty=false}
+function setSession(raw){DKRAW=raw;try{sessionStorage.setItem('gs-dk',b64(raw))}catch(e){}}
+function lock(){try{sessionStorage.removeItem('gs-dk')}catch(e){}location.reload()}
+const pwCheck=(a,b)=>a.length<10?'La password deve avere almeno 10 caratteri.':a!==b?'Le due password non coincidono.':'';
+
+/* ---------- accesso ---------- */
+async function boot(){
+  if(!window.crypto||!crypto.subtle){$('#v-load p').textContent='Questa pagina va aperta da https o da file locale, con un browser aggiornato.';return}
+  await new Promise(r=>{const s=document.createElement('script');s.src='vault.js?t='+Date.now();s.onload=s.onerror=r;document.head.appendChild(s)});
+  let v=window.__VAULT__||null;try{const l=JSON.parse(localStorage.getItem('gs-vault')||'null');if(l&&(!v||l.ts>v.ts))v=l}catch(e){}
+  VAULT=v;if(!VAULT)return show('v-setup');
+  try{const raw=sessionStorage.getItem('gs-dk');if(raw){DKRAW=ub64(raw);DK=await importDK(DKRAW);await unseal(DK,VAULT.cfg);return route()}}catch(e){DK=null}
+  show('v-login');$('#l-pw').focus()}
+async function route(){
+  try{CFG=JSON.parse(dec.decode(await unseal(DK,VAULT.cfg)))}catch(e){return show('v-login')}
+  if(CFG.backend==='github'){store=new GitHubStore(CFG);return enter()}
+  const web=location.protocol==='https:'&&!/^(localhost|127\.)/.test(location.hostname);
+  if(web||!window.showDirectoryPicker){$('#gh-note').textContent=web?'Il sito ora è online: collega il repository GitHub per salvare le modifiche da qui.':'Questo browser non può aprire cartelle del computer: collega il repository GitHub del sito.';$('#gh-back').hidden=true;return show('v-github')}
+  try{const d=await idbGet('dir');if(d&&await d.queryPermission({mode:'readwrite'})==='granted'&&await validDir(d)){store=new LocalStore(d);return enter()}}catch(e){}
+  show('v-folder')}
+async function enter(){busy('Carico i progetti…');
+  try{if(vaultDirty)await writeVault();await loadDB();renderList();renderSettings();$('#where').textContent=store.label();show('v-app')}
+  catch(e){busy('');if(store.kind==='github'){err('e-gh',e.message);$('#gh-back').hidden=true;show('v-github')}else{err('e-folder',e.message);show('v-folder')}return}
+  busy('')}
+
+$$('input[name=s-be]').forEach(r=>r.onchange=()=>{const g=r.value==='github'&&r.checked;if(r.checked){$('#s-gh').hidden=!g;$('#s-local-note').hidden=g;$$('#s-gh input').forEach(i=>i.disabled=!g)}});
+$$('#s-gh input').forEach(i=>i.disabled=true);
+$('#f-setup').onsubmit=async e=>{e.preventDefault();err('e-setup','');
+  const pw=$('#s-pw1').value,bad=pwCheck(pw,$('#s-pw2').value);if(bad)return err('e-setup',bad);
+  const be=$('input[name=s-be]:checked').value;
+  try{let s,cfg;
+    if(be==='local'){s=new LocalStore(await pickDir());cfg={backend:'local'}}
+    else{cfg=ghRead('sg');s=new GitHubStore(cfg);busy('Verifico GitHub…');await s.ping()}
+    busy('Creo la protezione…');
+    const raw=rnd(32),code=genCode();
+    VAULT={v:1,ts:Date.now(),iter:ITER,pw:await wrap(pw,raw,ITER),rec:await wrap(normCode(code),raw,ITER),cfg:null};
+    DK=await importDK(raw);VAULT.cfg=await seal(DK,enc.encode(JSON.stringify(cfg)));
+    store=s;CFG=cfg;await writeVault();setSession(raw);busy('');showCode(code)}
+  catch(x){busy('');err('e-setup',x.message||String(x))}};
+function showCode(code){pendingCode=code;$('#code').textContent=code;$('#code-ok').checked=false;$('#code-go').disabled=true;show('v-code')}
+$('#code-ok').onchange=e=>{$('#code-go').disabled=!e.target.checked};
+$('#code-copy').onclick=()=>navigator.clipboard.writeText(pendingCode).then(()=>toast('Codice copiato'),()=>toast('Copia non riuscita: selezionalo a mano'));
+$('#code-dl').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['Codice di recupero — gestione sito portfolio\r\n\r\n'+pendingCode+'\r\n'],{type:'text/plain'}));a.download='codice-recupero-sito.txt';a.click()};
+$('#code-go').onclick=()=>{pendingCode=null;$('#code').textContent='';if($('#v-app').dataset.ready)show('v-app');else enter()};
+
+let fails=0;
+$('#f-login').onsubmit=async e=>{e.preventDefault();err('e-login','');const b=e.target.querySelector('button');b.disabled=true;
+  try{const raw=await unwrap($('#l-pw').value,VAULT.pw,VAULT.iter);DK=await importDK(raw);setSession(raw);$('#l-pw').value='';fails=0;await route()}
+  catch(x){fails++;await new Promise(r=>setTimeout(r,Math.min(8000,400*2**fails)));err('e-login','Password errata.')}
+  b.disabled=false};
+$('#to-recover').onclick=()=>{err('e-recover','');show('v-recover')};$('#to-login').onclick=()=>show('v-login');
+$('#to-reset').onclick=()=>{$('#setup-note').textContent='Riparti da zero: scegli una nuova password e ricollega la cartella o il repository. I progetti pubblici restano; le bozze salvate con la vecchia password non saranno più leggibili.';$('#setup-back').hidden=false;show('v-setup')};
+$('#setup-back').onclick=()=>show('v-login');
+$('#f-recover').onsubmit=async e=>{e.preventDefault();err('e-recover','');
+  const pw=$('#r-pw1').value,bad=pwCheck(pw,$('#r-pw2').value);if(bad)return err('e-recover',bad);
+  try{busy('Verifico il codice…');let raw;try{raw=await unwrap(normCode($('#r-code').value),VAULT.rec,VAULT.iter)}catch(x){throw new Error('Codice di recupero non valido.')}
+    VAULT.pw=await wrap(pw,raw,VAULT.iter);VAULT.ts=Date.now();keepVault();vaultDirty=true;DK=await importDK(raw);setSession(raw);e.target.reset();busy('');toast('Password reimpostata');await route()}
+  catch(x){busy('');err('e-recover',x.message)}};
+
+$('#pick').onclick=async()=>{err('e-folder','');try{store=new LocalStore(await pickDir());await enter()}catch(x){err('e-folder',x.message||String(x))}};
+$('#folder-gh').onclick=()=>{$('#gh-back').hidden=false;$('#gh-back').onclick=()=>show('v-folder');show('v-github')};
+$('#f-gh').onsubmit=async e=>{e.preventDefault();err('e-gh','');
+  try{const cfg=ghRead('gh'),s=new GitHubStore(cfg);busy('Verifico GitHub…');await s.ping();
+    const old=store,had=$('#v-app').dataset.ready;
+    VAULT.cfg=await seal(DK,enc.encode(JSON.stringify(cfg)));CFG=cfg;await writeVault(s);
+    if(old&&old.kind==='local')await old.write('admin/vault.js',vaultText()).catch(()=>{});
+    store=s;if(had&&await s.read('data/projects.js')===null){busy('Copio i dati su GitHub…');await saveDB('Dati iniziali')}
+    e.target.reset();$('#gh-branch').value='main';busy('');toast('GitHub collegato');await enter()}
+  catch(x){busy('');err('e-gh',x.message||String(x))}};
+$('#lock').onclick=lock;
+let idle=0;const poke=()=>{clearTimeout(idle);idle=setTimeout(()=>{if(DK&&!ED)lock()},30*60*1000)};['pointerdown','keydown'].forEach(ev=>addEventListener(ev,poke,true));poke();
+
+/* ---------- dati ---------- */
+const clean=p=>{const o=JSON.parse(JSON.stringify(p,(k,v)=>k[0]==='_'||v===''||v===null?undefined:v));delete o.status;delete o.pos;return o};
+async function loadDB(){
+  const txt=await store.read('data/projects.js');let site={settings:{},projects:[]};
+  if(txt){const a=txt.indexOf('{'),b=txt.lastIndexOf('}');site=JSON.parse(txt.slice(a,b+1))}
+  let drafts=[];const dt=await store.read('data/drafts.enc.json');
+  if(dt){try{drafts=JSON.parse(dec.decode(await unseal(DK,JSON.parse(dt))))}catch(e){toast('Le bozze esistenti non sono leggibili con questa chiave.')}}
+  const list=(site.projects||[]).map(p=>({...p,status:'public'}));
+  drafts.sort((a,b)=>a.pos-b.pos).forEach(d=>{const{pos,...r}=d;list.splice(Math.min(pos??list.length,list.length),0,{...r,status:'draft'})});
+  DB={settings:site.settings||{},list};$('#v-app').dataset.ready=1}
+async function saveDB(msg){const pub=[],dr=[];
+  DB.list.forEach((p,i)=>{if(p.status==='public')pub.push(clean(p));else dr.push({...clean(p),pos:i})});
+  const site={version:1,updated:new Date().toISOString(),settings:DB.settings,projects:pub};
+  await store.write('data/projects.js','window.SITE='+JSON.stringify(site,null,1)+';\n',msg||'Aggiorna progetti');
+  await store.write('data/drafts.enc.json',JSON.stringify(await seal(DK,enc.encode(JSON.stringify(dr)))),msg||'Aggiorna bozze')}
+const ytId=s=>{s=String(s).trim();const m=s.match(/(?:youtu\.be\/|[?&]v=|\/shorts\/|\/embed\/|\/live\/)([\w-]{11})/);return m?m[1]:/^[\w-]{11}$/.test(s)?s:''};
+const ytThumb=id=>`https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+function coverSrc(p){if(p._coverUrl)return p._coverUrl;if(p.cover&&p.cover.src)return res(p.cover.set?p.cover.set[0].src:p.cover.src);
+  const pv=p.preview;if(pv&&pv.poster)return res(pv.poster);if(pv&&pv.type==='image')return res(pv.src);
+  for(const m of p.media||[]){if(m._url&&m.type==='image')return m._url;if(m.type==='image'&&m.src)return res(m.set?m.set[0].src:m.src);if(m.type==='video'&&m.poster)return res(m.poster);if(m.type==='youtube'&&m.id)return ytThumb(m.id)}return ''}
+const thumb=src=>src?`<img class="th" src="${esc(src)}" alt="" loading="lazy">`:'<span class="th">—</span>';
+const filesOf=m=>!m?[]:[m.src,m.poster,...(m.set||[]).map(v=>v.src)].filter(p=>p&&!/^(https?:|blob:|data:)/.test(p));
+
+/* ---------- elenco progetti ---------- */
+function renderList(){const L=DB.list;$('#pempty').hidden=L.length>0;$('#del-demo').hidden=!L.some(p=>p.demo);
+  $('#plist').innerHTML=L.map((p,i)=>`<li>${thumb(coverSrc(p))}
+    <div><div class="tt">${esc(p.t||'Senza titolo')}</div><div class="ss"><span class="tag ${p.status==='public'?'pub':''}">${p.status==='public'?'Pubblico':'Bozza'}</span>${p.demo?'<span class="tag">Esempio</span>':''}${esc([p.c,p.ru,p.y].filter(Boolean).join(' · '))}</div></div>
+    <div class="acts" data-i="${i}"><button class="btn sm" data-a="edit">Modifica</button><button class="btn sm" data-a="pub">${p.status==='public'?'Rendi bozza':'Pubblica'}</button>
+      <button class="btn sm ic" data-a="up" aria-label="Sposta su" ${i?'':'disabled'}>↑</button><button class="btn sm ic" data-a="down" aria-label="Sposta giù" ${i<L.length-1?'':'disabled'}>↓</button>
+      <button class="btn sm ic dng" data-a="del" aria-label="Elimina">✕</button></div></li>`).join('')}
+async function guard(label,fn){busy(label);try{await fn()}catch(e){busy('');toast(e.message||String(e));console.error(e);return false}busy('');return true}
+$('#plist').onclick=async e=>{const b=e.target.closest('[data-a]');if(!b)return;const i=+b.parentNode.dataset.i,p=DB.list[i],a=b.dataset.a;
+  if(a==='edit')return openEditor(p);
+  if(a==='pub'){p.status=p.status==='public'?'draft':'public';renderList();if(await guard('Salvo…',()=>saveDB((p.status==='public'?'Pubblica: ':'Bozza: ')+p.t)))toast(p.status==='public'?'Pubblicato':'Ora è una bozza')}
+  if(a==='up'||a==='down'){const j=i+(a==='up'?-1:1);[DB.list[i],DB.list[j]]=[DB.list[j],DB.list[i]];renderList();await guard('Salvo…',()=>saveDB('Riordina progetti'))}
+  if(a==='del'){if(!await ask(`Eliminare «${p.t}» con tutti i suoi file? Non si può annullare.`,'Elimina'))return;
+    DB.list.splice(i,1);renderList();if(await guard('Elimino…',async()=>{await saveDB('Elimina: '+p.t);await store.removeDir('media/'+p.id)}))toast('Progetto eliminato')}};
+$('#del-demo').onclick=async()=>{const n=DB.list.filter(p=>p.demo).length;if(!await ask(`Eliminare i ${n} progetti di esempio?`,'Elimina'))return;
+  DB.list=DB.list.filter(p=>!p.demo);renderList();if(await guard('Elimino…',()=>saveDB('Elimina esempi')))toast('Esempi eliminati')};
+$('#new').onclick=()=>openEditor(null);
+$$('.tabs button').forEach(b=>b.onclick=()=>tab(b.dataset.tab));
+function tab(t){ED=null;$$('.tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tab===t));$('#t-projects').hidden=t!=='projects';$('#t-settings').hidden=t!=='settings';$('#t-editor').hidden=true;scrollTo(0,0)}
+
+/* ---------- immagini e video ---------- */
+const slug=(name,fb)=>((name||'').replace(/\.[^.]+$/,'').toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40)||fb||'file')+'-'+b64(rnd(3)).replace(/[^a-zA-Z0-9]/g,'x').toLowerCase();
+const extOf=f=>((f.name||'').split('.').pop()||'').toLowerCase().replace(/[^a-z0-9]/g,'');
+async function put(path,blob){if(store.kind==='github'&&blob.size>95e6)throw new Error('«'+path.split('/').pop()+'» supera i 95 MB: GitHub non accetta file così grandi. Caricalo su YouTube e aggiungilo come embed.');
+  busy('Carico '+path.split('/').pop()+'…');await store.write(path,blob,'Carica '+path);try{URLC[path]=URL.createObjectURL(blob)}catch(e){}}
+const toBlob=(c,type,q)=>new Promise(r=>c.toBlob(r,type,q));
+/* Ogni immagine viene salvata in più larghezze (fino a 3840 px): il sito sceglie da solo la più adatta allo schermo. */
+async function procImage(file,dir,name){
+  if(/gif|svg/.test(file.type)){const path=`${dir}/${name}.${extOf(file)||'gif'}`;await put(path,file);
+    let w=0,h=0;try{const b=await createImageBitmap(file);w=b.width;h=b.height;b.close()}catch(e){}return{src:path,w,h}}
+  let bmp;try{bmp=await createImageBitmap(file,{imageOrientation:'from-image'})}catch(e){try{bmp=await createImageBitmap(file)}catch(x){throw new Error('«'+file.name+'» non è un\'immagine leggibile dal browser.')}}
+  const bw=bmp.width,bh=bmp.height,top=Math.min(bw,3840),ws=[480,960,1600,2560].filter(w=>w<top*.9);ws.push(top);const set=[];
+  for(const w of ws){const h=Math.max(1,Math.round(bh*w/bw)),c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(bmp,0,0,w,h);
+    let blob=await toBlob(c,'image/webp',w>=2560?.88:.82),ext='webp';if(!blob||blob.type!=='image/webp'){blob=await toBlob(c,'image/jpeg',.86);ext='jpg'}
+    const path=`${dir}/${name}-${w}.${ext}`;await put(path,blob);set.push({w,src:path})}
+  bmp.close();return{src:set[set.length-1].src,w:top,h:Math.round(bh*top/bw),set}}
+async function videoPoster(file){const v=document.createElement('video');v.muted=true;v.playsInline=true;v.preload='auto';const u=URL.createObjectURL(file);
+  try{await new Promise((ok,no)=>{v.onloadeddata=ok;v.onerror=()=>no(new Error('x'));setTimeout(()=>no(new Error('t')),9000);v.src=u});
+    const t=Math.min(1,(v.duration||2)*.15);if(t>0){await new Promise(ok=>{v.onseeked=ok;setTimeout(ok,4000);v.currentTime=t})}
+    const w=Math.min(1600,v.videoWidth),h=Math.round(v.videoHeight*w/v.videoWidth),c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(v,0,0,w,h);
+    return{blob:await toBlob(c,'image/webp',.82),w:v.videoWidth,h:v.videoHeight}}
+  catch(e){return{blob:null,w:v.videoWidth||0,h:v.videoHeight||0}}finally{v.removeAttribute('src');v.load();URL.revokeObjectURL(u)}}
+async function procVideo(file,dir,name){const path=`${dir}/${name}.${extOf(file)||'mp4'}`;await put(path,file);const o={type:'video',src:path};
+  const p=await videoPoster(file);if(p.blob){o.poster=`${dir}/${name}-poster.webp`;await put(o.poster,p.blob)}if(p.w&&p.h)o.ar=`${p.w}/${p.h}`;return o}
+
+/* ---------- editor del progetto ---------- */
+function openEditor(p){
+  ED=p?JSON.parse(JSON.stringify(p)):{id:'p'+b64(rnd(6)).replace(/[^a-zA-Z0-9]/g,'x').toLowerCase(),status:'draft',t:'',media:[]};
+  ED.media=ED.media||[];ED._trash=[];ED._new=!p;
+  $('#t-projects').hidden=true;$('#t-settings').hidden=true;const E=$('#t-editor');E.hidden=false;
+  const F=(k,l,x)=>`<div class="f"><label for="e-${k}">${l}</label><input type="${x||'text'}" id="e-${k}" data-k="${k}" value="${esc(ED[k])}" autocomplete="off"></div>`;
+  E.innerHTML=`<div class="bar"><button class="btn sm" id="e-back">← Progetti</button></div><h1>${ED._new?'Nuovo progetto':'Modifica progetto'}</h1>
+   <div style="height:18px"></div>
+   ${F('t','Titolo')}<div class="row">${F('c','Cliente')}${F('s','Studio (facoltativo)')}</div>
+   <div class="row">${F('k','Tipo (Spot, Film, Videoclip…)')}${F('ru','Ruolo (CGI, FX, Supervisor…)')}${F('y','Anno','number')}</div>
+   <div class="f"><label for="e-d">Descrizione — i link si scrivono [testo](https://indirizzo); una riga vuota separa i paragrafi</label><textarea id="e-d" data-k="d">${esc(ED.d)}</textarea></div>
+   ${F('ig','Link al post Instagram (facoltativo)','url')}
+   <div class="box"><h2>Anteprima e copertina</h2>
+     <p class="dim" style="font-size:14px">L'anteprima animata è il breve video (o la GIF) che parte quando si passa sopra il progetto. La copertina è l'immagine ferma. Se non le carichi, il sito usa da solo la copertina del primo contenuto: miniatura YouTube, fotogramma del video o prima foto.</p>
+     <label>Anteprima animata (video breve .mp4/.webm oppure GIF)</label><div class="slot" id="e-prev"></div><div style="height:14px"></div>
+     <label>Copertina (immagine)</label><div class="slot" id="e-cover"></div></div>
+   <div class="box"><h2>Contenuti</h2>
+     <p class="dim" style="font-size:14px">Foto, video ed embed YouTube, in qualsiasi formato e ordine: sul sito diventano il carosello del progetto. Le foto vengono ottimizzate in più risoluzioni; i video restano come li carichi.</p>
+     <ul class="ml" id="e-media"></ul>
+     <div class="row"><button class="btn sm" id="e-addf">Aggiungi foto o video</button>
+       <div style="display:flex;gap:8px;flex:1 1 280px"><input type="text" id="e-yt" placeholder="Link o ID di YouTube" aria-label="Link o ID di YouTube"><button class="btn sm" id="e-addyt">Aggiungi</button></div></div>
+     <input type="file" id="e-files" accept="image/*,video/*" multiple hidden><input type="file" id="e-pfile" accept="video/mp4,video/webm,image/gif,image/*" hidden><input type="file" id="e-cfile" accept="image/*" hidden></div>
+   <label>Stato</label><div class="seg"><label><input type="radio" name="e-st" value="draft" ${ED.status!=='public'?'checked':''}>Bozza (solo tu la vedi)</label><label><input type="radio" name="e-st" value="public" ${ED.status==='public'?'checked':''}>Pubblico</label></div>
+   <p class="err" id="e-err" hidden></p>
+   <div class="sticky"><button class="btn pri" id="e-save">Salva</button><button class="btn" id="e-cancel">Annulla</button></div>`;
+  E.oninput=e=>{const k=e.target.dataset&&e.target.dataset.k;if(k)ED[k]=e.target.value};
+  $('#e-back').onclick=$('#e-cancel').onclick=()=>{tab('projects');renderList()};
+  $('#e-addf').onclick=()=>$('#e-files').click();
+  $('#e-files').onchange=e=>{for(const f of e.target.files){const isV=f.type.startsWith('video/');if(!isV&&!f.type.startsWith('image/'))continue;
+    ED.media.push({type:isV?'video':'image',_file:f,_url:URL.createObjectURL(f),_name:f.name})}e.target.value='';drawMedia()};
+  const addYt=()=>{const id=ytId($('#e-yt').value);if(!id)return err('e-err','Link YouTube non riconosciuto.');err('e-err','');ED.media.push({type:'youtube',id});$('#e-yt').value='';drawMedia()};
+  $('#e-addyt').onclick=addYt;$('#e-yt').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();addYt()}};
+  $('#e-media').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;const i=+b.dataset.i,a=b.dataset.m,M=ED.media;
+    if(a==='del'){ED._trash.push(...filesOf(M[i]));M.splice(i,1)}else{const j=i+(a==='up'?-1:1);[M[i],M[j]]=[M[j],M[i]]}drawMedia()};
+  $('#e-pfile').onchange=e=>{const f=e.target.files[0];if(!f)return;ED._trash.push(...filesOf(ED.preview));ED.preview=null;ED._prevFile=f;ED._prevUrl=URL.createObjectURL(f);e.target.value='';drawSlots()};
+  $('#e-cfile').onchange=e=>{const f=e.target.files[0];if(!f)return;ED._trash.push(...filesOf(ED.cover));ED.cover=null;ED._coverFile=f;ED._coverUrl=URL.createObjectURL(f);e.target.value='';drawSlots()};
+  $('#e-prev').onclick=e=>{const a=e.target.dataset.s;if(a==='pick')$('#e-pfile').click();if(a==='rm'){ED._trash.push(...filesOf(ED.preview));ED.preview=null;ED._prevFile=ED._prevUrl=null;drawSlots()}};
+  $('#e-cover').onclick=e=>{const a=e.target.dataset.s;if(a==='pick')$('#e-cfile').click();if(a==='rm'){ED._trash.push(...filesOf(ED.cover));ED.cover=null;ED._coverFile=ED._coverUrl=null;drawSlots()}};
+  $('#e-save').onclick=saveProject;drawMedia();drawSlots();scrollTo(0,0);$('#e-t').focus()}
+function drawSlots(){
+  const pv=ED.preview,pf=ED._prevFile,isVid=pf?pf.type.startsWith('video/'):pv&&pv.type==='video',pu=ED._prevUrl||(pv&&res(pv.src));
+  $('#e-prev').innerHTML=(pu?(isVid?`<video class="th" src="${esc(pu)}" muted loop autoplay playsinline></video>`:thumb(pu)):'<span class="th">automatica</span>')+
+    `<button class="btn sm" data-s="pick">${pu?'Sostituisci':'Carica'}</button>${pu?'<button class="btn sm" data-s="rm">Rimuovi</button>':''}`;
+  const cu=ED._coverUrl||(ED.cover&&res(ED.cover.set?ED.cover.set[0].src:ED.cover.src));
+  $('#e-cover').innerHTML=(cu?thumb(cu):'<span class="th">automatica</span>')+`<button class="btn sm" data-s="pick">${cu?'Sostituisci':'Carica'}</button>${cu?'<button class="btn sm" data-s="rm">Rimuovi</button>':''}`}
+function drawMedia(){const M=ED.media;
+  $('#e-media').innerHTML=M.length?M.map((m,i)=>{let t,l;
+    if(m.type==='youtube'){t=thumb(m.id?ytThumb(m.id):'');l='YouTube · '+(m.id||'da impostare')}
+    else if(m.type==='video'){t=m._url?`<video class="th" src="${esc(m._url)}" muted preload="metadata"></video>`:thumb(res(m.poster));l='Video · '+(m._name||m.src.split('/').pop())+(m._file?' · '+(m._file.size/1e6).toFixed(1)+' MB':'')}
+    else if(m.type==='image'){t=thumb(m._url||res(m.set?m.set[0].src:m.src));l='Foto · '+(m._name||m.src.split('/').pop())+(m.w?` · ${m.w}×${m.h}`:'')}
+    else{t=thumb('');l='Segnaposto di esempio · '+(m.ar||'')}
+    return `<li>${t}<div class="ss mono">${esc(l)}${m._file?' · da caricare':''}</div><div class="acts"><button class="btn sm ic" data-m="up" data-i="${i}" aria-label="Sposta su" ${i?'':'disabled'}>↑</button><button class="btn sm ic" data-m="down" data-i="${i}" aria-label="Sposta giù" ${i<M.length-1?'':'disabled'}>↓</button><button class="btn sm ic dng" data-m="del" data-i="${i}" aria-label="Rimuovi">✕</button></div></li>`}).join('')
+    :'<li style="display:block" class="dim mono">Nessun contenuto.</li>'}
+async function saveProject(){err('e-err','');const p=ED;
+  if(!String(p.t||'').trim()){err('e-err','Manca il titolo.');$('#e-t').focus();return}
+  p.status=$('input[name=e-st]:checked').value;if(p.ig&&!/^https?:\/\//.test(p.ig))return err('e-err','Il link Instagram deve iniziare con https://');
+  const dir='media/'+p.id;$('#e-save').disabled=true;
+  try{
+    if(p._coverFile){p.cover=await procImage(p._coverFile,dir,slug(p._coverFile.name,'cover'));p._coverFile=null}
+    if(p._prevFile){const f=p._prevFile;
+      if(f.type.startsWith('video/')){const v=await procVideo(f,dir,slug(f.name,'preview'));p.preview={type:'video',src:v.src,poster:v.poster}}
+      else if(f.type==='image/gif'){p.preview={type:'image',src:(await procImage(f,dir,slug(f.name,'preview'))).src}}
+      else{const im=await procImage(f,dir,slug(f.name,'preview'));p.preview={type:'image',src:(im.set.find(v=>v.w>=960)||im.set[im.set.length-1]).src};p._trash.push(...im.set.map(v=>v.src).filter(s=>s!==p.preview.src))}
+      p._prevFile=null}
+    for(const m of p.media){if(!m._file)continue;const f=m._file,nm=slug(f.name,m.type);let r;
+      if(m.type==='video')r=await procVideo(f,dir,nm);else{const im=await procImage(f,dir,nm);r={type:'image',...im,ar:im.w&&im.h?`${im.w}/${im.h}`:'16/9'}}
+      for(const k of Object.keys(m))delete m[k];Object.assign(m,r)}
+    if(p.y)p.y=+p.y||p.y;if(p.media.some(m=>m.type!=='demo')){delete p.demo;p.media=p.media.filter(m=>m.type!=='demo')}
+    const c={...clean(p),status:p.status},i=DB.list.findIndex(x=>x.id===p.id);if(i<0)DB.list.unshift(c);else DB.list[i]=c;
+    busy('Salvo il progetto…');await saveDB((p._new?'Nuovo progetto: ':'Aggiorna: ')+p.t);
+    for(const t of new Set(p._trash)){const used=JSON.stringify(c).includes(JSON.stringify(t));if(!used)await store.remove(t).catch(()=>{})}
+    busy('');toast(p.status==='public'?'Salvato e pubblico':'Bozza salvata');tab('projects');renderList()}
+  catch(e){busy('');console.error(e);err('e-err',e.message||String(e));const b=$('#e-save');if(b)b.disabled=false}}
+
+/* ---------- impostazioni ---------- */
+function renderSettings(){const S=DB.settings,T=$('#t-settings');
+  T.innerHTML=`<div class="box"><h2>Sito</h2>
+     <div class="row"><div class="f"><label for="st-name">Nome</label><input type="text" id="st-name" value="${esc(S.name)}"></div><div class="f"><label for="st-role">Sottotitolo</label><input type="text" id="st-role" value="${esc(S.role)}"></div></div>
+     <div class="row"><div class="f"><label for="st-email">Email</label><input type="email" id="st-email" value="${esc(S.email)}"></div><div class="f"><label for="st-ig">Profilo Instagram (link completo)</label><input type="url" id="st-ig" value="${esc(S.instagram)}"></div></div>
+     <button class="btn pri" id="st-save">Salva</button></div>
+   <div class="box"><h2>Archivio</h2><p>Dati salvati in: <b>${esc(store.label())}</b></p>
+     <p class="dim" style="font-size:14px">Quando il sito sarà su GitHub, collega il repository: le modifiche fatte da qui, anche dal telefono, andranno online da sole in circa un minuto.</p>
+     <div class="row"><button class="btn" id="st-gh">${store.kind==='github'?'Cambia repository o token':'Collega GitHub'}</button>${store.kind==='github'&&window.showDirectoryPicker?'<button class="btn" id="st-local">Torna alla cartella sul computer</button>':''}</div></div>
+   <div class="box"><h2>Sicurezza</h2><form id="f-pw">
+     <div class="f"><label for="pw-old">Password attuale</label><input type="password" id="pw-old" autocomplete="current-password" required></div>
+     <div class="row"><div class="f"><label for="pw-n1">Nuova password</label><input type="password" id="pw-n1" autocomplete="new-password" required></div><div class="f"><label for="pw-n2">Ripeti</label><input type="password" id="pw-n2" autocomplete="new-password" required></div></div>
+     <p class="err" id="e-pw" hidden></p><div class="row"><button class="btn pri">Cambia password</button><button type="button" class="btn" id="st-code">Nuovo codice di recupero</button></div></form></div>`;
+  $('#st-save').onclick=async()=>{const ig=$('#st-ig').value.trim();if(ig&&!/^https?:\/\//.test(ig))return toast('Il link Instagram deve iniziare con https://');
+    DB.settings={name:$('#st-name').value.trim(),role:$('#st-role').value.trim(),email:$('#st-email').value.trim(),instagram:ig};if(await guard('Salvo…',()=>saveDB('Aggiorna impostazioni')))toast('Impostazioni salvate')};
+  $('#st-gh').onclick=()=>{err('e-gh','');$('#gh-note').textContent='Le modifiche verranno salvate direttamente nel repository del sito.';$('#gh-back').hidden=false;$('#gh-back').onclick=()=>show('v-app');show('v-github')};
+  const sl=$('#st-local');if(sl)sl.onclick=async()=>{try{const s=new LocalStore(await pickDir());const cfg={backend:'local'};VAULT.cfg=await seal(DK,enc.encode(JSON.stringify(cfg)));CFG=cfg;await writeVault(s);await store.write('admin/vault.js',vaultText()).catch(()=>{});store=s;await enter();toast('Ora salvo nella cartella')}catch(x){toast(x.message||String(x))}};
+  $('#f-pw').onsubmit=async e=>{e.preventDefault();err('e-pw','');const bad=pwCheck($('#pw-n1').value,$('#pw-n2').value);if(bad)return err('e-pw',bad);
+    try{busy('Aggiorno…');let raw;try{raw=await unwrap($('#pw-old').value,VAULT.pw,VAULT.iter)}catch(x){throw new Error('La password attuale non è corretta.')}
+      VAULT.pw=await wrap($('#pw-n1').value,raw,VAULT.iter);await writeVault();e.target.reset();busy('');toast('Password cambiata')}catch(x){busy('');err('e-pw',x.message)}};
+  $('#st-code').onclick=async()=>{if(!await ask('Creare un nuovo codice di recupero? Quello vecchio smetterà di funzionare.','Crea'))return;
+    const code=genCode();if(await guard('Aggiorno…',async()=>{VAULT.rec=await wrap(normCode(code),DKRAW,VAULT.iter);await writeVault()}))showCode(code)}}
+
+boot();
+}
+</script>
+</body>
+</html>
