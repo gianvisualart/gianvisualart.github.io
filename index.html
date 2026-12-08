@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Gianluca Schiralli</title>
-<meta name="claude:search" content="Portfolio of Gianluca Schiralli, VFX artist and designer: every project is a thumbnail linked by gently moving curved lines to a tiny glowing point. Three views (3D sphere, two opposed wheels, list) and a project panel with videos, YouTube embeds and photos in any format; inside the point, a nucleus of inspirations linked to each other. Black and white, dark or light theme, 1-bit dithered placeholders and a faint LCD grain.">
+<meta name="claude:search" content="Portfolio of Gianluca Schiralli, VFX artist and designer: every project is a thumbnail linked by gently moving curved lines to a tiny glowing point. Three views (3D sphere, two opposed wheels, list) and a project panel with videos, YouTube embeds and photos in any format; inside the point, a nucleus of personal inspirations called ME linked to each other. Black and white, dark or light theme, 1-bit dithered placeholders and a faint LCD grain.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -69,7 +69,7 @@ body.insp #iempty{opacity:1}
 </style>
 <div id="stage" aria-label="Projects">
   <canvas id="bgc"></canvas><canvas id="lines"></canvas>
-  <span id="hub" role="button" tabindex="0" aria-label="Open inspirations"><span class="hl">inspirations</span></span>
+  <span id="hub" role="button" tabindex="0" aria-label="Open ME"><span class="hl">ME</span></span>
 </div>
 <div id="grain" aria-hidden="true"></div><div id="lcd" aria-hidden="true"></div>
 
@@ -113,7 +113,7 @@ body.insp .vw{display:none}body.insp .ibk{display:flex}
     <button data-v="ruote" aria-label="Wheels view" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M2.5 3.5a8.5 8.5 0 0 1 0 17M21.5 3.5a8.5 8.5 0 0 0 0 17M2.5 8.5a3.5 3.5 0 0 1 0 7M21.5 8.5a3.5 3.5 0 0 0 0 7"/></svg></button>
     <button data-v="lista" aria-label="List view" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 6h3M9 6h12M3 12h3M9 12h12M3 18h3M9 18h12"/></svg></button>
   </div>
-  <div class="ibk"><span>Inspirations</span><button id="iback">← Projects</button></div>
+  <div class="ibk"><span>ME</span><button id="iback">← Projects</button></div>
 </footer>
 
 <style>
@@ -333,7 +333,7 @@ const IR=[];I.forEach((_,j)=>{IR.push([j,0]);if(j%2===0)IR.push([j,.55]);if(j%3=
 const ist=I.map(()=>({x:0,y:0,s:.02,o:0,z:0}));
 let zT=0,TRd=0,irx=-.2,iry=0,ivx=0,ivy=.0012,izoom=1,ihov=-1,OI=-1,prev='sfera',zacc=0;
 function setIHov(j){if(j===ihov)return;if(ihov>=0)icards[ihov].classList.remove('hov');ihov=j;if(j>=0)icards[j].classList.add('hov')}
-if(!NI){const e=document.createElement('p');e.id='iempty';e.textContent='No inspirations yet.';document.body.appendChild(e)}
+if(!NI){const e=document.createElement('p');e.id='iempty';e.textContent='Nothing here yet.';document.body.appendChild(e)}
 function setTheme(l){LIGHT=l;root.classList.toggle('light',l);INK=l?'#000':'#fff';$('#theme').setAttribute('aria-label',l?'Dark theme':'Light theme');
   try{localStorage.setItem('gs-theme',l?'light':'dark')}catch(e){}thumbs();I.forEach(x=>{});icards.forEach(b=>{delete b.querySelector('img').dataset.ok});ithumbs();if(hov>=0&&!COV[CP[hov]])paint(AC,CP[hov],tick/60)}
 $('#theme').onclick=()=>setTheme(!LIGHT);setTheme(LIGHT);
@@ -344,7 +344,7 @@ function setMode(m){if(m===mode&&stage.dataset.m)return;if(V.classList.contains(
   if(m==='insp'&&mode!=='insp'){prev=mode||'sfera';izoom=1;setHov(-1);
     if(!RM)setTimeout(()=>{if(mode!=='insp')return;const z=document.createElement('div');z.className='zfx';z.style.left=W/2+'px';z.style.top=H/2+'px';document.body.appendChild(z);
       z.animate([{transform:'translate(-50%,-50%) scale(0)',opacity:0},{transform:'translate(-50%,-50%) scale(.08)',opacity:1,offset:.25},{transform:'translate(-50%,-50%) scale(1)',opacity:0}],{duration:700,easing:'cubic-bezier(.4,0,.2,1)'}).finished.then(()=>z.remove(),()=>z.remove())},820)}if(m!=='insp')setIHov(-1);document.body.classList.toggle('insp',m==='insp');
-  {const h=location.hash.slice(1),u=location.pathname+location.search;if(m==='insp'&&h!=='inspirations')history.replaceState(null,'',u+'#inspirations');else if(m!=='insp'&&(h==='inspirations'||h==='ispirazioni'))history.replaceState(null,'',u)}
+  {const h=location.hash.slice(1),u=location.pathname+location.search;if(m==='insp'&&h!=='me')history.replaceState(null,'',u+'#me');else if(m!=='insp'&&(h==='me'||h==='inspirations'||h==='ispirazioni'))history.replaceState(null,'',u)}
   mode=m;stage.dataset.m=m;stage.classList.toggle('list',m==='lista');sv=0;
   if(m!=='sfera'){setHov(-1);for(let c=0;c<N;c++)if(CP[c]!==c)setCard(c,c)}
   for(const b of document.querySelectorAll('.vw button'))b.setAttribute('aria-pressed',b.dataset.v===m);
@@ -355,8 +355,8 @@ $('#iback').onclick=()=>{zoom=W<700?1.45:1.45;exitInsp()};
 hub.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();setMode('insp')}});
 let pend=-1,pendI=false;
 {const h=location.hash.slice(1),old={sfera:'sfera',ruote:'ruote',lista:'lista',sphere:'sfera',wheels:'ruote',list:'lista'};setMode(old[h]||'sfera');
-  if(old[h])history.replaceState(null,'',location.pathname+location.search);else if(h==='inspirations'||h==='ispirazioni')pendI=true;else pend=bySlug(h)}
-addEventListener('hashchange',()=>{if(location.hash==='#inspirations'||location.hash==='#ispirazioni'){if(mode!=='insp')setMode('insp');return}if(mode==='insp'&&!location.hash)return exitInsp();const i=bySlug(location.hash.slice(1));if(i>=0){if(i!==open)openP(i)}else if(V.classList.contains('on')&&open>=0)closeV()});
+  if(old[h])history.replaceState(null,'',location.pathname+location.search);else if(h==='me'||h==='inspirations'||h==='ispirazioni')pendI=true;else pend=bySlug(h)}
+addEventListener('hashchange',()=>{if(['#me','#inspirations','#ispirazioni'].includes(location.hash)){if(mode!=='insp')setMode('insp');return}if(mode==='insp'&&!location.hash)return exitInsp();const i=bySlug(location.hash.slice(1));if(i>=0){if(i!==open)openP(i)}else if(V.classList.contains('on')&&open>=0)closeV()});
 
 /* puntatore */
 stage.addEventListener('pointerdown',e=>{if(e.button||busy)return;drag={x:e.clientX,y:e.clientY,m:0,t:e.target.closest('.card,.icard,#hub')};sv=0;va=0;
