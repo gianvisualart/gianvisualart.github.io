@@ -412,6 +412,15 @@ window.SITE={
    "k": "Film",
    "n": "Cities, screens and identity.",
    "y": 1995
+  },
+  {
+   "id": "sample-i12",
+   "demo": true,
+   "t": "Neuromancer",
+   "a": "William Gibson",
+   "k": "Book",
+   "n": "Cyberspace before the screens caught up.",
+   "y": 1984
   }
  ]
 };
