@@ -89,6 +89,9 @@ body.insp #iempty{opacity:1}
 <style>
 header{position:fixed;left:0;right:0;top:0;z-index:3000;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:start;gap:12px;padding:16px max(2vw,14px);pointer-events:none}
 header>*{pointer-events:auto}
+header::before{content:"";position:absolute;left:50%;top:0;width:min(760px,100vw);height:170px;transform:translateX(-50%);z-index:-1;pointer-events:none;
+  background:radial-gradient(ellipse 50% 100% at 50% 0,var(--bg) 0,color-mix(in srgb,var(--bg) 88%,transparent) 32%,color-mix(in srgb,var(--bg) 45%,transparent) 62%,transparent 100%)}
+@media(max-width:700px){header::before{height:130px;width:100vw}}
 .brand{grid-column:2;font-weight:700;font-size:17px;line-height:1.08;border:0;background:none;padding:2px 8px;text-align:center;cursor:pointer;letter-spacing:-.01em}
 .brand span{display:block;font-weight:400;color:var(--dim);font-size:14px;letter-spacing:0}
 .hl,.hr{display:flex;align-items:center;gap:6px}
