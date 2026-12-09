@@ -54,8 +54,8 @@ html:not(.kb) :focus-visible{outline:none}
 #hub{position:absolute;left:0;top:0;width:3px;height:3px;margin:-1.5px 0 0 -1.5px;border-radius:50%;background:var(--ink);z-index:1000;cursor:pointer;
   box-shadow:0 0 4px 1px var(--glow),0 0 16px 3px var(--glow2);will-change:transform;transition:opacity .5s,box-shadow .3s}
 #hub::before{content:"";position:absolute;inset:-26px;border-radius:50%;background:radial-gradient(circle,var(--glow2) 0,transparent 68%);opacity:var(--pr,0);transition:opacity .25s}
-#hub::after{content:"";position:absolute;left:50%;top:50%;width:3px;height:3px;border-radius:50%;border:1px solid var(--ink);transform:translate(-50%,-50%);opacity:0;pointer-events:none;animation:hring 4.2s cubic-bezier(.15,.6,.3,1) 3s infinite}
-#hub{animation:hpulse 4.2s ease-in-out 3s infinite}
+#hub::after{content:"";position:absolute;left:50%;top:50%;width:3px;height:3px;border-radius:50%;border:1px solid var(--ink);transform:translate(-50%,-50%);opacity:0;pointer-events:none;animation:hring 2.8s cubic-bezier(.15,.6,.3,1) 2.4s infinite}
+#hub{animation:hpulse 2.8s ease-in-out 2.4s infinite}
 @keyframes hpulse{0%,100%{box-shadow:0 0 4px 1px var(--glow),0 0 16px 3px var(--glow2)}12%{box-shadow:0 0 7px 2px var(--glow),0 0 34px 9px var(--glow2)}40%{box-shadow:0 0 4px 1px var(--glow),0 0 18px 4px var(--glow2)}}
 @keyframes hring{0%{width:4px;height:4px;opacity:.5}55%{opacity:0}100%{width:74px;height:74px;opacity:0}}
 #hub:hover,#hub:focus-visible{animation:none}
@@ -82,7 +82,7 @@ body.insp #iempty{opacity:1}
 </style>
 <div id="stage" aria-label="Projects">
   <div id="iglow"></div><canvas id="bgc"></canvas><canvas id="lines"></canvas>
-  <span id="hub" role="button" tabindex="0" aria-label="Open ME"><span class="hl">ME</span></span>
+  <span id="hub" role="button" tabindex="0" aria-label="Open ME"></span>
 </div>
 <div id="grain" aria-hidden="true"></div><div id="lcd" aria-hidden="true"></div>
 
