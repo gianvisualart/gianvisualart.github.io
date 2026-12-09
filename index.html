@@ -213,14 +213,13 @@ body.insp .ibk{opacity:1;visibility:visible;pointer-events:auto;transform:none;f
 <style>
 #ld{position:fixed;inset:0;z-index:8900;background:var(--bg);display:grid;place-items:center;transition:opacity .7s ease}
 #ld.out{opacity:0;pointer-events:none}
-.ldi{width:min(760px,86vw)}
-.ldi h1{margin:0;font-size:clamp(46px,8.4vw,124px);line-height:.88;font-weight:700;letter-spacing:-.045em}
-.ldi p{margin:4px 0 0;font-size:clamp(16px,1.7vw,24px);line-height:1.1;color:var(--dim);letter-spacing:-.01em}
-.bar{margin-top:44px;height:1px;background:var(--line);position:relative;overflow:hidden}
+.ldi{display:grid;justify-items:center;text-align:center;max-width:94vw}
+.ldi h1{margin:0;font-size:clamp(30px,9.6vw,118px);line-height:.9;font-weight:700;letter-spacing:-.045em;white-space:nowrap}
+.ldi p{margin:.5em 0 0;font-size:clamp(16px,1.7vw,24px);line-height:1.1;color:var(--dim);letter-spacing:-.01em}
+.bar{justify-self:stretch;margin-top:44px;height:1px;background:var(--line);position:relative;overflow:hidden}
 .bar i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--ink)}
-.pc{display:flex;justify-content:space-between;margin-top:10px;font:12px var(--mono);color:var(--dim)}
 </style>
-<div id="ld" aria-live="polite"><div class="ldi"><h1>Gianluca Schiralli</h1><p>VFX Artist / Designer</p><div class="bar"><i></i></div><div class="pc"><span>Loading</span><span id="pcn">000</span></div></div></div>
+<div id="ld" aria-live="polite"><div class="ldi"><h1>Gianluca Schiralli</h1><p>VFX Artist / Designer</p><div class="bar"><i></i></div></div></div>
 
 <script src="data/projects.js"></script>
 <script>
@@ -511,10 +510,10 @@ function closeV(){if(busy||!V.classList.contains('on'))return;closeLB();busy=tru
     if(OI>=0){icards[OI].style.visibility='';icards[OI].focus({preventScroll:true})}V.classList.remove('insp');
     if(open>=0&&OC>=0){cards[OC].style.visibility='';cards[OC].focus({preventScroll:true})}open=-1;OC=-1;OI=-1;busy=false;if(G.wm)applyMap()},MS)}
 $('#close').onclick=closeV;
-function runLoader(){const ld=$('#ld'),bar=ld.querySelector('.bar i'),pc=$('#pcn');intro=0;ld.hidden=false;ld.classList.remove('out');
+function runLoader(){const ld=$('#ld'),bar=ld.querySelector('.bar i');intro=0;ld.hidden=false;ld.classList.remove('out');
   let p=0;const T0=performance.now(),D=RM?300:2100;
   const step=()=>{const t=Math.min(1,(performance.now()-T0)/D),e=t<.35?t*1.5:t<.6?.525+(t-.35)*.25:t<.8?.59+(t-.6)*1.5:.89+(t-.8)*.55;
-    p=Math.max(p,Math.min(1,t<1?e:1));bar.style.width=(p*100).toFixed(1)+'%';pc.textContent=String(Math.round(p*100)).padStart(3,'0');
+    p=Math.max(p,Math.min(1,t<1?e:1));bar.style.width=(p*100).toFixed(1)+'%';
     if(t<1)return requestAnimationFrame(step);
     setTimeout(()=>{ld.classList.add('out');intro=performance.now()+250;vy=RM?0:.014;setTimeout(()=>{ld.hidden=true},800);if(pend>=0){const i=pend;pend=-1;setTimeout(()=>openP(i),RM?100:1400)}if(pendI){pendI=false;setTimeout(()=>setMode('insp'),RM?100:900)}},RM?0:260)};
   requestAnimationFrame(step)}
@@ -522,7 +521,10 @@ function restart(){if(LB.classList.contains('on'))closeLB();
   if(V.classList.contains('on')){stopMedia();V.classList.remove('on','tr','dock','full');V.setAttribute('aria-hidden','true');$('#vbody').innerHTML='';if(OC>=0)cards[OC].style.visibility='';if(OI>=0)icards[OI].style.visibility='';V.classList.remove('insp');open=-1;OC=-1;OI=-1;busy=false}
   setHov(-1);setIHov(-1);setURL(-1);pend=-1;pendI=false;setMode('sfera');for(const q of ist){q.x=W/2;q.y=H/2;q.s=.02;q.o=0}rx=-.25;ry=0;vx=0;vy=0;zoom=1.45;scroll=0;sv=0;wa=wt=0;va=0;bgA=0;
   for(const s of st){s.x=W/2;s.y=H/2;s.s=.05;s.o=0}runLoader()}
-$('#brand').onclick=restart;$('#brand').setAttribute('aria-label','Gianluca Schiralli, start over');
+/* il nome in alto porta alle ispirazioni (ME), sempre con la transizione; se sei già dentro torni ai progetti */
+$('#brand').onclick=()=>{if(LB.classList.contains('on'))closeLB();if(mode==='insp'&&!V.classList.contains('on'))return exitInsp();
+  if(V.classList.contains('on')){closeV();setTimeout(()=>setMode('insp'),MS+60)}else setMode('insp')};
+$('#brand').setAttribute('aria-label','Gianluca Schiralli, open ME');
 addEventListener('resize',()=>{if(!V.classList.contains('full'))return;if(V.classList.contains('dock')&&!dockOK())V.classList.remove('dock');
   place(V.classList.contains('dock')?(OI>=0?inspR():dockR()):fullR())});
 
@@ -681,7 +683,12 @@ function frame(){
   requestAnimationFrame(frame);
 }
 {const nm=SET.name||'Gianluca Schiralli',rl=SET.role||'';document.title=nm;
-  $('#brand').firstChild.textContent=nm;$('#brand span').textContent=rl;$('#ld h1').textContent=nm;$('#ld p').textContent=rl;
+  $('#brand').firstChild.textContent=nm;
+  /* macchina da scrivere (senza cursore): Gianluca Schiralli ⇄ GianVisual, cancella fino alla parte in comune e riscrive */
+  if(!RM){const tn=$('#brand').firstChild,NM=[nm,'GianVisual'];let w=0;const sl=ms=>new Promise(r=>setTimeout(r,ms));
+    (async()=>{await sl(7000);for(;;){const a=NM[w],b=NM[w^1];let k=0;while(k<a.length&&k<b.length&&a[k]===b[k])k++;
+      for(let n=a.length;n>k;n--){tn.textContent=a.slice(0,n-1);await sl(38+Math.random()*30)}await sl(260);
+      for(let n=k+1;n<=b.length;n++){tn.textContent=b.slice(0,n);await sl(70+Math.random()*70)}w^=1;await sl(6500)}})()}$('#brand span').textContent=rl;$('#ld h1').textContent=nm;$('#ld p').textContent=rl;
   const ig=$('#ig');if(SET.instagram&&/^https?:\/\//.test(SET.instagram))ig.href=SET.instagram;else ig.hidden=true;
   const ml=document.querySelector('header a[href^="mailto:"]');if(SET.email){ml.href='mailto:'+SET.email;ml.setAttribute('aria-label','Email '+SET.email);ml.querySelector('.tx').textContent=SET.email}else ml.hidden=true;
   if(!N){const e=document.createElement('p');e.textContent='No projects yet.';e.style.cssText='position:fixed;left:0;right:0;top:50%;text-align:center;margin:20px 0 0;color:var(--dim);font:13px var(--mono);z-index:10';document.body.appendChild(e)}
