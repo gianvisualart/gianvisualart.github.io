@@ -1,6 +1,6 @@
 window.SITE={
  "version": 1,
- "updated": "2026-12-10T19:09:50.185Z",
+ "updated": "2026-12-10T19:11:00.534Z",
  "settings": {
   "name": "Gianluca Schiralli",
   "role": "VFX Artist / Designer",
@@ -371,94 +371,6 @@ window.SITE={
      }
     ]
    }
-  },
-  {
-   "id": "sample-i2",
-   "demo": true,
-   "t": "2001: A Space Odyssey",
-   "a": "Stanley Kubrick",
-   "k": "Film",
-   "n": "Practical effects that still hold up decades later.",
-   "y": 1968
-  },
-  {
-   "id": "sample-i3",
-   "demo": true,
-   "t": "Akira",
-   "a": "Katsuhiro Otomo",
-   "k": "Film",
-   "n": "Every frame designed with obsessive detail.",
-   "y": 1988
-  },
-  {
-   "id": "sample-i4",
-   "demo": true,
-   "t": "Arrival",
-   "a": "Denis Villeneuve",
-   "k": "Film",
-   "n": "Restraint and scale: VFX that serve the idea.",
-   "y": 2016
-  },
-  {
-   "id": "sample-i5",
-   "demo": true,
-   "t": "Discovery",
-   "a": "Daft Punk",
-   "k": "Album",
-   "n": "Music and visuals conceived as one thing.",
-   "y": 2001
-  },
-  {
-   "id": "sample-i6",
-   "demo": true,
-   "t": "Syd Mead",
-   "a": "Visual futurist",
-   "k": "Artist",
-   "n": "Concept design that made the future feel real."
-  },
-  {
-   "id": "sample-i7",
-   "demo": true,
-   "t": "Moebius",
-   "a": "Jean Giraud",
-   "k": "Artist",
-   "n": "Line, colour and impossible worlds."
-  },
-  {
-   "id": "sample-i8",
-   "demo": true,
-   "t": "Stalker",
-   "a": "Andrei Tarkovsky",
-   "k": "Film",
-   "n": "Time, texture and silence.",
-   "y": 1979
-  },
-  {
-   "id": "sample-i9",
-   "demo": true,
-   "t": "The Matrix",
-   "a": "The Wachowskis",
-   "k": "Film",
-   "n": "The moment effects became language.",
-   "y": 1999
-  },
-  {
-   "id": "sample-i10",
-   "demo": true,
-   "t": "Ghost in the Shell",
-   "a": "Mamoru Oshii",
-   "k": "Film",
-   "n": "Cities, screens and identity.",
-   "y": 1995
-  },
-  {
-   "id": "sample-i12",
-   "demo": true,
-   "t": "Neuromancer",
-   "a": "William Gibson",
-   "k": "Book",
-   "n": "Cyberspace before the screens caught up.",
-   "y": 1984
   }
  ]
 };
