@@ -1,6 +1,6 @@
 window.SITE={
  "version": 1,
- "updated": "2026-12-10T19:19:33.465Z",
+ "updated": "2026-12-10T19:28:47.920Z",
  "settings": {
   "name": "Gianluca Schiralli",
   "role": "VFX Artist / Designer",
@@ -309,6 +309,32 @@ window.SITE={
   }
  ],
  "inspirations": [
+  {
+   "id": "iwkikatlb",
+   "t": "The Last of Us",
+   "k": "Game",
+   "a": "Naughty Dog",
+   "y": 2013,
+   "img": {
+    "src": "media/insp/iwkikatlb/mv5bmte2mmq3otctzmexni00ztyxltgzmgytotdl-cggh-1200.webp",
+    "w": 1200,
+    "h": 1800,
+    "set": [
+     {
+      "w": 480,
+      "src": "media/insp/iwkikatlb/mv5bmte2mmq3otctzmexni00ztyxltgzmgytotdl-cggh-480.webp"
+     },
+     {
+      "w": 960,
+      "src": "media/insp/iwkikatlb/mv5bmte2mmq3otctzmexni00ztyxltgzmgytotdl-cggh-960.webp"
+     },
+     {
+      "w": 1200,
+      "src": "media/insp/iwkikatlb/mv5bmte2mmq3otctzmexni00ztyxltgzmgytotdl-cggh-1200.webp"
+     }
+    ]
+   }
+  },
   {
    "id": "iaxauxj56",
    "t": "OLTRE",
