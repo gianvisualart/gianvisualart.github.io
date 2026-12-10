@@ -59,6 +59,12 @@ img.th,video.th{display:block}
 .ml .th{width:72px}
 .slot{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
 .slot .th{width:120px}
+.asr{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:12px;margin-top:14px}
+.asr button{display:grid;gap:6px;padding:0;border:0;background:none;color:inherit;text-align:left;cursor:pointer;font:12px/1.3 var(--sans)}
+.asr img{width:100%;aspect-ratio:1;object-fit:cover;background:var(--pill);display:block;border-radius:4px}
+.asr button:hover img,.asr button:focus-visible img{outline:2px solid var(--ink);outline-offset:2px}
+.asr small{color:var(--dim);font:11px var(--mono)}
+select{font:inherit;color:inherit;background:var(--pill);border:0;border-radius:10px;padding:0 12px;min-height:44px}
 .sticky{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:12px 0;display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
 #busy{position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--ink);color:var(--bg);padding:12px 18px;font:13px var(--mono)}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:60;background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:14px;max-width:90vw}
@@ -158,6 +164,7 @@ dialog .row{justify-content:flex-end;margin-top:18px}
 <div id="busy" hidden></div><div id="toast" hidden></div>
 <dialog id="dlg"><p id="dlg-t"></p><div class="row"><button class="btn" id="dlg-no">Annulla</button><button class="btn pri" id="dlg-ok">OK</button></div></dialog>
 
+<script src="seo.js"></script>
 <script>
 {
 'use strict';
@@ -346,7 +353,26 @@ async function saveDB(msg){const pub=[],dr=[];
   DB.list.forEach((p,i)=>{if(p.status==='public')pub.push(clean(p));else dr.push({...clean(p),pos:i})});
   const site={version:1,updated:new Date().toISOString(),settings:DB.settings,projects:pub,inspirations:DB.insp.map(clean)};
   await store.write('data/projects.js','window.SITE='+JSON.stringify(site,null,1)+';\n',msg||'Aggiorna progetti');
-  await store.write('data/drafts.enc.json',JSON.stringify(await seal(DK,enc.encode(JSON.stringify(dr)))),msg||'Aggiorna bozze')}
+  await store.write('data/drafts.enc.json',JSON.stringify(await seal(DK,enc.encode(JSON.stringify(dr)))),msg||'Aggiorna bozze');
+  /* testo per motori di ricerca e AI: index.html (parte nascosta), llms.txt, sitemap.xml; l'aspetto del sito non cambia */
+  try{if(window.SEO){busy('Aggiorno il testo per motori di ricerca e AI…');const out=SEO.build(site);
+    const h=await store.read('index.html');if(h){const nh=SEO.patchIndex(h,out);if(nh!==h)await store.write('index.html',nh,'Aggiorna testo per motori di ricerca e AI')}
+    for(const [f,t] of [['llms.txt',out.llms],['sitemap.xml',out.sitemap]]){const o=await store.read(f).catch(()=>null);if(o!==t)await store.write(f,t,'Aggiorna '+f)}}}
+  catch(e){console.warn('SEO',e)}}
+/* ---------- anteprima: apre il sito vero con i dati non ancora salvati ---------- */
+function pvFix(o){const fx=v=>typeof v==='string'&&URLC[v]?URLC[v]:v;
+  return JSON.parse(JSON.stringify(o,(k,v)=>k[0]==='_'?undefined:(k==='src'||k==='poster')?fx(v):v))}
+function pvProject(p){const o=JSON.parse(JSON.stringify(p,(k,v)=>k==='_file'||k==='_prevFile'||k==='_coverFile'?undefined:v));
+  o.media=(p.media||[]).map(m=>m._file?{type:m.type,src:m._url,ar:m.type==='image'?undefined:'16/9'}:m);
+  if(p._coverUrl)o.cover={src:p._coverUrl};if(p._prevUrl)o.preview={type:p._prevFile&&p._prevFile.type.startsWith('video/')?'video':'image',src:p._prevUrl};
+  if(o.media.some(m=>m.type!=='demo')){delete o.demo;o.media=o.media.filter(m=>m.type!=='demo')}return o}
+function openPreview(kind,x){
+  const proj=DB.list.filter(p=>p.status==='public'||(kind==='p'&&p.id===x.id)).map(p=>kind==='p'&&p.id===x.id?pvProject(x):p);
+  if(kind==='p'&&!proj.some(p=>p.id===x.id))proj.unshift(pvProject(x));
+  let ins=DB.insp.slice();if(kind==='i'){const o={...x};if(x._url){o.img={src:x._url}}const i=ins.findIndex(v=>v.id===x.id);if(i<0)ins.unshift(o);else ins[i]=o}
+  const site=pvFix({version:1,updated:new Date().toISOString(),settings:DB.settings,projects:proj,inspirations:ins});
+  try{localStorage.setItem('gs-preview',JSON.stringify(site))}catch(e){return toast('Anteprima non riuscita: spazio del browser pieno.')}
+  window.open(ROOT+'?preview=1'+(kind==='p'?'&open='+encodeURIComponent(x.id):'&insp='+encodeURIComponent(x.id)+'#me'),'gs-preview')}
 function parseEmbed(raw){let s=String(raw).trim();const m0=s.match(/src=["']([^"']+)["']/);if(m0)s=m0[1];s=s.replace(/&amp;/g,'&');
   const id=ytId(s);if(id){const t=s.match(/[?&](?:t|start)=(\d+)/);return t?{type:'youtube',id,start:+t[1]}:{type:'youtube',id}}
   let v=s.match(/vimeo\.com\/(?:video\/)?(\d+)/);if(v)return{type:'embed',src:'https://player.vimeo.com/video/'+v[1],ar:'16/9'};
@@ -429,7 +455,7 @@ function openEditor(p){
      <input type="file" id="e-files" accept="image/*,video/*" multiple hidden><input type="file" id="e-pfile" accept="video/mp4,video/webm,image/gif,image/*" hidden><input type="file" id="e-cfile" accept="image/*" hidden></div>
    <label>Stato</label><div class="seg"><label><input type="radio" name="e-st" value="draft" ${ED.status!=='public'?'checked':''}>Bozza (solo tu la vedi)</label><label><input type="radio" name="e-st" value="public" ${ED.status==='public'?'checked':''}>Pubblico</label></div>
    <p class="err" id="e-err" hidden></p>
-   <div class="sticky"><button class="btn pri" id="e-save">Salva</button><button class="btn" id="e-cancel">Annulla</button></div>`;
+   <div class="sticky"><button class="btn pri" id="e-save">Salva</button><button class="btn" id="e-pv">Anteprima</button><button class="btn" id="e-cancel">Annulla</button></div>`;
   E.oninput=e=>{const k=e.target.dataset&&e.target.dataset.k;if(k)ED[k]=e.target.value};
   $('#e-back').onclick=$('#e-cancel').onclick=()=>{tab('projects');renderList()};
   $('#e-addf').onclick=()=>$('#e-files').click();
@@ -443,6 +469,7 @@ function openEditor(p){
   $('#e-cfile').onchange=e=>{const f=e.target.files[0];if(!f)return;ED._trash.push(...filesOf(ED.cover));ED.cover=null;ED._coverFile=f;ED._coverUrl=URL.createObjectURL(f);e.target.value='';drawSlots()};
   $('#e-prev').onclick=e=>{const a=e.target.dataset.s;if(a==='pick')$('#e-pfile').click();if(a==='rm'){ED._trash.push(...filesOf(ED.preview));ED.preview=null;ED._prevFile=ED._prevUrl=null;drawSlots()}};
   $('#e-cover').onclick=e=>{const a=e.target.dataset.s;if(a==='pick')$('#e-cfile').click();if(a==='rm'){ED._trash.push(...filesOf(ED.cover));ED.cover=null;ED._coverFile=ED._coverUrl=null;drawSlots()}};
+  $('#e-pv').onclick=()=>openPreview('p',ED);
   $('#e-save').onclick=saveProject;drawMedia();drawSlots();scrollTo(0,0);$('#e-t').focus()}
 function drawSlots(){
   const pv=ED.preview,pf=ED._prevFile,isVid=pf?pf.type.startsWith('video/'):pv&&pv.type==='video',pu=ED._prevUrl||(pv&&res(pv.src));
@@ -480,6 +507,28 @@ async function saveProject(){err('e-err','');const p=ED;
     busy('');toast(p.status==='public'?'Salvato e pubblico':'Bozza salvata');tab('projects');renderList()}
   catch(e){busy('');console.error(e);err('e-err',e.message||String(e));const b=$('#e-save');if(b)b.disabled=false}}
 
+/* ---------- ricerca automatica (API gratuite, senza chiavi) ---------- */
+function jsonp(url){return new Promise((ok,no)=>{const cb='_jp'+Math.random().toString(36).slice(2),sc=document.createElement('script');
+  const end=()=>{delete window[cb];sc.remove()};window[cb]=d=>{end();ok(d)};sc.onerror=()=>{end();no(new Error('rete'))};setTimeout(()=>{if(window[cb]){end();no(new Error('tempo'))}},9000);
+  sc.src=url+(url.includes('?')?'&':'?')+'callback='+cb;document.head.appendChild(sc)})}
+const itBig=u=>String(u||'').replace(/\/\d+x\d+(bb)?\.(jpg|png|webp)$/,'/1200x1200bb.jpg');
+const yr=d=>{const m=String(d||'').match(/\b(1[89]\d\d|20\d\d)\b/);return m?+m[1]:''};
+async function itunes(term,entity,k,map){const d=await jsonp(`https://itunes.apple.com/search?term=${encodeURIComponent(term)}&entity=${entity}&limit=12`);
+  return (d.results||[]).filter(r=>r.artworkUrl100).map(r=>({k,thumb:r.artworkUrl100.replace('100x100','300x300'),img:itBig(r.artworkUrl100),y:yr(r.releaseDate),...map(r)}))}
+async function wiki(q,what,k){const u=`https://en.wikipedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrlimit=10&gsrsearch=${encodeURIComponent(q+' '+what)}&prop=pageimages|description&piprop=original|thumbnail&pithumbsize=300`;
+  const d=await (await fetch(u)).json(),P=Object.values((d.query||{}).pages||{}).sort((a,b)=>a.index-b.index);
+  return P.filter(p=>p.original&&/film|series|television|miniseries|anime|show/i.test(p.description||'')).map(p=>{const ds=p.description||'',by=ds.match(/\bby ([^,;]+)$/i);
+    return{k,t:p.title.replace(/\s*\((?:\d{4} )?(?:American |British |Japanese |Italian )?(?:film|TV series|television series|miniseries|anime)\)\s*$/i,''),a:by?by[1].trim():'',y:yr(ds),thumb:(p.thumbnail||p.original).source,img:p.original.source}})}
+async function autoSearch(t,q){const all=[],add=async f=>{try{all.push(...await f())}catch(e){console.warn(e)}};
+  if(t==='album')await add(()=>itunes(q,'album','Album',r=>({t:r.collectionName,a:r.artistName})));
+  if(t==='song')await add(()=>itunes(q,'song','Song',r=>({t:r.trackName,a:r.artistName})));
+  if(t==='book'){await add(async()=>{const d=await (await fetch(`https://openlibrary.org/search.json?q=${encodeURIComponent(q)}&limit=12&fields=title,author_name,first_publish_year,cover_i`)).json();
+      return (d.docs||[]).filter(b=>b.cover_i).map(b=>({k:'Book',t:b.title,a:(b.author_name||[])[0]||'',y:b.first_publish_year||'',thumb:`https://covers.openlibrary.org/b/id/${b.cover_i}-M.jpg`,img:`https://covers.openlibrary.org/b/id/${b.cover_i}-L.jpg`}))});
+    if(all.length<4)await add(()=>itunes(q,'ebook','Book',r=>({t:r.trackName,a:r.artistName})))}
+  if(t==='film'){await add(()=>wiki(q,'film','Film'));await add(()=>itunes(q,'movie','Film',r=>({t:r.trackName,a:r.artistName})))}
+  if(t==='series'){await add(()=>wiki(q,'TV series','Series'));await add(()=>itunes(q,'tvSeason','Series',r=>({t:(r.collectionName||'').replace(/,? Season \d+$/i,''),a:r.artistName})))}
+  const seen=new Set();return all.filter(r=>{const key=(r.t+'|'+r.y).toLowerCase();if(seen.has(key))return false;seen.add(key);return true}).slice(0,16)}
+
 /* ---------- ispirazioni ---------- */
 const iThumb=x=>x._url||(x.img&&res(x.img.set?x.img.set[0].src:x.img.src))||'';
 function renderInsp(){const L=DB.insp;$('#iempty').hidden=L.length>0;$('#idel-demo').hidden=!L.some(x=>x.demo);
@@ -495,14 +544,35 @@ function openIEditor(x){const n=!x;ED=x?JSON.parse(JSON.stringify(x)):{id:'i'+b6
   $('#t-insp').hidden=true;const E=$('#t-editor');E.hidden=false;
   const F=(k,l,t)=>`<div class="f"><label for="ie-${k}">${l}</label><input type="${t||'text'}" id="ie-${k}" data-k="${k}" value="${esc(ED[k])}" autocomplete="off"></div>`;
   E.innerHTML=`<div class="bar"><button class="btn sm" id="ie-back">← Ispirazioni</button></div><h1>${n?'Nuova ispirazione':'Modifica ispirazione'}</h1><div style="height:18px"></div>
-   ${F('t','Titolo')}<div class="row">${F('a','Autore, artista o regista')}${F('k','Tipo (Libro, Film, Album, Artista…)')}${F('y','Anno','number')}</div>
-   <div class="f"><label for="ie-n">Perché ti ispira (facoltativo) — i link si scrivono [testo](https://indirizzo)</label><textarea id="ie-n" data-k="n">${esc(ED.n)}</textarea></div>
+   <div class="box"><h2>Cerca in automatico</h2><p class="dim" style="font-size:14px">Scrivi il nome dell'album, della canzone, del libro o del film (anche con l'artista o l'autore): scegli un risultato e titolo, autore, anno, tipo e copertina si compilano da soli. Fonti gratuite: Apple Music per la musica, Open Library per i libri, Wikipedia e Apple TV per film e serie.</p>
+     <div class="row" style="align-items:center"><select id="as-t" aria-label="Cosa cerchi"><option value="album">Album</option><option value="song">Canzone</option><option value="book">Libro</option><option value="film">Film</option><option value="series">Serie</option></select>
+       <div style="display:flex;gap:8px;flex:1 1 280px"><input type="text" id="as-q" placeholder="es. The College Dropout Kanye West" aria-label="Cerca" autocomplete="off"><button class="btn sm" id="as-go">Cerca</button></div></div>
+     <p class="dim mono" id="as-msg" style="font-size:12px;margin:10px 0 0" hidden></p><div class="asr" id="as-res"></div></div>
+   ${F('t','Titolo')}<div class="row">${F('a','Autore, artista o regista')}<div class="f"><label for="ie-k">Tipo (decide l'oggetto sul sito)</label><select id="ie-k" data-k="k">${(()=>{const K=['Album','Song','Book','Film','Series','Artist','Other'],v=ED.k||'';return (v&&!K.includes(v)?[v,...K]:K).map(o=>`<option value="${esc(o)}" ${o===(v||'Album')?'selected':''}>${esc(o)}${{Album:' — disco',Song:' — disco',Book:' — libro',Film:' — custodia',Series:' — custodia'}[o]||''}</option>`).join('')})()}</select></div>${F('y','Anno','number')}</div>
+   <div class="f"><label for="ie-n">Perché ti ispira (facoltativo: non compare sul sito, ma lo leggono motori di ricerca e AI)</label><textarea id="ie-n" data-k="n">${esc(ED.n)}</textarea></div>
    ${F('url','Link (facoltativo)','url')}
    <div class="box"><h2>Immagine</h2><p class="dim" style="font-size:14px">Copertina, locandina o foto, in qualsiasi formato: il riquadro sul sito prende le sue proporzioni. Senza immagine compare un riquadro con il tipo.</p>
      <div class="slot" id="ie-img"></div><input type="file" id="ie-file" accept="image/*" hidden></div>
-   <p class="err" id="ie-err" hidden></p><div class="sticky"><button class="btn pri" id="ie-save">Salva</button><button class="btn" id="ie-cancel">Annulla</button></div>`;
+   <p class="err" id="ie-err" hidden></p><div class="sticky"><button class="btn pri" id="ie-save">Salva</button><button class="btn" id="ie-pv">Anteprima</button><button class="btn" id="ie-cancel">Annulla</button></div>`;
+  if(!ED.k)ED.k='Album';
   E.oninput=e=>{const k=e.target.dataset&&e.target.dataset.k;if(k)ED[k]=e.target.value};
   $('#ie-back').onclick=$('#ie-cancel').onclick=()=>{tab('insp');renderInsp()};
+  $('#ie-pv').onclick=()=>{if(!String(ED.t||'').trim())return err('ie-err','Scrivi almeno il titolo per vedere l\'anteprima.');err('ie-err','');openPreview('i',ED)};
+  /* ricerca automatica della copertina */
+  const msg=t=>{const m=$('#as-msg');m.hidden=!t;m.textContent=t||''};let RES=[];
+  const go=async()=>{const q=$('#as-q').value.trim(),t=$('#as-t').value;if(!q)return;msg('Cerco…');$('#as-res').innerHTML='';
+    try{RES=await autoSearch(t,q)}catch(x){RES=[]}
+    msg(RES.length?'Scegli un risultato:':'Nessun risultato. Prova a scrivere titolo e artista in modo diverso.');
+    $('#as-res').innerHTML=RES.map((r,i)=>`<button type="button" data-r="${i}"><img src="${esc(r.thumb)}" alt="" loading="lazy" referrerpolicy="no-referrer"><span>${esc(r.t)}</span><small>${esc([r.a,r.y].filter(Boolean).join(' · '))}</small></button>`).join('')};
+  $('#as-go').onclick=go;$('#as-q').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();go()}};
+  $('#as-t').onchange=()=>{if($('#as-q').value.trim())go()};
+  $('#as-res').onclick=async e=>{const b=e.target.closest('[data-r]');if(!b)return;const r=RES[+b.dataset.r];
+    Object.assign(ED,{t:r.t,a:r.a||'',y:r.y||'',k:r.k});for(const k of ['t','a','y']){const el=$('#ie-'+k);if(el)el.value=ED[k]??''}const sk=$('#ie-k');if(![...sk.options].some(o=>o.value===r.k))sk.add(new Option(r.k,r.k));sk.value=r.k;
+    msg('Scarico la copertina…');ED._trash.push(...filesOf(ED.img));
+    try{const bl=await (await fetch(r.img,{mode:'cors',referrerPolicy:'no-referrer'})).blob();if(!bl.type.startsWith('image/'))throw 0;
+      ED.img=null;ED._file=new File([bl],slug(r.t,'cover')+'.'+(bl.type.split('/')[1]||'jpg').replace('jpeg','jpg'),{type:bl.type});ED._url=URL.createObjectURL(bl);msg('Fatto: controlla i campi e premi Salva.')}
+    catch(x){ED._file=null;ED._url=null;ED.img={src:r.img};msg('Copertina collegata dalla fonte originale (non è stato possibile copiarla sul sito). Va bene lo stesso; se vuoi puoi caricarla a mano.')}
+    slot()};
   const slot=()=>{const u=iThumb(ED);$('#ie-img').innerHTML=(u?thumb(u):'<span class="th">nessuna</span>')+`<button class="btn sm" data-s="pick">${u?'Sostituisci':'Carica'}</button>${u?'<button class="btn sm" data-s="rm">Rimuovi</button>':''}`};
   $('#ie-img').onclick=e=>{const a=e.target.dataset.s;if(a==='pick')$('#ie-file').click();if(a==='rm'){ED._trash.push(...filesOf(ED.img));ED.img=null;ED._file=ED._url=null;slot()}};
   $('#ie-file').onchange=e=>{const f=e.target.files[0];if(!f)return;ED._trash.push(...filesOf(ED.img));ED.img=null;ED._file=f;ED._url=URL.createObjectURL(f);e.target.value='';slot()};
