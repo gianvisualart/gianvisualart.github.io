@@ -1,6 +1,6 @@
 window.SITE={
  "version": 1,
- "updated": "2026-12-10T19:15:06.098Z",
+ "updated": "2026-12-10T19:19:33.465Z",
  "settings": {
   "name": "Gianluca Schiralli",
   "role": "VFX Artist / Designer",
@@ -309,6 +309,28 @@ window.SITE={
   }
  ],
  "inspirations": [
+  {
+   "id": "iaxauxj56",
+   "t": "OLTRE",
+   "k": "Album",
+   "a": "MACE",
+   "y": 2022,
+   "img": {
+    "src": "media/insp/iaxauxj56/ab67616d0000b273485bf5d688f1a3d00479e1b9-ybwn-640.webp",
+    "w": 640,
+    "h": 640,
+    "set": [
+     {
+      "w": 480,
+      "src": "media/insp/iaxauxj56/ab67616d0000b273485bf5d688f1a3d00479e1b9-ybwn-480.webp"
+     },
+     {
+      "w": 640,
+      "src": "media/insp/iaxauxj56/ab67616d0000b273485bf5d688f1a3d00479e1b9-ybwn-640.webp"
+     }
+    ]
+   }
+  },
   {
    "id": "iqhffbnz4",
    "t": "Flowers for Algernon",
