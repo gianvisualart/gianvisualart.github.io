@@ -1,6 +1,6 @@
 window.SITE={
  "version": 1,
- "updated": "2026-12-10T19:11:00.534Z",
+ "updated": "2026-12-10T19:15:06.098Z",
  "settings": {
   "name": "Gianluca Schiralli",
   "role": "VFX Artist / Designer",
@@ -309,6 +309,24 @@ window.SITE={
   }
  ],
  "inspirations": [
+  {
+   "id": "iqhffbnz4",
+   "t": "Flowers for Algernon",
+   "k": "Book",
+   "a": "Daniel Keyes",
+   "y": 1966,
+   "img": {
+    "src": "media/insp/iqhffbnz4/flowers-for-algernon-tv8g-cnui-276.webp",
+    "w": 276,
+    "h": 500,
+    "set": [
+     {
+      "w": 276,
+      "src": "media/insp/iqhffbnz4/flowers-for-algernon-tv8g-cnui-276.webp"
+     }
+    ]
+   }
+  },
   {
    "id": "i-college-dropout",
    "t": "Late Registration",
