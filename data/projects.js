@@ -1,6 +1,6 @@
 window.SITE={
  "version": 1,
- "updated": "2026-12-10T19:06:56.613Z",
+ "updated": "2026-12-10T19:09:50.185Z",
  "settings": {
   "name": "Gianluca Schiralli",
   "role": "VFX Artist / Designer",
@@ -356,12 +356,21 @@ window.SITE={
   },
   {
    "id": "sample-i1",
-   "demo": true,
-   "t": "Blade Runner",
-   "a": "Ridley Scott",
+   "t": "2001: A Space Odissey",
+   "a": "Stanley Kubrick",
    "k": "Film",
-   "n": "Light, rain and atmosphere as storytelling.",
-   "y": 1982
+   "y": 1968,
+   "img": {
+    "src": "media/insp/sample-i1/unnamed-z9gz-356.webp",
+    "w": 356,
+    "h": 512,
+    "set": [
+     {
+      "w": 356,
+      "src": "media/insp/sample-i1/unnamed-z9gz-356.webp"
+     }
+    ]
+   }
   },
   {
    "id": "sample-i2",
