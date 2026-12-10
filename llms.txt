@@ -197,5 +197,5 @@ Media: https://www-ccv.adobe.io/v1/player/ccv/Jh7EMHW77Pr/embed?bgcolor=%2319191
 
 
 ## Inspirations
-- The College Dropout · Kanye West · Album · 2004 — An album about finding your own path. I rebuilt its cover in 3D from scratch.
+- Late Registration · Kanye West · Album · 2005 — An album about finding your own path.
 - Find a Way · A Tribe Called Quest · Song · 1998 — One of my first personal projects started from this track.
