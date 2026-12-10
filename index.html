@@ -289,7 +289,8 @@ body.insp .ibk{opacity:1;visibility:visible;pointer-events:auto;transform:none;f
 </style>
 <div id="ld" aria-live="polite"><div class="ldi"><h1>Gianluca Schiralli</h1><p>VFX Artist / Designer</p><div class="bar"><i></i></div></div></div>
 
-<script src="data/projects.js"></script>
+<script>/* i dati si caricano sempre freschi: GitHub Pages fa tenere i file in memoria al browser per 10 minuti */
+document.write('<script src="data/projects.js?v='+Date.now()+'"><\/script>')</script>
 <script>/* anteprima dalla pagina di gestione: usa i dati non ancora salvati */
 if(/[?&]preview\b/.test(location.search)){addEventListener('DOMContentLoaded',()=>{const t=document.getElementById('pvtag');if(t)t.hidden=false});try{const d=localStorage.getItem("gs-preview");if(d)window.SITE=JSON.parse(d)}catch(e){}}</script>
 <script>
