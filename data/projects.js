@@ -1,6 +1,6 @@
 window.SITE={
  "version": 1,
- "updated": "2026-12-08T23:09:01.524Z",
+ "updated": "2026-12-10T19:04:55.267Z",
  "settings": {
   "name": "Gianluca Schiralli",
   "role": "VFX Artist / Designer",
@@ -311,11 +311,30 @@ window.SITE={
  "inspirations": [
   {
    "id": "i-college-dropout",
-   "t": "The College Dropout",
+   "t": "Late Registration",
    "a": "Kanye West",
    "k": "Album",
-   "y": 2004,
-   "n": "An album about finding your own path. I rebuilt its cover in 3D from scratch."
+   "y": 2005,
+   "n": "An album about finding your own path.",
+   "img": {
+    "src": "media/insp/i-college-dropout/late-registration-vsea-ufki-1200.webp",
+    "w": 1200,
+    "h": 1188,
+    "set": [
+     {
+      "w": 480,
+      "src": "media/insp/i-college-dropout/late-registration-vsea-ufki-480.webp"
+     },
+     {
+      "w": 960,
+      "src": "media/insp/i-college-dropout/late-registration-vsea-ufki-960.webp"
+     },
+     {
+      "w": 1200,
+      "src": "media/insp/i-college-dropout/late-registration-vsea-ufki-1200.webp"
+     }
+    ]
+   }
   },
   {
    "id": "i-find-a-way",
