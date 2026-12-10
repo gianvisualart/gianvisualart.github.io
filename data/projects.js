@@ -1,6 +1,6 @@
 window.SITE={
  "version": 1,
- "updated": "2026-12-10T19:04:55.267Z",
+ "updated": "2026-12-10T19:06:56.613Z",
  "settings": {
   "name": "Gianluca Schiralli",
   "role": "VFX Artist / Designer",
@@ -338,11 +338,21 @@ window.SITE={
   },
   {
    "id": "i-find-a-way",
-   "t": "Find a Way",
-   "a": "A Tribe Called Quest",
-   "k": "Song",
-   "y": 1998,
-   "n": "One of my first personal projects started from this track."
+   "t": "White Nights",
+   "a": "Fyodor Dostoevsky",
+   "k": "Book",
+   "y": 1848,
+   "img": {
+    "src": "media/insp/i-find-a-way/white-nights-x8sr-rnmh-345.webp",
+    "w": 345,
+    "h": 500,
+    "set": [
+     {
+      "w": 345,
+      "src": "media/insp/i-find-a-way/white-nights-x8sr-rnmh-345.webp"
+     }
+    ]
+   }
   },
   {
    "id": "sample-i1",
