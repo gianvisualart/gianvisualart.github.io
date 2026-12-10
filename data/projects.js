@@ -1,6 +1,6 @@
 window.SITE={
  "version": 1,
- "updated": "2026-12-10T19:28:47.920Z",
+ "updated": "2026-12-10T19:30:13.480Z",
  "settings": {
   "name": "Gianluca Schiralli",
   "role": "VFX Artist / Designer",
@@ -309,6 +309,32 @@ window.SITE={
   }
  ],
  "inspirations": [
+  {
+   "id": "izat9s24b",
+   "t": "Bloodborne",
+   "k": "Game",
+   "a": "FromSoftware",
+   "y": 2014,
+   "img": {
+    "src": "media/insp/izat9s24b/sy5e8dmekijvjlagrapajykt-zswp-1440.webp",
+    "w": 1440,
+    "h": 2160,
+    "set": [
+     {
+      "w": 480,
+      "src": "media/insp/izat9s24b/sy5e8dmekijvjlagrapajykt-zswp-480.webp"
+     },
+     {
+      "w": 960,
+      "src": "media/insp/izat9s24b/sy5e8dmekijvjlagrapajykt-zswp-960.webp"
+     },
+     {
+      "w": 1440,
+      "src": "media/insp/izat9s24b/sy5e8dmekijvjlagrapajykt-zswp-1440.webp"
+     }
+    ]
+   }
+  },
   {
    "id": "iwkikatlb",
    "t": "The Last of Us",
