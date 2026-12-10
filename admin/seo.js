@@ -7,7 +7,7 @@
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const slugify = t => String(t || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'project';
   const plain = s => String(s || '').replace(/\[([^\]]+)\]\((https?:[^)]+)\)/g, '$1 ($2)');
-  const kindOf = k => /album|song|disco|vinyl|vinile|\bep\b|single|\blp\b|music|track|brano|canzone/i.test(k || '') ? 'MusicAlbum'
+  const kindOf = k => /video ?game|videogioc|\bgame\b|gioco/i.test(k || '') ? 'VideoGame' : /photo|foto|picture|scatto/i.test(k || '') ? 'Photograph' : /album|song|disco|vinyl|vinile|\bep\b|single|\blp\b|music|track|brano|canzone/i.test(k || '') ? 'MusicAlbum'
     : /libr|book|novel|romanz|fumett|comic|manga|saggio/i.test(k || '') ? 'Book'
     : /film|movie|cinema|serie|\btv\b|show|documentar|anime/i.test(k || '') ? 'Movie' : 'CreativeWork';
   function links(p) {

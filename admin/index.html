@@ -517,8 +517,8 @@ async function itunes(term,entity,k,map){const d=await jsonp(`https://itunes.app
   return (d.results||[]).filter(r=>r.artworkUrl100).map(r=>({k,thumb:r.artworkUrl100.replace('100x100','300x300'),img:itBig(r.artworkUrl100),y:yr(r.releaseDate),...map(r)}))}
 async function wiki(q,what,k){const u=`https://en.wikipedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrlimit=10&gsrsearch=${encodeURIComponent(q+' '+what)}&prop=pageimages|description&piprop=original|thumbnail&pithumbsize=300`;
   const d=await (await fetch(u)).json(),P=Object.values((d.query||{}).pages||{}).sort((a,b)=>a.index-b.index);
-  return P.filter(p=>p.original&&/film|series|television|miniseries|anime|show/i.test(p.description||'')).map(p=>{const ds=p.description||'',by=ds.match(/\bby ([^,;]+)$/i);
-    return{k,t:p.title.replace(/\s*\((?:\d{4} )?(?:American |British |Japanese |Italian )?(?:film|TV series|television series|miniseries|anime)\)\s*$/i,''),a:by?by[1].trim():'',y:yr(ds),thumb:(p.thumbnail||p.original).source,img:p.original.source}})}
+  return P.filter(p=>p.original&&(k==='Game'?/game/i:/film|series|television|miniseries|anime|show/i).test(p.description||'')).map(p=>{const ds=p.description||'',by=ds.match(/\bby ([^,;]+)$/i);
+    return{k,t:p.title.replace(/\s*\((?:\d{4} )?(?:American |British |Japanese |Italian )?(?:film|TV series|television series|miniseries|anime|video game)\)\s*$/i,''),a:by?by[1].trim():'',y:yr(ds),thumb:(p.thumbnail||p.original).source,img:p.original.source}})}
 async function autoSearch(t,q){const all=[],add=async f=>{try{all.push(...await f())}catch(e){console.warn(e)}};
   if(t==='album')await add(()=>itunes(q,'album','Album',r=>({t:r.collectionName,a:r.artistName})));
   if(t==='song')await add(()=>itunes(q,'song','Song',r=>({t:r.trackName,a:r.artistName})));
@@ -527,6 +527,7 @@ async function autoSearch(t,q){const all=[],add=async f=>{try{all.push(...await 
     if(all.length<4)await add(()=>itunes(q,'ebook','Book',r=>({t:r.trackName,a:r.artistName})))}
   if(t==='film'){await add(()=>wiki(q,'film','Film'));await add(()=>itunes(q,'movie','Film',r=>({t:r.trackName,a:r.artistName})))}
   if(t==='series'){await add(()=>wiki(q,'TV series','Series'));await add(()=>itunes(q,'tvSeason','Series',r=>({t:(r.collectionName||'').replace(/,? Season \d+$/i,''),a:r.artistName})))}
+  if(t==='game')await add(()=>wiki(q,'video game','Game'));
   const seen=new Set();return all.filter(r=>{const key=(r.t+'|'+r.y).toLowerCase();if(seen.has(key))return false;seen.add(key);return true}).slice(0,16)}
 
 /* ---------- ispirazioni ---------- */
@@ -544,11 +545,11 @@ function openIEditor(x){const n=!x;ED=x?JSON.parse(JSON.stringify(x)):{id:'i'+b6
   $('#t-insp').hidden=true;const E=$('#t-editor');E.hidden=false;
   const F=(k,l,t)=>`<div class="f"><label for="ie-${k}">${l}</label><input type="${t||'text'}" id="ie-${k}" data-k="${k}" value="${esc(ED[k])}" autocomplete="off"></div>`;
   E.innerHTML=`<div class="bar"><button class="btn sm" id="ie-back">← Ispirazioni</button></div><h1>${n?'Nuova ispirazione':'Modifica ispirazione'}</h1><div style="height:18px"></div>
-   <div class="box"><h2>Cerca in automatico</h2><p class="dim" style="font-size:14px">Scrivi il nome dell'album, della canzone, del libro o del film (anche con l'artista o l'autore): scegli un risultato e titolo, autore, anno, tipo e copertina si compilano da soli. Fonti gratuite: Apple Music per la musica, Open Library per i libri, Wikipedia e Apple TV per film e serie.</p>
-     <div class="row" style="align-items:center"><select id="as-t" aria-label="Cosa cerchi"><option value="album">Album</option><option value="song">Canzone</option><option value="book">Libro</option><option value="film">Film</option><option value="series">Serie</option></select>
+   <div class="box"><h2>Cerca in automatico</h2><p class="dim" style="font-size:14px">Scrivi il nome dell'album, della canzone, del libro o del film (anche con l'artista o l'autore): scegli un risultato e titolo, autore, anno, tipo e copertina si compilano da soli. Fonti gratuite: Apple Music per la musica, Open Library per i libri, Wikipedia e Apple TV per film e serie, Wikipedia per i videogiochi. Per una fotografia scegli il tipo Photo e carica l'immagine a mano.</p>
+     <div class="row" style="align-items:center"><select id="as-t" aria-label="Cosa cerchi"><option value="album">Album</option><option value="song">Canzone</option><option value="book">Libro</option><option value="film">Film</option><option value="series">Serie</option><option value="game">Videogioco</option></select>
        <div style="display:flex;gap:8px;flex:1 1 280px"><input type="text" id="as-q" placeholder="es. The College Dropout Kanye West" aria-label="Cerca" autocomplete="off"><button class="btn sm" id="as-go">Cerca</button></div></div>
      <p class="dim mono" id="as-msg" style="font-size:12px;margin:10px 0 0" hidden></p><div class="asr" id="as-res"></div></div>
-   ${F('t','Titolo')}<div class="row">${F('a','Autore, artista o regista')}<div class="f"><label for="ie-k">Tipo (decide l'oggetto sul sito)</label><select id="ie-k" data-k="k">${(()=>{const K=['Album','Song','Book','Film','Series','Artist','Other'],v=ED.k||'';return (v&&!K.includes(v)?[v,...K]:K).map(o=>`<option value="${esc(o)}" ${o===(v||'Album')?'selected':''}>${esc(o)}${{Album:' — disco',Song:' — disco',Book:' — libro',Film:' — custodia',Series:' — custodia'}[o]||''}</option>`).join('')})()}</select></div>${F('y','Anno','number')}</div>
+   ${F('t','Titolo')}<div class="row">${F('a','Autore, artista o regista')}<div class="f"><label for="ie-k">Tipo (decide l'oggetto sul sito)</label><select id="ie-k" data-k="k">${(()=>{const K=['Album','Song','Book','Film','Series','Game','Photo','Artist','Other'],v=ED.k||'';return (v&&!K.includes(v)?[v,...K]:K).map(o=>`<option value="${esc(o)}" ${o===(v||'Album')?'selected':''}>${esc(o)}${{Album:' — disco',Song:' — disco',Book:' — libro',Film:' — custodia',Series:' — custodia',Game:' — custodia gioco',Photo:' — foto stampata'}[o]||''}</option>`).join('')})()}</select></div>${F('y','Anno','number')}</div>
    <div class="f"><label for="ie-n">Perché ti ispira (facoltativo: non compare sul sito, ma lo leggono motori di ricerca e AI)</label><textarea id="ie-n" data-k="n">${esc(ED.n)}</textarea></div>
    ${F('url','Link (facoltativo)','url')}
    <div class="box"><h2>Immagine</h2><p class="dim" style="font-size:14px">Copertina, locandina o foto, in qualsiasi formato: il riquadro sul sito prende le sue proporzioni. Senza immagine compare un riquadro con il tipo.</p>

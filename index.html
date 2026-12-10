@@ -102,14 +102,14 @@ body.insp #hub,#stage.list #hub{opacity:0;pointer-events:none}
 .icard{position:absolute;left:0;top:0;width:120px;height:120px;padding:0;border:0;background:none;overflow:visible;cursor:inherit;transform-origin:50% 50%;will-change:transform,opacity;perspective:640px}
 .icard img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
 .sr-ai{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
-.ob,.fc,.cv,.vy,.vd,.pgs,.pgs i,.bb,.ed,.sd,.sp,.gl{position:absolute;inset:0;display:block;pointer-events:none}
+.ob,.fc,.cv,.vy,.vd,.pgs,.pgs i,.p2,.hb,.bb,.ed,.sd,.sp,.gl{position:absolute;inset:0;display:block;pointer-events:none}
 .ob{transform-style:preserve-3d;transition:transform .75s cubic-bezier(.25,1.45,.4,1)}
 .fc{transform-style:preserve-3d;background:#111}
 .icard.hov .ob{transform:rotateY(-16deg) rotateX(6deg)}
 /* disco: mezzo vinile che esce a destra */
 .vy{inset:3% auto auto 3%;width:94%;height:94%;border-radius:50%;transform:translateZ(-1px);transition:transform .8s cubic-bezier(.2,.8,.2,1)}
 .vd{border-radius:50%;transition:transform 1.6s cubic-bezier(.2,.7,.2,1);
-  background:radial-gradient(circle,#000 0 2%,#d9d9d9 2.3% 15%,#0c0c0c 15.4% 17%,transparent 17.2%),radial-gradient(circle at 50% 41%,#000 0 1.3%,transparent 1.5%),
+  background:radial-gradient(circle,#000 0 2%,var(--lab,#d9d9d9) 2.3% 15%,#0c0c0c 15.4% 17%,transparent 17.2%),radial-gradient(circle at 50% 41%,#000 0 1.3%,transparent 1.5%),
     radial-gradient(circle,transparent 0 96%,#000 96.5%),repeating-radial-gradient(circle,#101010 0 1px,#1c1c1c 1px 2px)}
 .vy::after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 20deg,transparent 0 10%,rgba(255,255,255,.16) 15%,transparent 21% 60%,rgba(255,255,255,.11) 65%,transparent 71%)}
 .k-al.hov .vy{transform:translateZ(-1px) translateX(52%)}.k-al.hov .vd{transform:rotate(230deg)}
@@ -133,7 +133,16 @@ body.insp #hub,#stage.list #hub{opacity:0;pointer-events:none}
 .bb{border-radius:2px}.k-fm .bb{transform:translateZ(-12px)}
 .sd{right:auto;width:12px;transform-origin:0 50%;transform:rotateY(90deg);background:linear-gradient(90deg,#0b0b0b,#1a1a1a 45%,#0b0b0b)}
 .sp{left:auto;width:12px;transform-origin:100% 50%;transform:rotateY(-90deg);background:#0e0e0e}
-.k-fm.hov .ob{transform:rotateY(28deg) rotateX(-5deg)}
+.k-fm.hov .ob,.k-gm.hov .ob{transform:rotateY(28deg) rotateX(-5deg)}
+/* videogioco: custodia più tozza con la fascia in alto */
+.k-gm .fc{border-radius:3px;overflow:hidden}
+.k-gm .fc::before{content:"";position:absolute;inset:0;z-index:1;border:3px solid #0d0d0d;border-top-width:0;border-radius:3px;box-shadow:inset 1px 0 0 rgba(255,255,255,.12)}
+.hb{position:absolute;left:0;right:0;top:0;height:10%;z-index:1;background:#0a0a0a}.hb::after{content:"";position:absolute;left:8%;top:38%;width:22%;height:24%;background:#e9e9e9;border-radius:1px}
+.k-gm .bb{transform:translateZ(-10px)}.k-gm .sd,.k-gm .sp{width:10px}.k-gm.hov .gl{background-position:-30% 0}
+/* fotografia: stampa con il bordo bianco, sopra un'altra stampa */
+.k-ph .fc{box-sizing:border-box;padding:5% 5% 15%;background:#f3f1ec;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.p2{position:absolute;inset:0;background:#e6e3dc;transform:translateZ(-1px) rotate(4deg);transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.k-ph.hov .ob{transform:rotateY(-12deg) rotateX(8deg)}.k-ph.hov .fc{transform:translate3d(-3%,-2%,10px) rotate(-3deg)}.k-ph.hov .p2{transform:translateZ(-1px) rotate(8deg) translate(4%,2%)}
 @media (prefers-reduced-motion:reduce){.ob,.vy,.vd,.cv,.gl,.pgs i{transition:none}}
 .icard:focus-visible{outline:1px solid var(--ink);outline-offset:calc(3px*var(--is,1))}
 #iempty{position:fixed;left:0;right:0;top:50%;text-align:center;margin:0;color:var(--dim);font:13px var(--mono);z-index:10;pointer-events:none;opacity:0;transition:opacity .4s}
@@ -395,14 +404,15 @@ const dockOK=()=>W>=1000;
 /* tema */
 /* ispirazioni: il "nucleo" dentro il punto centrale */
 const I=(SITE.inspirations||[]).map(x=>({...x})),NI=I.length;
-const IAR=I.map(x=>{const m=x.img;return m&&m.w&&m.h?m.w/m.h:/libr|book|film|poster|fumett/i.test(x.k||'')?2/3:1});
+const IAR=I.map(x=>{const m=x.img;return m&&m.w&&m.h?m.w/m.h:/game|gioc/i.test(x.k||'')?.8:/libr|book|film|poster|fumett/i.test(x.k||'')?2/3:1});
 /* oggetti fisici per tipo: al = disco (vinile), bk = libro, fm = film (custodia), gn = generico */
-const IKIND=k=>/album|song|disco|vinyl|vinile|\bep\b|single|\blp\b|music|track|brano|canzone/i.test(k)?'al':/libr|book|novel|romanz|fumett|comic|manga|saggio/i.test(k)?'bk':/film|movie|cinema|serie|\btv\b|show|documentar|anime/i.test(k)?'fm':'gn';
+const IKIND=k=>/video ?game|videogioc|\bgame\b|gioco/i.test(k)?'gm':/photo|foto|picture|scatto/i.test(k)?'ph':/album|song|disco|vinyl|vinile|\bep\b|single|\blp\b|music|track|brano|canzone/i.test(k)?'al':/libr|book|novel|romanz|fumett|comic|manga|saggio/i.test(k)?'bk':/film|movie|cinema|serie|\btv\b|show|documentar|anime/i.test(k)?'fm':'gn';
 const icards=I.map((x,j)=>{const b=document.createElement('button');b.className='icard';b.dataset.j=j;b.setAttribute('aria-label',[x.t,x.a,x.k].filter(Boolean).join(', '));
   const kd=IKIND(x.k||''),im='<img alt="" decoding="async">';b.classList.add('k-'+kd);
   b.innerHTML='<span class="ob">'+(kd==='al'?'<span class="vy"><span class="vd"></span></span><span class="fc">'+im+'</span>'
     :kd==='bk'?'<span class="bb"></span><span class="ed"></span><span class="pgs"><i></i><i></i><i></i></span><span class="cv"><span class="fc">'+im+'</span></span>'
-    :kd==='fm'?'<span class="bb"></span><span class="sd"></span><span class="sp"></span><span class="fc">'+im+'<span class="gl"></span></span>'
+    :kd==='fm'||kd==='gm'?'<span class="bb"></span><span class="sd"></span><span class="sp"></span><span class="fc">'+im+(kd==='gm'?'<span class="hb"></span>':'')+'<span class="gl"></span></span>'
+    :kd==='ph'?'<span class="p2"></span><span class="fc">'+im+'</span>'
     :'<span class="fc">'+im+'</span>')+'</span><canvas class="bk" width="104" height="64"></canvas><span class="co"></span><span class="ro"></span>';
   b.querySelector('.co').textContent=x.t||'';b.querySelector('.ro').textContent=[x.a,x.k].filter(Boolean).join(' · ');stage.insertBefore(b,hub);return b});
 function iSize(j){const a=IAR[j],w=Math.round(120*Math.sqrt(a)),h=Math.round(120/Math.sqrt(a)),b=icards[j];b.style.width=w+'px';b.style.height=h+'px';b._w=w;b._h=h}
@@ -415,10 +425,20 @@ function iGen(j,W0,full){const a=IAR[j],w=Math.round(W0*Math.sqrt(a)),h=Math.rou
   let y=h-(x.a?40:18)*u-(lines.length-1)*24*u;for(const l of lines){g.fillText(l,14*u,y);y+=24*u}
   if(x.a){g.globalAlpha=.55;g.font=`500 ${12*u}px "DM Mono",monospace`;g.fillText(x.a,14*u,h-16*u);g.globalAlpha=1}return c}
 function iBk(j,src,sw,sh){try{const B=blurOf(src,sw,sh),g=icards[j].querySelector('.bk').getContext('2d');g.clearRect(0,0,104,64);g.drawImage(B,0,0)}catch(e){}}
+/* disco: il centro del vinile prende il colore predominante della copertina */
+function iCol(j,src){const b=icards[j],vd=b.querySelector('.vd');if(!vd)return;
+  try{const c=document.createElement('canvas');c.width=c.height=32;const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(src,0,0,32,32);
+    const d=g.getImageData(0,0,32,32).data,B={};let best=null;
+    /* si contano i colori per frequenza; nero quasi puro e bianco quasi puro valgono poco, così vince il colore che si percepisce */
+    for(let i=0;i<d.length;i+=4){const r=d[i],gg=d[i+1],bl=d[i+2],mx=Math.max(r,gg,bl),mn=Math.min(r,gg,bl),sat=mx?(mx-mn)/mx:0,
+      w=(mx<40?.08:mn>225?.25:1)*(1+sat*1.2),k=(r>>5)*64+(gg>>5)*8+(bl>>5),o=B[k]||(B[k]={n:0,r:0,g:0,b:0});
+      o.n+=w;o.r+=r*w;o.g+=gg*w;o.b+=bl*w;if(!best||o.n>best.n)best=o}
+    let R=best.r/best.n,G=best.g/best.n,Bb=best.b/best.n;const mx=Math.max(R,G,Bb);if(mx<70){const f=70/Math.max(mx,1);R*=f;G*=f;Bb*=f}
+    vd.style.setProperty('--lab',`rgb(${R|0},${G|0},${Bb|0})`)}catch(e){}}
 function ithumbs(){I.forEach((x,j)=>{iSize(j);const im=icards[j].querySelector('img'),m=x.img;
   if(m&&m.src&&!x._bad){if(im.dataset.ok)return;im.dataset.ok=1;
     if(m.set&&m.set.length){im.sizes='300px';im.srcset=m.set.map(v=>`${v.src} ${v.w}w`).join(', ')}
-    im.onload=()=>{if(!(m.w&&m.h)&&im.naturalWidth){IAR[j]=im.naturalWidth/im.naturalHeight;iSize(j)}iBk(j,im,im.naturalWidth,im.naturalHeight)};
+    im.onload=()=>{if(!(m.w&&m.h)&&im.naturalWidth){IAR[j]=im.naturalWidth/im.naturalHeight;iSize(j)}iBk(j,im,im.naturalWidth,im.naturalHeight);iCol(j,im)};
     im.onerror=()=>{x._bad=1;im.removeAttribute('srcset');delete im.dataset.ok;ithumbs()};im.src=m.src;return}
   const c=iGen(j,240);im.src=c.toDataURL('image/png');iBk(j,c,c.width,c.height)})}
 const IP=I.map((_,j)=>{const y=1-2*(j+.5)/Math.max(NI,1),r=Math.sqrt(1-y*y),f=j*GA+.4,rr=.42+.58*((j*.618034+.3)%1);return{x:Math.cos(f)*r*rr,y:y*rr,z:Math.sin(f)*r*rr}});
