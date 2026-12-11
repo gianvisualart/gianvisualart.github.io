@@ -65,16 +65,6 @@ Produced by Blackscreen Productions, VFX by Shortcut Creatives. I designed the g
 
 Media: https://www.youtube.com/watch?v=EGV27DF0Z18&t=74 , https://www.instagram.com/p/DAau8SdOZ3P/
 
-### Satellite ◑ - Mace
-- Link: https://gianvisual.com/#satellite-mace
-- Client: MACE
-- Type: Music video
-- Role: CGI
-- Studio: Borotalco.tv production
-- Year: 2026
-
-Media: https://www.youtube.com/watch?v=LtCkma9QzUI
-
 ### Crown
 - Link: https://gianvisual.com/#crown
 - Client: EXO · SM Entertainment
@@ -86,6 +76,16 @@ Media: https://www.youtube.com/watch?v=LtCkma9QzUI
 Official music video for EXO’s “Crown”, produced by SL8 for SM Entertainment. With Giovanni De Luca at 63FX I created the crown scene.
 
 Media: https://www.youtube.com/watch?v=BWfKkqo1Mk8 , https://www.instagram.com/p/DTvbTeKDXvg/
+
+### Satellite ◑ - Mace
+- Link: https://gianvisual.com/#satellite-mace
+- Client: MACE
+- Type: Music video
+- Role: CGI
+- Studio: Borotalco.tv production
+- Year: 2026
+
+Media: https://www.youtube.com/watch?v=LtCkma9QzUI
 
 ### PUNG!
 - Link: https://gianvisual.com/#pung
