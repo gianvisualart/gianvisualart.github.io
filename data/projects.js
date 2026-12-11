@@ -1,6 +1,6 @@
 window.SITE={
  "version": 1,
- "updated": "2026-12-11T11:48:30.935Z",
+ "updated": "2026-12-11T11:49:27.149Z",
  "settings": {
   "name": "Gianluca Schiralli",
   "role": "VFX Artist / Designer",
@@ -145,7 +145,7 @@ window.SITE={
    "t": "Dr. Bombay x Deel",
    "c": "Deel",
    "k": "Commercial",
-   "ru": "Lead CGI",
+   "ru": "Lead CG",
    "s": "63FX",
    "y": 2025,
    "media": [
@@ -185,7 +185,8 @@ window.SITE={
       "src": "media/old-dr-bombay-x-deel/hf-20261211-084318-762e4f74-7644-47ff-8a-y7wu-3840.webp"
      }
     ]
-   }
+   },
+   "ig": "https://www.instagram.com/p/DdHPzHeDJWw/?img_index=1"
   },
   {
    "t": "Kai Cenat x NBA",
