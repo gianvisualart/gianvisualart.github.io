@@ -7,16 +7,6 @@ Instagram: https://www.instagram.com/gianvisual/
 
 ## Projects
 
-### IMC – Magnus x Fabi
-- Link: https://gianvisual.com/#imc-magnus-x-fabi
-- Client: IMC
-- Type: Commercial
-- Role: CGI
-- Studio: 63FX
-- Year: 2026
-
-Media: https://www.youtube.com/watch?v=NzPBTOqJoTE , https://www.instagram.com/p/DfNADZnE2e1/?img_index=1
-
 ### FIFA World Cup Hospitality
 - Link: https://gianvisual.com/#fifa-world-cup-hospitality
 - Client: FIFA 
@@ -28,6 +18,16 @@ Media: https://www.youtube.com/watch?v=NzPBTOqJoTE , https://www.instagram.com/p
 Official FIFA World Cup Hospitality campaign. VFX by 63FXStudio
 
 Media: https://www-ccv.adobe.io/v1/player/ccv/C52hrSJrxY5/embed?bgcolor=%23191919&lazyLoading=true&api_key=BehancePro2View , https://www.instagram.com/p/DYwwchHsWxj/
+
+### IMC – Magnus x Fabi
+- Link: https://gianvisual.com/#imc-magnus-x-fabi
+- Client: IMC
+- Type: Commercial
+- Role: CGI
+- Studio: 63FX
+- Year: 2026
+
+Media: https://www.youtube.com/watch?v=NzPBTOqJoTE , https://www.instagram.com/p/DfNADZnE2e1/?img_index=1
 
 ### Denver Nuggets 26/27
 - Link: https://gianvisual.com/#denver-nuggets-26-27
