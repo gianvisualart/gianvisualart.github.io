@@ -1,6 +1,6 @@
 window.SITE={
  "version": 1,
- "updated": "2026-12-11T09:09:16.326Z",
+ "updated": "2026-12-11T09:20:15.540Z",
  "settings": {
   "name": "Gianluca Schiralli",
   "role": "VFX Artist / Designer",
@@ -8,6 +8,49 @@ window.SITE={
   "instagram": "https://www.instagram.com/gianvisual/"
  },
  "projects": [
+  {
+   "id": "ppl4xxoel",
+   "t": "Denver Nuggets 26/27",
+   "media": [
+    {
+     "type": "youtube",
+     "id": "4Qi5oKaPHe4"
+    }
+   ],
+   "c": "Denver Nuggets",
+   "s": "MAJOR MEDIA AGENCY, 63FX",
+   "k": "Spot",
+   "ru": "CG Lead",
+   "y": 2026,
+   "cover": {
+    "src": "media/ppl4xxoel/hf-20261211-091621-54bd6a83-d8b1-41f4-a7-xxro-3840.webp",
+    "w": 3840,
+    "h": 2160,
+    "set": [
+     {
+      "w": 480,
+      "src": "media/ppl4xxoel/hf-20261211-091621-54bd6a83-d8b1-41f4-a7-xxro-480.webp"
+     },
+     {
+      "w": 960,
+      "src": "media/ppl4xxoel/hf-20261211-091621-54bd6a83-d8b1-41f4-a7-xxro-960.webp"
+     },
+     {
+      "w": 1600,
+      "src": "media/ppl4xxoel/hf-20261211-091621-54bd6a83-d8b1-41f4-a7-xxro-1600.webp"
+     },
+     {
+      "w": 2560,
+      "src": "media/ppl4xxoel/hf-20261211-091621-54bd6a83-d8b1-41f4-a7-xxro-2560.webp"
+     },
+     {
+      "w": 3840,
+      "src": "media/ppl4xxoel/hf-20261211-091621-54bd6a83-d8b1-41f4-a7-xxro-3840.webp"
+     }
+    ]
+   },
+   "ig": "https://www.instagram.com/p/DfCfhscAcxn/?img_index=1"
+  },
   {
    "id": "pabd64lmm",
    "t": "One Star, One Team",
