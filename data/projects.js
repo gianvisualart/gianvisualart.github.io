@@ -1,6 +1,6 @@
 window.SITE={
  "version": 1,
- "updated": "2026-12-11T12:03:08.454Z",
+ "updated": "2026-12-11T12:03:10.667Z",
  "settings": {
   "name": "Gianluca Schiralli",
   "role": "VFX Artist / Designer",
@@ -278,6 +278,25 @@ window.SITE={
    }
   },
   {
+   "t": "Crown",
+   "c": "EXO · SM Entertainment",
+   "k": "Music Video",
+   "ru": "CGI · Crown Scene",
+   "s": "63FX",
+   "y": 2025,
+   "media": [
+    {
+     "type": "youtube",
+     "id": "BWfKkqo1Mk8"
+    }
+   ],
+   "ig": "https://www.instagram.com/p/DTvbTeKDXvg/",
+   "d": "Official music video for EXO’s “Crown”, produced by SL8 for SM Entertainment. With Giovanni De Luca at 63FX I created the crown scene.",
+   "id": "old-crown",
+   "slug": "crown",
+   "h": 106
+  },
+  {
    "id": "ps2scpkvo",
    "t": "Giornate Perse",
    "media": [
@@ -319,25 +338,6 @@ window.SITE={
      }
     ]
    }
-  },
-  {
-   "t": "Crown",
-   "c": "EXO · SM Entertainment",
-   "k": "Music Video",
-   "ru": "CGI · Crown Scene",
-   "s": "63FX",
-   "y": 2025,
-   "media": [
-    {
-     "type": "youtube",
-     "id": "BWfKkqo1Mk8"
-    }
-   ],
-   "ig": "https://www.instagram.com/p/DTvbTeKDXvg/",
-   "d": "Official music video for EXO’s “Crown”, produced by SL8 for SM Entertainment. With Giovanni De Luca at 63FX I created the crown scene.",
-   "id": "old-crown",
-   "slug": "crown",
-   "h": 106
   },
   {
    "t": "PUNG!",
