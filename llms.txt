@@ -41,16 +41,6 @@ Official FIFA World Cup Hospitality campaign. VFX by 63FXStudio
 
 Media: https://www-ccv.adobe.io/v1/player/ccv/C52hrSJrxY5/embed?bgcolor=%23191919&lazyLoading=true&api_key=BehancePro2View , https://www.instagram.com/p/DYwwchHsWxj/
 
-### Giornate Perse
-- Link: https://gianvisual.com/#giornate-perse
-- Client: Marco Mengoni
-- Type: Music Video
-- Role: CGI
-- Studio: THE HILLS, 63FX
-- Year: 2026
-
-Media: https://www.youtube.com/watch?v=pzvhHsEqMzo , https://www.instagram.com/p/Deb8jrGDKJR/?img_index=1
-
 ### Dr. Bombay x Deel
 - Link: https://gianvisual.com/#dr-bombay-x-deel
 - Client: Deel
@@ -62,6 +52,16 @@ Media: https://www.youtube.com/watch?v=pzvhHsEqMzo , https://www.instagram.com/p
 Dr. Bombay x Deel campaign with VFX by 63FX. Lead CG Artist; compositing by Giovanni De Luca, screen replacement and roto by Gennaro Prisco and Tanver Ahammed Akash.
 
 Media: https://www-ccv.adobe.io/v1/player/ccv/SE6sgjHH55z/embed?bgcolor=%23191919&lazyLoading=true&api_key=BehancePro2View , https://www.instagram.com/p/DdHPzHeDJWw/?img_index=1
+
+### Giornate Perse
+- Link: https://gianvisual.com/#giornate-perse
+- Client: Marco Mengoni
+- Type: Music Video
+- Role: CGI
+- Studio: THE HILLS, 63FX
+- Year: 2026
+
+Media: https://www.youtube.com/watch?v=pzvhHsEqMzo , https://www.instagram.com/p/Deb8jrGDKJR/?img_index=1
 
 ### Kai Cenat x NBA
 - Link: https://gianvisual.com/#going-professional
