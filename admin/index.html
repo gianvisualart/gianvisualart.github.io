@@ -470,6 +470,7 @@ function openEditor(p){
   $('#e-prev').onclick=e=>{const a=e.target.dataset.s;if(a==='pick')$('#e-pfile').click();if(a==='rm'){ED._trash.push(...filesOf(ED.preview));ED.preview=null;ED._prevFile=ED._prevUrl=null;drawSlots()}};
   $('#e-cover').onclick=e=>{const a=e.target.dataset.s;if(a==='pick')$('#e-cfile').click();if(a==='rm'){ED._trash.push(...filesOf(ED.cover));ED.cover=null;ED._coverFile=ED._coverUrl=null;drawSlots()}};
   $('#e-pv').onclick=()=>openPreview('p',ED);
+  $('#e-media').onchange=e=>{const s=e.target.closest('[data-ar]');if(s)ED.media[+s.dataset.ar].ar=s.value};
   $('#e-save').onclick=saveProject;drawMedia();drawSlots();scrollTo(0,0);$('#e-t').focus()}
 function drawSlots(){
   const pv=ED.preview,pf=ED._prevFile,isVid=pf?pf.type.startsWith('video/'):pv&&pv.type==='video',pu=ED._prevUrl||(pv&&res(pv.src));
@@ -484,7 +485,8 @@ function drawMedia(){const M=ED.media;
     else if(m.type==='video'){t=m._url?`<video class="th" src="${esc(m._url)}" muted preload="metadata"></video>`:thumb(res(m.poster));l='Video · '+(m._name||m.src.split('/').pop())+(m._file?' · '+(m._file.size/1e6).toFixed(1)+' MB':'')}
     else if(m.type==='image'){t=thumb(m._url||res(m.set?m.set[0].src:m.src));l='Foto · '+(m._name||m.src.split('/').pop())+(m.w?` · ${m.w}×${m.h}`:'')}
     else{t=thumb('');l='Segnaposto di esempio · '+(m.ar||'')}
-    return `<li>${t}<div class="ss mono">${esc(l)}${m._file?' · da caricare':''}</div><div class="acts"><button class="btn sm ic" data-m="up" data-i="${i}" aria-label="Sposta su" ${i?'':'disabled'}>↑</button><button class="btn sm ic" data-m="down" data-i="${i}" aria-label="Sposta giù" ${i<M.length-1?'':'disabled'}>↓</button><button class="btn sm ic dng" data-m="del" data-i="${i}" aria-label="Rimuovi">✕</button></div></li>`}).join('')
+    const fm=(m.type==='youtube'||m.type==='embed')?`<select data-ar="${i}" aria-label="Formato del video" style="display:block;min-height:34px;font-size:12px;margin-top:6px">${[['16/9','16:9 orizzontale'],['9/16','9:16 verticale'],['4/5','4:5'],['1/1','1:1 quadrato'],['4/3','4:3'],['21/9','21:9 cinema']].map(([v,n])=>`<option value="${v}" ${(m.ar||'16/9')===v?'selected':''}>${n}</option>`).join('')}</select>`:'';
+    return `<li>${t}<div class="ss mono">${esc(l)}${m._file?' · da caricare':''}${fm}</div><div class="acts"><button class="btn sm ic" data-m="up" data-i="${i}" aria-label="Sposta su" ${i?'':'disabled'}>↑</button><button class="btn sm ic" data-m="down" data-i="${i}" aria-label="Sposta giù" ${i<M.length-1?'':'disabled'}>↓</button><button class="btn sm ic dng" data-m="del" data-i="${i}" aria-label="Rimuovi">✕</button></div></li>`}).join('')
     :'<li style="display:block" class="dim mono">Nessun contenuto.</li>'}
 async function saveProject(){err('e-err','');const p=ED;
   if(!String(p.t||'').trim()){err('e-err','Manca il titolo.');$('#e-t').focus();return}

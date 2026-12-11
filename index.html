@@ -147,8 +147,9 @@ body.insp #hub,#stage.list #hub{opacity:0;pointer-events:none}
 .icard:focus-visible{outline:1px solid var(--ink);outline-offset:calc(3px*var(--is,1))}
 #iempty{position:fixed;left:0;right:0;top:50%;text-align:center;margin:0;color:var(--dim);font:13px var(--mono);z-index:10;pointer-events:none;opacity:0;transition:opacity .4s}
 body.insp #iempty{opacity:1}
-#grain{position:fixed;inset:-180px;z-index:9000;pointer-events:none;opacity:.035;background-size:180px 180px;will-change:transform}
-#lcd{position:fixed;inset:0;z-index:9001;pointer-events:none;background:repeating-linear-gradient(90deg,var(--glow2) 0 1px,transparent 1px 3px);opacity:.12}
+/* grana e righe stanno sotto al progetto aperto: foto e video si vedono puliti */
+#grain{position:fixed;inset:-180px;z-index:4900;pointer-events:none;opacity:.035;background-size:180px 180px;will-change:transform}
+#lcd{position:fixed;inset:0;z-index:4901;pointer-events:none;background:repeating-linear-gradient(90deg,var(--glow2) 0 1px,transparent 1px 3px);opacity:.12}
 :root.light #grain{opacity:.03;mix-blend-mode:multiply}
 @media(max-width:700px){.meta b{font-size:16px}.meta small{font-size:11px;margin-top:2px}.meta{padding-left:12px}}
 </style>
@@ -220,7 +221,7 @@ body.insp .ibk{opacity:1;visibility:visible;pointer-events:auto;transform:none;f
 .mc{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;height:var(--mh,56vh);scrollbar-width:none;overscroll-behavior-x:contain}
 .mc::-webkit-scrollbar{display:none}
 .mc.fitw{height:auto;align-items:center}.mc.fitw .mi{width:100%;height:auto;max-height:86vh}
-.mi{flex:none;position:relative;height:100%;aspect-ratio:var(--ar,16/9);max-width:100%;scroll-snap-align:center;background:var(--bg)}
+.mi{flex:none;position:relative;height:100%;aspect-ratio:var(--ar,16/9);max-width:100%;scroll-snap-align:center;background:#000}
 .mi>img,.mi>video,.mi>canvas,.mi>iframe{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:contain;border:0}
 .mi>canvas{image-rendering:pixelated}
 .mi .yt{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:8px;text-align:center;padding:16px;font-size:14px;color:var(--dim)}
@@ -534,7 +535,7 @@ const MX='<button class="mx" aria-label="Fullscreen"><svg viewBox="0 0 24 24"><p
 function mediaItem(m,i,k,big){const ar=esc(m.ar||'16/9'),X=big?'':MX;
   if(m.type==='youtube'){const id=String(m.id||'').replace(/[^\w-]/g,'');
     return `<div class="mi" style="--ar:16/9">${id?`<iframe src="https://www.youtube-nocookie.com/embed/${id}?rel=0${+m.start?`&start=${+m.start}`:''}" title="YouTube video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe>`:'<div class="yt"><b>YouTube embed</b><span>add the video ID</span></div>'}${X}</div>`}
-  if(m.type==='embed'&&/^https:\/\//.test(m.src||''))return `<div class="mi" style="--ar:${ar}"><iframe src="${esc(m.src)}" title="Video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe>${X}</div>`;
+  if(m.type==='embed'&&/^https:\/\//.test(m.src||''))return `<div class="mi" style="--ar:${ar}"><iframe src="${esc(m.src.replace(/([?&]bgcolor=)[^&]*/i,'$1%23000000'))}" title="Video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe>${X}</div>`;
   if(m.type==='video')return `<div class="mi" style="--ar:${ar}"><video src="${esc(m.src)}" ${m.poster?`poster="${esc(m.poster)}"`:''} controls playsinline preload="metadata"></video>${X}</div>`;
   if(m.type==='image'){const set=(m.set||[]).map(v=>`${esc(v.src)} ${+v.w}w`).join(', ');
     return `<div class="mi" style="--ar:${ar}"><img src="${esc(m.src)}"${set?` srcset="${set}" sizes="${big?'92vw':'(max-width:999px) 100vw, 55vw'}"`:''} alt="" loading="lazy" decoding="async">${X}</div>`}
