@@ -386,8 +386,12 @@ const st=CP.map(()=>({x:0,y:0,s:.05,o:0,z:0}));
 
 const GA=Math.PI*(3-Math.sqrt(5));
 const base=Array.from({length:NS},(_,i)=>{const y=1-2*(i+.5)/NS,r=Math.sqrt(1-y*y),f=i*GA;return{x:Math.cos(f)*r,y,z:Math.sin(f)*r}});
-{const use=new Array(N).fill(1);for(let c=N;c<NS;c++){let best=0,bd=9;
-  for(let j=0;j<N;j++){const d=use[j]*3+(base[c].x*base[j].x+base[c].y*base[j].y+base[c].z*base[j].z);if(d<bd){bd=d;best=j}}use[best]++;CP[c]=best}}
+/* priorità: i primi progetti della lista vanno nei posti che sono davanti appena finisce l'animazione d'entrata
+   (si simula la rotazione iniziale), i successivi via via più indietro; le copie riempiono i posti rimasti, lontano dagli originali */
+{let ry0=0;if(!RM){let v=.014;while(v>.001){v+=(.0004-v)*.02;ry0+=v}}const rx0=-.25,cy=Math.cos(ry0),sy=Math.sin(ry0),cr=Math.cos(rx0),sr=Math.sin(rx0);
+  const dz=c=>{const b=base[c],z1=-b.x*sy+b.z*cy;return b.y*sr+z1*cr},ord=base.map((_,c)=>c).sort((a,b)=>dz(a)-dz(b)),pos=new Array(N);
+  ord.slice(0,N).forEach((c,i)=>{CP[c]=i;pos[i]=[c]});
+  for(const c of ord.slice(N)){let best=0,bd=1e9;for(let j=0;j<N;j++){let d=pos[j].length*3;for(const q of pos[j])d+=base[c].x*base[q].x+base[c].y*base[q].y+base[c].z*base[q].z;if(d<bd){bd=d;best=j}}pos[best].push(c);CP[c]=best}}
 const STEP=Math.PI*2/HALF,STEPD=Math.PI*2/Math.max(1,WS),SPMAP=CP.slice();
 /* ruote su schermo largo: più posti per ruota; ogni ruota ripete i suoi progetti a mezzo giro di distanza */
 const WMAP=CP.map((_,c)=>{const side=c<WS?0:1,j=(side?c-WS:c)%HALF;return side?(HALF+j<N?HALF+j:(HALF+j)%N):j});
