@@ -1,6 +1,6 @@
 window.SITE={
  "version": 1,
- "updated": "2026-12-11T09:03:41.498Z",
+ "updated": "2026-12-11T09:03:43.332Z",
  "settings": {
   "name": "Gianluca Schiralli",
   "role": "VFX Artist / Designer",
@@ -365,25 +365,6 @@ window.SITE={
    "id": "old-pluh",
    "slug": "pluh",
    "h": 329
-  },
-  {
-   "t": "The College Dropout",
-   "c": "Kanye West · Cover remake",
-   "k": "Personal",
-   "ru": "3D",
-   "y": 2024,
-   "media": [
-    {
-     "type": "embed",
-     "src": "https://www-ccv.adobe.io/v1/player/ccv/Jh7EMHW77Pr/embed?bgcolor=%23191919&lazyLoading=true&api_key=BehancePro2View",
-     "ar": "16/9"
-    }
-   ],
-   "ig": "https://www.instagram.com/p/C_20aK2tSl-/",
-   "d": "A remake of The College Dropout cover, built from scratch: modeling, simulation and animation. An album about finding your own path, which for me marked a new beginning after school.",
-   "id": "old-the-college-dropout",
-   "slug": "the-college-dropout",
-   "h": 75
   }
  ],
  "inspirations": [
