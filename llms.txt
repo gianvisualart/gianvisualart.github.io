@@ -87,18 +87,6 @@ Official music video for MADEIN’s “PUNG!”. Post production by 815POST; at 
 
 Media: https://www.youtube.com/watch?v=aer_X9NmhTc , https://www.instagram.com/reel/DVdfUZXgcue/
 
-### HomeRUN
-- Link: https://gianvisual.com/#homerun
-- Client: Nowz
-- Type: Music Video
-- Role: Lighting
-- Studio: 63FX
-- Year: 2025
-
-Official music video for Nowz’s “HomeRUN”. Lighting, within the 3D team led by 6iod3.
-
-Media: https://www.youtube.com/watch?v=7f8P8eg7Olw
-
 ### Kai Cenat x NBA
 - Link: https://gianvisual.com/#going-professional
 - Client: Kai Cenat
@@ -110,6 +98,18 @@ Media: https://www.youtube.com/watch?v=7f8P8eg7Olw
 Produced by Blackscreen Productions, VFX by Shortcut Creatives. I designed the graffiti.
 
 Media: https://www.youtube.com/watch?v=EGV27DF0Z18&t=74 , https://www.instagram.com/p/DAau8SdOZ3P/
+
+### HomeRUN
+- Link: https://gianvisual.com/#homerun
+- Client: Nowz
+- Type: Music Video
+- Role: Lighting
+- Studio: 63FX
+- Year: 2025
+
+Official music video for Nowz’s “HomeRUN”. Lighting, within the 3D team led by 6iod3.
+
+Media: https://www.youtube.com/watch?v=7f8P8eg7Olw
 
 ### Pilates
 - Link: https://gianvisual.com/#pilates
