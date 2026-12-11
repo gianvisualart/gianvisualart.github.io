@@ -27,18 +27,6 @@ Media: https://www.youtube.com/watch?v=NzPBTOqJoTE , https://www.instagram.com/p
 
 Media: https://www.youtube.com/watch?v=4Qi5oKaPHe4 , https://www.instagram.com/p/DfCfhscAcxn/?img_index=1
 
-### FIFA World Cup Hospitality
-- Link: https://gianvisual.com/#fifa-world-cup-hospitality
-- Client: FIFA 
-- Type: Commercial
-- Role: CGI
-- Studio: 63FX
-- Year: 2026
-
-Official FIFA World Cup Hospitality campaign. VFX by 63FXStudio
-
-Media: https://www-ccv.adobe.io/v1/player/ccv/C52hrSJrxY5/embed?bgcolor=%23191919&lazyLoading=true&api_key=BehancePro2View , https://www.instagram.com/p/DYwwchHsWxj/
-
 ### One Star, One Team
 - Link: https://gianvisual.com/#one-star-one-team
 - Client: Dallas Cowboys
@@ -50,6 +38,18 @@ Media: https://www-ccv.adobe.io/v1/player/ccv/C52hrSJrxY5/embed?bgcolor=%2319191
 Took care of the sequence on the alien planet, from landing to departure
 
 Media: https://www.youtube.com/watch?v=HfOJkDS6RDI
+
+### FIFA World Cup Hospitality
+- Link: https://gianvisual.com/#fifa-world-cup-hospitality
+- Client: FIFA 
+- Type: Commercial
+- Role: CGI
+- Studio: 63FX
+- Year: 2026
+
+Official FIFA World Cup Hospitality campaign. VFX by 63FXStudio
+
+Media: https://www-ccv.adobe.io/v1/player/ccv/C52hrSJrxY5/embed?bgcolor=%23191919&lazyLoading=true&api_key=BehancePro2View , https://www.instagram.com/p/DYwwchHsWxj/
 
 ### Dr. Bombay x Deel
 - Link: https://gianvisual.com/#dr-bombay-x-deel
