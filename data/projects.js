@@ -1,6 +1,6 @@
 window.SITE={
  "version": 1,
- "updated": "2026-12-11T09:20:15.540Z",
+ "updated": "2026-12-11T09:33:20.247Z",
  "settings": {
   "name": "Gianluca Schiralli",
   "role": "VFX Artist / Designer",
@@ -286,7 +286,7 @@ window.SITE={
    "h": 212
   },
   {
-   "t": "Going Professional",
+   "t": "Kai Cenat x NBA",
    "c": "Kai Cenat",
    "k": "Music Video",
    "ru": "Graffiti Design",
@@ -303,7 +303,34 @@ window.SITE={
    "d": "Produced by Blackscreen Productions, VFX by Shortcut Creatives. I designed the graffiti.",
    "id": "old-going-professional",
    "slug": "going-professional",
-   "h": 265
+   "h": 265,
+   "cover": {
+    "src": "media/old-going-professional/hf-20261211-092936-e8737e63-1aae-4807-ad-2ith-3840.webp",
+    "w": 3840,
+    "h": 2160,
+    "set": [
+     {
+      "w": 480,
+      "src": "media/old-going-professional/hf-20261211-092936-e8737e63-1aae-4807-ad-2ith-480.webp"
+     },
+     {
+      "w": 960,
+      "src": "media/old-going-professional/hf-20261211-092936-e8737e63-1aae-4807-ad-2ith-960.webp"
+     },
+     {
+      "w": 1600,
+      "src": "media/old-going-professional/hf-20261211-092936-e8737e63-1aae-4807-ad-2ith-1600.webp"
+     },
+     {
+      "w": 2560,
+      "src": "media/old-going-professional/hf-20261211-092936-e8737e63-1aae-4807-ad-2ith-2560.webp"
+     },
+     {
+      "w": 3840,
+      "src": "media/old-going-professional/hf-20261211-092936-e8737e63-1aae-4807-ad-2ith-3840.webp"
+     }
+    ]
+   }
   },
   {
    "t": "Pilates",
