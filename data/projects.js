@@ -1,6 +1,6 @@
 window.SITE={
  "version": 1,
- "updated": "2026-12-11T12:58:43.665Z",
+ "updated": "2026-12-11T12:58:46.137Z",
  "settings": {
   "name": "Gianluca Schiralli",
   "role": "VFX Artist / Designer",
@@ -8,6 +8,49 @@ window.SITE={
   "instagram": "https://www.instagram.com/gianvisual/"
  },
  "projects": [
+  {
+   "id": "pvxqoif1y",
+   "t": "IMC – Magnus x Fabi",
+   "media": [
+    {
+     "type": "youtube",
+     "id": "NzPBTOqJoTE"
+    }
+   ],
+   "c": "IMC",
+   "s": "63FX",
+   "k": "Commercial",
+   "ru": "CGI",
+   "y": 2026,
+   "ig": "https://www.instagram.com/p/DfNADZnE2e1/?img_index=1",
+   "cover": {
+    "src": "media/pvxqoif1y/hf-20261211-125628-7db32bdf-50d1-481d-93-eyrr-3840.webp",
+    "w": 3840,
+    "h": 2160,
+    "set": [
+     {
+      "w": 480,
+      "src": "media/pvxqoif1y/hf-20261211-125628-7db32bdf-50d1-481d-93-eyrr-480.webp"
+     },
+     {
+      "w": 960,
+      "src": "media/pvxqoif1y/hf-20261211-125628-7db32bdf-50d1-481d-93-eyrr-960.webp"
+     },
+     {
+      "w": 1600,
+      "src": "media/pvxqoif1y/hf-20261211-125628-7db32bdf-50d1-481d-93-eyrr-1600.webp"
+     },
+     {
+      "w": 2560,
+      "src": "media/pvxqoif1y/hf-20261211-125628-7db32bdf-50d1-481d-93-eyrr-2560.webp"
+     },
+     {
+      "w": 3840,
+      "src": "media/pvxqoif1y/hf-20261211-125628-7db32bdf-50d1-481d-93-eyrr-3840.webp"
+     }
+    ]
+   }
+  },
   {
    "t": "FIFA World Cup Hospitality",
    "c": "FIFA ",
@@ -51,49 +94,6 @@ window.SITE={
      {
       "w": 3840,
       "src": "media/old-fifa-world-cup-hospitality/hf-20261211-083630-f30bc199-1cba-4e06-a1-lvvq-3840.webp"
-     }
-    ]
-   }
-  },
-  {
-   "id": "pvxqoif1y",
-   "t": "IMC – Magnus x Fabi",
-   "media": [
-    {
-     "type": "youtube",
-     "id": "NzPBTOqJoTE"
-    }
-   ],
-   "c": "IMC",
-   "s": "63FX",
-   "k": "Commercial",
-   "ru": "CGI",
-   "y": 2026,
-   "ig": "https://www.instagram.com/p/DfNADZnE2e1/?img_index=1",
-   "cover": {
-    "src": "media/pvxqoif1y/hf-20261211-125628-7db32bdf-50d1-481d-93-eyrr-3840.webp",
-    "w": 3840,
-    "h": 2160,
-    "set": [
-     {
-      "w": 480,
-      "src": "media/pvxqoif1y/hf-20261211-125628-7db32bdf-50d1-481d-93-eyrr-480.webp"
-     },
-     {
-      "w": 960,
-      "src": "media/pvxqoif1y/hf-20261211-125628-7db32bdf-50d1-481d-93-eyrr-960.webp"
-     },
-     {
-      "w": 1600,
-      "src": "media/pvxqoif1y/hf-20261211-125628-7db32bdf-50d1-481d-93-eyrr-1600.webp"
-     },
-     {
-      "w": 2560,
-      "src": "media/pvxqoif1y/hf-20261211-125628-7db32bdf-50d1-481d-93-eyrr-2560.webp"
-     },
-     {
-      "w": 3840,
-      "src": "media/pvxqoif1y/hf-20261211-125628-7db32bdf-50d1-481d-93-eyrr-3840.webp"
      }
     ]
    }
