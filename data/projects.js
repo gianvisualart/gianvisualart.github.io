@@ -1,6 +1,6 @@
 window.SITE={
  "version": 1,
- "updated": "2026-12-11T09:03:40.115Z",
+ "updated": "2026-12-11T09:03:41.498Z",
  "settings": {
   "name": "Gianluca Schiralli",
   "role": "VFX Artist / Designer",
@@ -365,24 +365,6 @@ window.SITE={
    "id": "old-pluh",
    "slug": "pluh",
    "h": 329
-  },
-  {
-   "t": "Mentalità Antica",
-   "c": "Rrari dal Tacco",
-   "k": "Music Video",
-   "ru": "CGI + VHS",
-   "s": "Shortcut Creatives",
-   "y": 2024,
-   "media": [
-    {
-     "type": "youtube",
-     "id": "Y44ai0XLMok"
-    }
-   ],
-   "d": "Music video produced by Shortcut Creatives and directed by Domzdaay. CGI and VHS look.",
-   "id": "old-mentalita-antica",
-   "slug": "mentalita-antica",
-   "h": 22
   },
   {
    "t": "The College Dropout",
