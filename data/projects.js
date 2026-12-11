@@ -194,8 +194,8 @@ window.SITE={
    "media": [
     {
      "type": "embed",
-     "src": "https://www-ccv.adobe.io/v1/player/ccv/SE6sgjHH55z/embed?bgcolor=%23191919&lazyLoading=true&api_key=BehancePro2View",
-     "ar": "16/9"
+     "src": "https://www-ccv.adobe.io/v1/player/ccv/SE6sgjHH55z/embed?bgcolor=%23000000&lazyLoading=true&api_key=BehancePro2View",
+     "ar": "4/3"
     }
    ],
    "d": "Dr. Bombay x Deel campaign with VFX by 63FX. Lead CG Artist; compositing by Giovanni De Luca, screen replacement and roto by Gennaro Prisco and Tanver Ahammed Akash.",

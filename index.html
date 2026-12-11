@@ -74,11 +74,16 @@ html:not(.kb) :focus-visible{outline:none}
 .co,.ro{position:absolute;left:-1px;white-space:nowrap;pointer-events:none;text-align:left;line-height:1.2;font-family:var(--mono);transition:opacity .3s}
 .co{left:0;bottom:calc(100% + 3px*var(--is,1));transform-origin:0 100%;transform:scale(var(--is,1));font:500 12px/1 var(--sans);letter-spacing:-.01em}
 .ro{left:0;top:calc(100% + 3px*var(--is,1));transform-origin:0 0;transform:scale(var(--is,1));font-size:9px;line-height:1;color:var(--dim)}
-.meta{position:absolute;left:100%;top:-1px;transform-origin:0 0;transform:scale(var(--is,1));width:var(--mw,250px);padding-left:16px;
+.meta{position:absolute;left:100%;top:0;transform-origin:0 0;transform:scale(var(--is,1));width:var(--mw,250px);padding-left:16px;
   text-align:left;opacity:0;pointer-events:none;transition:opacity .4s}
-.meta b{display:block;font-weight:500;font-size:20px;line-height:1.1;margin-top:-3px}
+.meta b{display:block;font-weight:500;font-size:20px;line-height:1;margin-top:-.06em}
 .meta small{display:block;font:12px/1.35 var(--mono);color:var(--dim);margin-top:3px}
 #stage.list .meta{opacity:1;pointer-events:auto}
+/* lista con un progetto aperto: resta al suo posto e si capisce che è quello selezionato */
+#stage.list .card img,#stage.list .meta{transition:opacity .45s}
+#stage.list.sel .card:not(.osel) img,#stage.list.sel .card:not(.osel) .meta{opacity:.28}
+#stage.list .card.osel .meta b::after{content:" ●";font-size:.45em;vertical-align:.45em;margin-left:.2em}
+#stage.list.pull #hub{opacity:1}
 #stage.list .co,#stage.list .ro,#stage[data-m=ruote] .co,#stage[data-m=ruote] .ro{opacity:0}
 #hub{position:absolute;left:0;top:0;width:3px;height:3px;margin:-1.5px 0 0 -1.5px;border-radius:50%;background:var(--ink);z-index:1000;cursor:pointer;
   box-shadow:0 0 4px 1px var(--glow),0 0 16px 3px var(--glow2);will-change:transform;transition:opacity .5s,box-shadow .3s}
@@ -114,31 +119,49 @@ body.insp #hub,#stage.list #hub{opacity:0;pointer-events:none}
 .vy::after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 20deg,transparent 0 10%,rgba(255,255,255,.16) 15%,transparent 21% 60%,rgba(255,255,255,.11) 65%,transparent 71%)}
 .k-al.hov .vy{transform:translateZ(-1px) translateX(52%)}.k-al.hov .vd{transform:rotate(230deg)}
 .k-al.hov .ob{transform:rotateY(-12deg) rotateX(5deg)}
-/* libro: la copertina si apre e le pagine si sfogliano */
-.bb{background:#141414;transform:translateZ(-7px)}
-.ed{left:auto;width:7px;top:1.5%;bottom:1.5%;transform-origin:100% 50%;transform:rotateY(-90deg);background:repeating-linear-gradient(90deg,#ebe8e1 0 1px,#c9c5bc 1px 2px)}
-.pgs{top:1.5%;bottom:1.5%;right:2%;transform-style:preserve-3d;transform:translateZ(-1px)}
-.pgs i{background:#f1efe9;border:1px solid #cfcac0;border-left:0;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
-.pgs i:nth-child(2){background:#e9e6df}.pgs i:nth-child(3){background:#e0ddd5}
+/* libro: copertina rigida con la cerniera del dorso, spessore delle pagine e una luce che scorre;
+   al passaggio la copertina si stacca appena (parallasse) e sotto si intravedono le pagine */
+.bb{background:linear-gradient(90deg,#0a0a0a,#1b1b1b 8%,#121212);transform:translateZ(-9px);border-radius:1px 3px 3px 1px}
+.ed{left:auto;width:9px;top:1.2%;bottom:1.2%;transform-origin:100% 50%;transform:rotateY(-90deg);
+  background:linear-gradient(90deg,rgba(0,0,0,.35),rgba(0,0,0,0) 30%,rgba(0,0,0,0) 70%,rgba(0,0,0,.3)),repeating-linear-gradient(90deg,#f5f2ea 0 .7px,#d3cdc1 .7px 1.3px,#ebe6dc 1.3px 2px)}
+.pgs{top:1.2%;bottom:1.2%;right:1.5%;transform-style:preserve-3d;transform:translateZ(-1px)}
+.pgs i{background:linear-gradient(90deg,#d9d4c9 0,#f4f1ea 6%,#f7f5ef 60%,#e8e3d8 100%);box-shadow:inset -1px 0 0 #cfc8bb,inset 0 -1px 0 #cfc8bb,inset 0 1px 0 #fff;border-radius:0 2px 2px 0;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.pgs i:nth-child(2){filter:brightness(.96)}.pgs i:nth-child(3){filter:brightness(.9)}
 .cv{transform-style:preserve-3d;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
-/* libro: parallasse, la copertina si stacca appena e sotto si intravedono le pagine */
+.k-bk .fc{border-radius:1px 3px 3px 1px;overflow:hidden}
+.k-bk .fc::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(90deg,rgba(0,0,0,.55) 0,rgba(255,255,255,.22) 1.6%,rgba(0,0,0,.32) 3.2%,rgba(0,0,0,.08) 5.5%,transparent 9%,transparent 88%,rgba(0,0,0,.18) 100%),
+    linear-gradient(115deg,transparent 30%,rgba(255,255,255,.2) 44%,transparent 56%) no-repeat,linear-gradient(180deg,rgba(255,255,255,.06),transparent 30%,rgba(0,0,0,.18));
+  background-size:100% 100%,260% 100%,100% 100%;background-position:0 0,130% 0,0 0;transition:background-position 1.1s cubic-bezier(.3,.7,.2,1)}
+.k-bk.hov .fc::after{background-position:0 0,-30% 0,0 0}
 .k-bk.hov .cv{transform:translate3d(-4%,-3.5%,12px)}
 .k-bk.hov .pgs i:nth-child(1){transform:translate3d(-1.5%,-1.2%,6px)}.k-bk.hov .pgs i:nth-child(2){transform:translate3d(.6%,.6%,2px)}.k-bk.hov .pgs i:nth-child(3){transform:translate3d(2.6%,2.4%,-2px)}
 .k-bk.hov .ob{transform:rotateY(-14deg) rotateX(8deg)}
-/* film: custodia con spessore e riflesso */
-.k-fm .fc{border-radius:2px;overflow:hidden}
-.k-fm .fc::before{content:"";position:absolute;inset:0;z-index:1;border:3px solid #0d0d0d;border-left-width:8px;border-radius:2px;box-shadow:inset 1px 0 0 rgba(255,255,255,.12)}
-.gl{z-index:2;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.26) 46%,transparent 56%) no-repeat;background-size:260% 100%;background-position:120% 0;transition:background-position 1s cubic-bezier(.3,.7,.2,1)}
-.k-fm.hov .gl{background-position:-30% 0}
-.bb{border-radius:2px}.k-fm .bb{transform:translateZ(-12px)}
-.sd{right:auto;width:12px;transform-origin:0 50%;transform:rotateY(90deg);background:linear-gradient(90deg,#0b0b0b,#1a1a1a 45%,#0b0b0b)}
-.sp{left:auto;width:12px;transform-origin:100% 50%;transform:rotateY(-90deg);background:#0e0e0e}
+/* film e videogioco: custodia di plastica nera con la pellicola trasparente sopra la copertina */
+.k-fm .fc,.k-gm .fc{border-radius:4px;overflow:hidden;background:#050505}
+.k-fm .fc img,.k-gm .fc img{position:absolute;inset:3% 3% 3% 7.5%;width:89.5%;height:94%;border-radius:1px}
+.k-gm .fc img{inset:11% 3.5% 3% 3.5%;width:93%;height:86%}
+.k-fm .fc::before,.k-gm .fc::before{content:"";position:absolute;inset:0;z-index:1;border-radius:4px;pointer-events:none;
+  background:linear-gradient(90deg,#000 0,#1d1d1d 2.2%,#070707 4.2%,#151515 5.6%,transparent 7.4%) no-repeat;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.13),inset 0 1px 0 1px rgba(255,255,255,.08),inset 0 -2px 3px rgba(0,0,0,.6)}
+.k-gm .fc::before{background:none}
+.k-fm .fc::after,.k-gm .fc::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;border-radius:4px;
+  background:linear-gradient(165deg,rgba(255,255,255,.2) 0,rgba(255,255,255,.05) 22%,transparent 40%,transparent 72%,rgba(255,255,255,.07) 100%),
+    radial-gradient(120% 80% at 80% 110%,rgba(0,0,0,.35),transparent 60%)}
+.gl{z-index:2;border-radius:4px;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.3) 45%,rgba(255,255,255,.08) 50%,transparent 57%) no-repeat;background-size:260% 100%;background-position:125% 0;transition:background-position 1.1s cubic-bezier(.3,.7,.2,1)}
+.k-fm.hov .gl,.k-gm.hov .gl{background-position:-30% 0}
+.k-fm .bb,.k-gm .bb{border-radius:4px;background:#0b0b0b}.k-fm .bb{transform:translateZ(-13px)}.k-gm .bb{transform:translateZ(-11px)}
+.sd{right:auto;width:13px;transform-origin:0 50%;transform:rotateY(90deg);border-radius:2px;
+  background:linear-gradient(90deg,rgba(255,255,255,.1),transparent 30%,transparent 70%,rgba(0,0,0,.5)),repeating-linear-gradient(0deg,#0c0c0c 0 5px,#161616 5px 6px)}
+.sp{left:auto;width:13px;transform-origin:100% 50%;transform:rotateY(-90deg);background:linear-gradient(90deg,#060606,#141414 50%,#060606)}
 .k-fm.hov .ob,.k-gm.hov .ob{transform:rotateY(28deg) rotateX(-5deg)}
-/* videogioco: custodia più tozza con la fascia in alto */
-.k-gm .fc{border-radius:3px;overflow:hidden}
-.k-gm .fc::before{content:"";position:absolute;inset:0;z-index:1;border:3px solid #0d0d0d;border-top-width:0;border-radius:3px;box-shadow:inset 1px 0 0 rgba(255,255,255,.12)}
-.hb{position:absolute;left:0;right:0;top:0;height:10%;z-index:1;background:#0a0a0a}.hb::after{content:"";position:absolute;left:8%;top:38%;width:22%;height:24%;background:#e9e9e9;border-radius:1px}
-.k-gm .bb{transform:translateZ(-10px)}.k-gm .sd,.k-gm .sp{width:10px}.k-gm.hov .gl{background-position:-30% 0}
+/* videogioco: custodia più tozza con la fascia lucida in alto */
+.hb{position:absolute;left:0;right:0;top:0;height:10%;z-index:1;background:linear-gradient(180deg,#2a2a2a,#0c0c0c 55%,#000);box-shadow:inset 0 -1px 0 rgba(255,255,255,.12)}
+.hb::after{content:"";position:absolute;left:7%;top:36%;width:24%;height:26%;background:linear-gradient(#fff,#cfcfcf);border-radius:1px;opacity:.9}
+.k-gm .sd,.k-gm .sp{width:11px}
+/* ombra a terra sotto gli oggetti, visibile sul bagliore chiaro */
+.icard::before{content:"";position:absolute;left:8%;right:8%;bottom:-7%;height:9%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.45),transparent);opacity:.6;transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .7s;pointer-events:none}
+.icard.hov::before{transform:scale(1.15,1.4) translateY(10%);opacity:.9}
 /* fotografia: stampa con il bordo bianco, sopra un'altra stampa */
 .k-ph .fc{box-sizing:border-box;padding:5% 5% 15%;background:#f3f1ec;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
 .p2{position:absolute;inset:0;background:#e6e3dc;transform:translateZ(-1px) rotate(4deg);transition:transform .7s cubic-bezier(.2,.8,.2,1)}
@@ -147,9 +170,8 @@ body.insp #hub,#stage.list #hub{opacity:0;pointer-events:none}
 .icard:focus-visible{outline:1px solid var(--ink);outline-offset:calc(3px*var(--is,1))}
 #iempty{position:fixed;left:0;right:0;top:50%;text-align:center;margin:0;color:var(--dim);font:13px var(--mono);z-index:10;pointer-events:none;opacity:0;transition:opacity .4s}
 body.insp #iempty{opacity:1}
-/* grana e righe stanno sotto al progetto aperto: foto e video si vedono puliti */
-#grain{position:fixed;inset:-180px;z-index:4900;pointer-events:none;opacity:.035;background-size:180px 180px;will-change:transform}
-#lcd{position:fixed;inset:0;z-index:4901;pointer-events:none;background:repeating-linear-gradient(90deg,var(--glow2) 0 1px,transparent 1px 3px);opacity:.12}
+#grain{position:fixed;inset:-180px;z-index:9000;pointer-events:none;opacity:.035;background-size:180px 180px;will-change:transform}
+#lcd{position:fixed;inset:0;z-index:9001;pointer-events:none;background:repeating-linear-gradient(90deg,var(--glow2) 0 1px,transparent 1px 3px);opacity:.12}
 :root.light #grain{opacity:.03;mix-blend-mode:multiply}
 @media(max-width:700px){.meta b{font-size:16px}.meta small{font-size:11px;margin-top:2px}.meta{padding-left:12px}}
 </style>
@@ -367,7 +389,7 @@ const cards=CP.map((_,c)=>{const b=document.createElement('button');b.className=
 const TH=[],BLUR=[];
 function setCard(c,i){const b=cards[c],p=P[i];CP[c]=i;LAST[i]=tick;b.dataset.i=i;b.setAttribute('aria-label',[p.t,p.ru,p.y].filter(Boolean).join(', '));
   b.querySelector('.co').textContent=p.t||'';b.querySelector('.ro').textContent=p.c||'';b.querySelector('.meta b').textContent=p.t||'';
-  const sm=b.querySelector('small');sm.textContent=[nn(i),[p.ru,p.y].filter(Boolean).join(' · ')].filter(Boolean).join(' — ');sm.append(document.createElement('br'),p.c||'');
+  const sm=b.querySelector('small');sm.textContent=[p.ru,p.y].filter(Boolean).join(' · ');sm.append(document.createElement('br'),p.c||'');
   drawBk(c);const im=b.querySelector('img'),T=TH[i]||{};if(T.set){im.sizes='380px';im.srcset=T.set}else im.removeAttribute('srcset');if(T.src&&im.getAttribute('src')!==T.src)im.src=T.src}
 function blurOf(src,sw,sh){const r=136/84;let cw=sw,ch=sw/r;if(ch>sh){ch=sh;cw=sh*r}
   let cur=src,x=(sw-cw)/2,y=(sh-ch)/2,w=cw,h=ch;while(w>52){const t=document.createElement('canvas');t.width=Math.max(26,Math.round(w/2));t.height=Math.max(16,Math.round(h/2));
@@ -499,8 +521,10 @@ stage.addEventListener('pointermove',e=>{
   if(mode==='insp'){const R=G.Ri||250;iry-=dx/R;irx=Math.max(-1.2,Math.min(1.2,irx+dy/R));ivy=-dx/R*.8;ivx=dy/R*.8}
   else if(mode==='sfera'){const R=G.R||300;ry-=dx/R;rx=Math.max(-1.2,Math.min(1.2,rx+dy/R));vy=-dx/R*.8;vx=dy/R*.8}
   else if(mode==='ruote'){const R=G.Rw||300,d=G.vert?-dx/R:dy/R;wa+=d;wt=wa;va=d}
-  else{scroll-=dy;sv=-dy}});
-const up=()=>{if(!drag)return;stage.classList.remove('grab');if(drag.m<6){sv=0;va=0;const t=drag.t;if(t){if(t.id==='hub')setMode('insp');else if(t.classList.contains('icard')){const j=+t.dataset.j;setIHov(ihov===j?-1:j)}else openP(+t.dataset.i,0,t)}}
+  else{drag.tx=(drag.tx||0)+dx;drag.ty=(drag.ty||0)+dy;
+    if(drag.h===undefined&&Math.abs(drag.tx)+Math.abs(drag.ty)>14)drag.h=drag.tx>0&&Math.abs(drag.tx)>Math.abs(drag.ty)*1.3;
+    if(drag.h){G.pull=Math.max(0,drag.tx);stage.classList.add('pull')}else{scroll-=dy;sv=-dy}}});
+const up=()=>{if(!drag)return;stage.classList.remove('grab');if(drag.h){const go=G.pull>Math.min(180,W*.18);drag=null;stage.classList.remove('pull');if(go){if(V.classList.contains('on'))closeV();setMode('sfera')}return}if(drag.m<6){sv=0;va=0;const t=drag.t;if(t){if(t.id==='hub')setMode('insp');else if(t.classList.contains('icard')){const j=+t.dataset.j;setIHov(ihov===j?-1:j)}else openP(+t.dataset.i,0,t)}}
 drag=null};
 const pend2=e=>{PTS.delete(e.pointerId);if(PTS.size===1){pinch=0;const [[id,p]]=[...PTS];if(drag){drag.id=id;drag.x=p.x;drag.y=p.y}}};
 stage.addEventListener('pointerup',e=>{const n=PTS.size;pend2(e);if(n<=1)up()});stage.addEventListener('pointercancel',e=>{pend2(e);if(!PTS.size){drag=null;pinch=0;stage.classList.remove('grab')}});
@@ -543,7 +567,7 @@ function mediaItem(m,i,k,big){const ar=esc(m.ar||'16/9'),X=big?'':MX;
   return `<div class="mi" style="--ar:${ar}"><canvas class="dm" data-s="${i+k*5}" width="${w}" height="${h}"></canvas>${X}</div>`}
 function fill(i){const p=P[i],dk=V.classList.contains('dock'),r=dk?dockR():fullR();V.setAttribute('aria-label',p.t);
   const M=p.media,m0=M[0]||{},a0=String(m0.type==='youtube'?'16/9':m0.ar||'16/9').split('/').map(Number),ar0=(a0[0]/a0[1])||16/9,
-    mh=dk?Math.min(r.width/ar0,r.height*(ar0>=1.3?.92:.72)):Math.min(r.width/ar0,r.height*.86);
+    mh=dk?Math.min(r.width/ar0,r.height*(ar0>=1.3?.56:.6)):Math.min(r.width/ar0,r.height*.86);
   $('#vbody').innerHTML=`<div class="media"${M.length?'':' hidden'}><div class="mc${dk?'':' fitw'}" style="--mh:${Math.round(mh)}px">${M.map((m,k)=>mediaItem(m,i,k)).join('')}</div>
     ${M.length>1?`<div class="mnav"><span>1 / ${M.length}</span><button data-m="-1" aria-label="Previous media">←</button><button data-m="1" aria-label="Next media">→</button></div>`:''}</div>
     <div class="info"><h2 data-f="t"></h2>${p.c?'<p class="cl" data-f="c"></p>':''}
@@ -602,8 +626,8 @@ function stopMedia(){for(const v of document.querySelectorAll('#vbody video'))v.
 let swapping=false;
 async function swapTo(i,dir){if(swapping||i===open)return;swapping=true;const b=$('#vbody');
   if(!RM)await b.animate([{opacity:1,transform:'none',filter:'none'},{opacity:0,transform:`translateX(${-dir*48}px)`,filter:'blur(2px)'}],{duration:180,easing:'cubic-bezier(.5,0,.9,.4)'}).finished.catch(()=>{});
-  stopMedia();if(OC>=0)cards[OC].style.visibility='';if((mode==='sfera'||G.wm)&&OC>=0)setCard(OC,i);else OC=i;open=i;cards[OC].style.visibility='hidden';fill(i);setURL(i);
-  if(V.classList.contains('dock')){const y=G.top+i*G.rowH-scroll;if(y<G.top-20||y>H-G.ch-90)scrollTo(i)}
+  stopMedia();if(OC>=0)cards[OC].style.visibility='';if((mode==='sfera'||G.wm)&&OC>=0)setCard(OC,i);else OC=i;open=i;cards[OC].style.visibility=mode==='lista'?'':'hidden';fill(i);setURL(i);
+  markSel();if(V.classList.contains('dock')){const y=G.top+i*G.rowH-scroll;if(y<G.top-20||y>H-G.ch-90)scrollTo(i)}
   if(!RM)b.animate([{opacity:0,transform:`translateX(${dir*48}px)`,filter:'blur(2px)'},{opacity:1,transform:'none',filter:'none'}],{duration:340,easing:'cubic-bezier(.1,.6,.2,1)'});
   swapping=false}
 let OC=-1;
@@ -616,12 +640,13 @@ function openP(i,dir,src){if(busy)return;if(mode==='insp'){if(V.classList.contai
   }
   let c=i;if(mode==='sfera'||G.wm){const n=mode==='sfera'?NS:2*WS;c=src?+src.dataset.c:-1;if(c<0||CP[c]!==i){c=-1;let bz=9;for(let k=0;k<n;k++)if(CP[k]===i&&st[k].z<bz){c=k;bz=st[k].z}
     if(c<0){for(let k=0;k<n;k++)if(st[k].z<bz){c=k;bz=st[k].z}setCard(c,i)}}}
-  OC=c;open=i;V.classList.toggle('dock',dockOK());fill(i);grow(cards[c],dockOK());cards[c].style.visibility='hidden';setURL(i)}
+  OC=c;open=i;V.classList.toggle('dock',dockOK());fill(i);grow(cards[c],dockOK());cards[c].style.visibility=mode==='lista'?'':'hidden';markSel();setURL(i)}
+function markSel(){const on=open>=0&&mode==='lista';stage.classList.toggle('sel',on);cards.forEach((b,c)=>b.classList.toggle('osel',on&&c===OC));if(on)cards[OC].style.visibility=''}
 function closeV(){if(busy||!V.classList.contains('on'))return;closeLB();busy=true;if(OI<0)setURL(-1);stopMedia();V.classList.remove('full');V.scrollTop=0;
   const el=OI>=0?icards[OI]:open>=0&&OC>=0?cards[OC]:$('#brand');place(el.getBoundingClientRect());
   setTimeout(()=>{V.classList.remove('on','tr','dock');V.setAttribute('aria-hidden','true');$('#vbody').innerHTML='';
     if(OI>=0){icards[OI].style.visibility='';icards[OI].focus({preventScroll:true})}V.classList.remove('insp');
-    if(open>=0&&OC>=0){cards[OC].style.visibility='';cards[OC].focus({preventScroll:true})}open=-1;OC=-1;OI=-1;busy=false;if(G.wm)applyMap()},MS)}
+    if(open>=0&&OC>=0){cards[OC].style.visibility='';cards[OC].focus({preventScroll:true})}open=-1;OC=-1;OI=-1;busy=false;markSel();if(G.wm)applyMap()},MS)}
 $('#close').onclick=closeV;
 function runLoader(){const ld=$('#ld'),bar=ld.querySelector('.bar i');intro=0;ld.hidden=false;ld.classList.remove('out');
   let p=0;const T0=performance.now(),D=RM?300:2100;
@@ -675,7 +700,7 @@ function frame(){
   if(vert!==G.vert){G.vert=vert;if(mode==='ruote'||(mode==='insp'&&prev==='ruote'))applyMap()}
   const WH=vert?[[W/2,-wo],[W/2,H+wo]]:[[-wo,H/2],[W+wo,H/2]];
   /* punto */
-  const ht=mode==='lista'?{x:-80,y:H/2}:{x:W/2,y:H/2};HS.x=L(HS.x,ht.x,.12);HS.y=L(HS.y,ht.y,.12);const hx=HS.x,hy=HS.y;
+  if(!(drag&&drag.h))G.pull=L(G.pull||0,0,.14);const ht=mode==='lista'?{x:-80+(G.pull||0)*1.1,y:H/2}:{x:W/2,y:H/2};HS.x=L(HS.x,ht.x,.12);HS.y=L(HS.y,ht.y,.12);const hx=HS.x,hy=HS.y;
   const now=performance.now();
   for(let c=0;c<NC;c++){
     let tx=W/2,ty=H/2,ts=.05,to=0,tz=1;const s0=st[c];s0.os=-1;const hv=c===hov,em=mode==='insp'?(prev==='insp'?'sfera':prev):mode;
@@ -723,7 +748,7 @@ function frame(){
      const op=Math.round(s.o*100)/100;if(op!==s.op){s.op=op;el.style.opacity=op}
      const zi=hv?1500:Math.round(1000-tz*400);if(zi!==s.zi){s.zi=zi;el.style.zIndex=zi}
      const off=s.o<.15||(tz>.15&&!hv);if(off!==s.off){s.off=off;el.style.pointerEvents=off?'none':'';el.tabIndex=off?-1:0}
-     const bo=hv?0:Math.round(Math.min(1,Math.max(0,(tz-.05)*2.4))*20)/20;if(bo!==s.b){s.b=bo;el.children[1].style.opacity=bo}}
+     if(s.b!==0){s.b=0;el.children[1].style.opacity=0}}
   }
   {const on=mode==='ruote'&&!isOpen,WN=G.wm?WS:HALF,f0=((Math.round(-wa/(G.wm?STEPD:STEP))%WN)+WN)%WN;
    const wm=vert?W-32:Math.max(160,Rw-wo-CW*wsc*1.36/2-Math.max(20,W*.03)-36);document.documentElement.style.setProperty('--wmax',wm+'px');
@@ -775,7 +800,7 @@ function frame(){
       for(const [k,d] of [[11,-1],[21,1]]){const a=Math.atan2(pp[k+1][1]-pp[k-1][1],pp[k+1][0]-pp[k-1][0])+(d<0?Math.PI:0);arrow(pp[k][0],pp[k][1],a,3.2)}}
     ctx.globalAlpha=1}
   const order=st.map((s,i)=>i).sort((a,b)=>st[b].z-st[a].z);
-  for(const i of order){const s=st[i];if(s.o<.08||(i===OC&&isOpen))continue;
+  for(const i of order){const s=st[i];if(s.o<.08||(i===OC&&isOpen&&mode!=='lista'))continue;
     const px=s.x,py=s.y,hx=s.hx,hy=s.hy;
     const dx=px-hx,dy=py-hy,len=Math.hypot(dx,dy);if(len<4)continue;
     const nx=-dy/len,ny=dx/len,mx=(hx+px)/2-dy*bend,my=(hy+py)/2+dx*bend;
@@ -786,7 +811,7 @@ function frame(){
       bx=m*m*m*hx+3*m*m*t*c1x+3*m*t*t*c2x+t*t*t*px,by=m*m*m*hy+3*m*m*t*c1y+3*m*t*t*c2y+t*t*t*py,
       n=(Math.sin(t*21+tm*3+i*5)*.62+Math.sin(t*37-tm*4.3+i)*.38)*1.3*Math.sin(t*Math.PI);
       pts[k]=[bx+nx*n,by+ny*n]}
-    const h=i===hov;ctx.globalAlpha=Math.min(1,s.o*(h?1:.6));ctx.strokeStyle=ctx.fillStyle=INK;ctx.lineWidth=h?1.3:.7;
+    const sl=isOpen&&mode==='lista'&&OC>=0,h=i===hov||(sl&&i===OC);ctx.globalAlpha=Math.min(1,s.o*(h?1:sl?.25:.6));ctx.strokeStyle=ctx.fillStyle=INK;ctx.lineWidth=h?1.3:.7;
     sm(pts,S);
     for(const k of [19,34]){const a=Math.atan2(pts[k+1][1]-pts[k-1][1],pts[k+1][0]-pts[k-1][0]),[bx,by]=pts[k],z=h?4.5:3.5;
       ctx.beginPath();ctx.moveTo(bx+Math.cos(a)*z,by+Math.sin(a)*z);ctx.lineTo(bx+Math.cos(a+2.5)*z,by+Math.sin(a+2.5)*z);
