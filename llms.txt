@@ -7,16 +7,6 @@ Instagram: https://www.instagram.com/gianvisual/
 
 ## Projects
 
-### Giornate Perse
-- Link: https://gianvisual.com/#giornate-perse
-- Client: Marco Mengoni
-- Type: Music Video
-- Role: CGI
-- Studio: THE HILLS, 63FX
-- Year: 2026
-
-Media: https://www.youtube.com/watch?v=pzvhHsEqMzo , https://www.instagram.com/p/Deb8jrGDKJR/?img_index=1
-
 ### Denver Nuggets 26/27
 - Link: https://gianvisual.com/#denver-nuggets-26-27
 - Client: Denver Nuggets
@@ -26,6 +16,16 @@ Media: https://www.youtube.com/watch?v=pzvhHsEqMzo , https://www.instagram.com/p
 - Year: 2026
 
 Media: https://www.youtube.com/watch?v=4Qi5oKaPHe4 , https://www.instagram.com/p/DfCfhscAcxn/?img_index=1
+
+### Giornate Perse
+- Link: https://gianvisual.com/#giornate-perse
+- Client: Marco Mengoni
+- Type: Music Video
+- Role: CGI
+- Studio: THE HILLS, 63FX
+- Year: 2026
+
+Media: https://www.youtube.com/watch?v=pzvhHsEqMzo , https://www.instagram.com/p/Deb8jrGDKJR/?img_index=1
 
 ### One Star, One Team
 - Link: https://gianvisual.com/#one-star-one-team
