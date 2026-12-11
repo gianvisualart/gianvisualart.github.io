@@ -1,6 +1,6 @@
 window.SITE={
  "version": 1,
- "updated": "2026-12-11T09:03:36.900Z",
+ "updated": "2026-12-11T09:03:40.115Z",
  "settings": {
   "name": "Gianluca Schiralli",
   "role": "VFX Artist / Designer",
@@ -347,25 +347,6 @@ window.SITE={
    "id": "old-calcolatrici",
    "slug": "calcolatrici",
    "h": 223
-  },
-  {
-   "t": "Ancora",
-   "c": "Vins",
-   "k": "Music Video",
-   "ru": "Title Design",
-   "s": "Expresso",
-   "y": 2024,
-   "media": [
-    {
-     "type": "youtube",
-     "id": "iz6o_alaO9k"
-    }
-   ],
-   "ig": "https://www.instagram.com/p/C-cx2NptAJx/",
-   "d": "Official music video for Vins’s “Ancora”, an Expresso Creative production. Titles and credits.",
-   "id": "old-ancora",
-   "slug": "ancora",
-   "h": 276
   },
   {
    "t": "PLUH",
