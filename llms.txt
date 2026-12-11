@@ -63,18 +63,6 @@ Dr. Bombay x Deel campaign with VFX by 63FX. Lead CG Artist; compositing by Giov
 
 Media: https://www-ccv.adobe.io/v1/player/ccv/SE6sgjHH55z/embed?bgcolor=%23191919&lazyLoading=true&api_key=BehancePro2View
 
-### Crown
-- Link: https://gianvisual.com/#crown
-- Client: EXO · SM Entertainment
-- Type: Music Video
-- Role: CGI · Crown Scene
-- Studio: 63FX
-- Year: 2025
-
-Official music video for EXO’s “Crown”, produced by SL8 for SM Entertainment. With Giovanni De Luca at 63FX I created the crown scene.
-
-Media: https://www.youtube.com/watch?v=BWfKkqo1Mk8 , https://www.instagram.com/p/DTvbTeKDXvg/
-
 ### Kai Cenat x NBA
 - Link: https://gianvisual.com/#going-professional
 - Client: Kai Cenat
@@ -86,6 +74,18 @@ Media: https://www.youtube.com/watch?v=BWfKkqo1Mk8 , https://www.instagram.com/p
 Produced by Blackscreen Productions, VFX by Shortcut Creatives. I designed the graffiti.
 
 Media: https://www.youtube.com/watch?v=EGV27DF0Z18&t=74 , https://www.instagram.com/p/DAau8SdOZ3P/
+
+### Crown
+- Link: https://gianvisual.com/#crown
+- Client: EXO · SM Entertainment
+- Type: Music Video
+- Role: CGI · Crown Scene
+- Studio: 63FX
+- Year: 2025
+
+Official music video for EXO’s “Crown”, produced by SL8 for SM Entertainment. With Giovanni De Luca at 63FX I created the crown scene.
+
+Media: https://www.youtube.com/watch?v=BWfKkqo1Mk8 , https://www.instagram.com/p/DTvbTeKDXvg/
 
 ### PUNG!
 - Link: https://gianvisual.com/#pung
