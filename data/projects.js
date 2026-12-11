@@ -1,6 +1,6 @@
 window.SITE={
  "version": 1,
- "updated": "2026-12-11T12:03:03.108Z",
+ "updated": "2026-12-11T12:03:04.384Z",
  "settings": {
   "name": "Gianluca Schiralli",
   "role": "VFX Artist / Designer",
@@ -52,49 +52,6 @@ window.SITE={
    "ig": "https://www.instagram.com/p/DfCfhscAcxn/?img_index=1"
   },
   {
-   "id": "ps2scpkvo",
-   "t": "Giornate Perse",
-   "media": [
-    {
-     "type": "youtube",
-     "id": "pzvhHsEqMzo"
-    }
-   ],
-   "c": "Marco Mengoni",
-   "s": "THE HILLS, 63FX",
-   "k": "Music Video",
-   "ru": "CGI",
-   "y": 2026,
-   "ig": "https://www.instagram.com/p/Deb8jrGDKJR/?img_index=1",
-   "cover": {
-    "src": "media/ps2scpkvo/hf-20261211-120114-87197510-94f4-4274-bf-vk0s-3840.webp",
-    "w": 3840,
-    "h": 2160,
-    "set": [
-     {
-      "w": 480,
-      "src": "media/ps2scpkvo/hf-20261211-120114-87197510-94f4-4274-bf-vk0s-480.webp"
-     },
-     {
-      "w": 960,
-      "src": "media/ps2scpkvo/hf-20261211-120114-87197510-94f4-4274-bf-vk0s-960.webp"
-     },
-     {
-      "w": 1600,
-      "src": "media/ps2scpkvo/hf-20261211-120114-87197510-94f4-4274-bf-vk0s-1600.webp"
-     },
-     {
-      "w": 2560,
-      "src": "media/ps2scpkvo/hf-20261211-120114-87197510-94f4-4274-bf-vk0s-2560.webp"
-     },
-     {
-      "w": 3840,
-      "src": "media/ps2scpkvo/hf-20261211-120114-87197510-94f4-4274-bf-vk0s-3840.webp"
-     }
-    ]
-   }
-  },
-  {
    "id": "pabd64lmm",
    "t": "One Star, One Team",
    "media": [
@@ -133,6 +90,49 @@ window.SITE={
      {
       "w": 3840,
       "src": "media/pabd64lmm/hf-20261211-090115-8ba5f40d-7eea-45a7-8d-abmv-3840.webp"
+     }
+    ]
+   }
+  },
+  {
+   "id": "ps2scpkvo",
+   "t": "Giornate Perse",
+   "media": [
+    {
+     "type": "youtube",
+     "id": "pzvhHsEqMzo"
+    }
+   ],
+   "c": "Marco Mengoni",
+   "s": "THE HILLS, 63FX",
+   "k": "Music Video",
+   "ru": "CGI",
+   "y": 2026,
+   "ig": "https://www.instagram.com/p/Deb8jrGDKJR/?img_index=1",
+   "cover": {
+    "src": "media/ps2scpkvo/hf-20261211-120114-87197510-94f4-4274-bf-vk0s-3840.webp",
+    "w": 3840,
+    "h": 2160,
+    "set": [
+     {
+      "w": 480,
+      "src": "media/ps2scpkvo/hf-20261211-120114-87197510-94f4-4274-bf-vk0s-480.webp"
+     },
+     {
+      "w": 960,
+      "src": "media/ps2scpkvo/hf-20261211-120114-87197510-94f4-4274-bf-vk0s-960.webp"
+     },
+     {
+      "w": 1600,
+      "src": "media/ps2scpkvo/hf-20261211-120114-87197510-94f4-4274-bf-vk0s-1600.webp"
+     },
+     {
+      "w": 2560,
+      "src": "media/ps2scpkvo/hf-20261211-120114-87197510-94f4-4274-bf-vk0s-2560.webp"
+     },
+     {
+      "w": 3840,
+      "src": "media/ps2scpkvo/hf-20261211-120114-87197510-94f4-4274-bf-vk0s-3840.webp"
      }
     ]
    }
