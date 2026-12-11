@@ -53,16 +53,6 @@ Dr. Bombay x Deel campaign with VFX by 63FX. Lead CG Artist; compositing by Giov
 
 Media: https://www-ccv.adobe.io/v1/player/ccv/SE6sgjHH55z/embed?bgcolor=%23191919&lazyLoading=true&api_key=BehancePro2View
 
-### Satellite ◑ - Mace
-- Link: https://gianvisual.com/#satellite-mace
-- Client: MACE
-- Type: Music video
-- Role: CGI
-- Studio: Borotalco.tv production
-- Year: 2026
-
-Media: https://www.youtube.com/watch?v=LtCkma9QzUI
-
 ### Kai Cenat x NBA
 - Link: https://gianvisual.com/#going-professional
 - Client: Kai Cenat
@@ -74,6 +64,16 @@ Media: https://www.youtube.com/watch?v=LtCkma9QzUI
 Produced by Blackscreen Productions, VFX by Shortcut Creatives. I designed the graffiti.
 
 Media: https://www.youtube.com/watch?v=EGV27DF0Z18&t=74 , https://www.instagram.com/p/DAau8SdOZ3P/
+
+### Satellite ◑ - Mace
+- Link: https://gianvisual.com/#satellite-mace
+- Client: MACE
+- Type: Music video
+- Role: CGI
+- Studio: Borotalco.tv production
+- Year: 2026
+
+Media: https://www.youtube.com/watch?v=LtCkma9QzUI
 
 ### Crown
 - Link: https://gianvisual.com/#crown
