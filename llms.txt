@@ -45,13 +45,13 @@ Media: https://www-ccv.adobe.io/v1/player/ccv/C52hrSJrxY5/embed?bgcolor=%2319191
 - Link: https://gianvisual.com/#dr-bombay-x-deel
 - Client: Deel
 - Type: Commercial
-- Role: Lead CGI
+- Role: Lead CG
 - Studio: 63FX
 - Year: 2025
 
 Dr. Bombay x Deel campaign with VFX by 63FX. Lead CG Artist; compositing by Giovanni De Luca, screen replacement and roto by Gennaro Prisco and Tanver Ahammed Akash.
 
-Media: https://www-ccv.adobe.io/v1/player/ccv/SE6sgjHH55z/embed?bgcolor=%23191919&lazyLoading=true&api_key=BehancePro2View
+Media: https://www-ccv.adobe.io/v1/player/ccv/SE6sgjHH55z/embed?bgcolor=%23191919&lazyLoading=true&api_key=BehancePro2View , https://www.instagram.com/p/DdHPzHeDJWw/?img_index=1
 
 ### Kai Cenat x NBA
 - Link: https://gianvisual.com/#going-professional
