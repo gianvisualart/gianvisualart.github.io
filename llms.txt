@@ -1,11 +1,21 @@
 # Gianluca Schiralli — VFX Artist / Designer
 
-> Portfolio of Gianluca Schiralli (GianVisual), VFX Artist / Designer. 16 projects. Website: https://gianvisual.com/
+> Portfolio of Gianluca Schiralli (GianVisual), VFX Artist / Designer. 17 projects. Website: https://gianvisual.com/
 
 Contact: gianvisualart@gmail.com
 Instagram: https://www.instagram.com/gianvisual/
 
 ## Projects
+
+### One Star, One Team
+- Link: https://gianvisual.com/#one-star-one-team
+- Client: Dallas Cowboys
+- Type: Commercial
+- Role: CGI
+- Studio: MAJOR MEDIA AGENCY, 63FX
+- Year: 2026
+
+Took care of the sequence on the alien planet, from landing to departure
 
 ### FIFA World Cup Hospitality
 - Link: https://gianvisual.com/#fifa-world-cup-hospitality
