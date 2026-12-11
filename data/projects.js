@@ -1,6 +1,6 @@
 window.SITE={
  "version": 1,
- "updated": "2026-12-10T19:30:13.480Z",
+ "updated": "2026-12-11T08:38:26.647Z",
  "settings": {
   "name": "Gianluca Schiralli",
   "role": "VFX Artist / Designer",
@@ -10,11 +10,11 @@ window.SITE={
  "projects": [
   {
    "t": "FIFA World Cup Hospitality",
-   "c": "Official ad",
+   "c": "FIFA ",
    "k": "Commercial",
-   "ru": "CG Generalist",
+   "ru": "CGI",
    "s": "63FX",
-   "y": 2025,
+   "y": 2026,
    "media": [
     {
      "type": "embed",
@@ -23,10 +23,37 @@ window.SITE={
     }
    ],
    "ig": "https://www.instagram.com/p/DYwwchHsWxj/",
-   "d": "Official FIFA World Cup Hospitality campaign. VFX by 63FX: modeling, crowd simulation, texturing, compositing and match move. I worked as CG Generalist.",
+   "d": "Official FIFA World Cup Hospitality campaign. VFX by 63FXStudio",
    "id": "old-fifa-world-cup-hospitality",
    "slug": "fifa-world-cup-hospitality",
-   "h": 0
+   "h": 0,
+   "cover": {
+    "src": "media/old-fifa-world-cup-hospitality/hf-20261211-083630-f30bc199-1cba-4e06-a1-lvvq-3840.webp",
+    "w": 3840,
+    "h": 2160,
+    "set": [
+     {
+      "w": 480,
+      "src": "media/old-fifa-world-cup-hospitality/hf-20261211-083630-f30bc199-1cba-4e06-a1-lvvq-480.webp"
+     },
+     {
+      "w": 960,
+      "src": "media/old-fifa-world-cup-hospitality/hf-20261211-083630-f30bc199-1cba-4e06-a1-lvvq-960.webp"
+     },
+     {
+      "w": 1600,
+      "src": "media/old-fifa-world-cup-hospitality/hf-20261211-083630-f30bc199-1cba-4e06-a1-lvvq-1600.webp"
+     },
+     {
+      "w": 2560,
+      "src": "media/old-fifa-world-cup-hospitality/hf-20261211-083630-f30bc199-1cba-4e06-a1-lvvq-2560.webp"
+     },
+     {
+      "w": 3840,
+      "src": "media/old-fifa-world-cup-hospitality/hf-20261211-083630-f30bc199-1cba-4e06-a1-lvvq-3840.webp"
+     }
+    ]
+   }
   },
   {
    "t": "Dr. Bombay x Deel",
