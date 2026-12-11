@@ -29,16 +29,6 @@ Took care of the sequence on the alien planet, from landing to departure
 
 Media: https://www.youtube.com/watch?v=HfOJkDS6RDI
 
-### Satellite ◑ - Mace
-- Link: https://gianvisual.com/#satellite-mace
-- Client: MACE
-- Type: Music video
-- Role: CGI
-- Studio: Borotalco.tv production
-- Year: 2026
-
-Media: https://www.youtube.com/watch?v=LtCkma9QzUI
-
 ### FIFA World Cup Hospitality
 - Link: https://gianvisual.com/#fifa-world-cup-hospitality
 - Client: FIFA 
@@ -50,6 +40,16 @@ Media: https://www.youtube.com/watch?v=LtCkma9QzUI
 Official FIFA World Cup Hospitality campaign. VFX by 63FXStudio
 
 Media: https://www-ccv.adobe.io/v1/player/ccv/C52hrSJrxY5/embed?bgcolor=%23191919&lazyLoading=true&api_key=BehancePro2View , https://www.instagram.com/p/DYwwchHsWxj/
+
+### Satellite ◑ - Mace
+- Link: https://gianvisual.com/#satellite-mace
+- Client: MACE
+- Type: Music video
+- Role: CGI
+- Studio: Borotalco.tv production
+- Year: 2026
+
+Media: https://www.youtube.com/watch?v=LtCkma9QzUI
 
 ### Dr. Bombay x Deel
 - Link: https://gianvisual.com/#dr-bombay-x-deel
