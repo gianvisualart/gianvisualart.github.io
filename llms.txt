@@ -1,6 +1,6 @@
 # Gianluca Schiralli — VFX Artist / Designer
 
-> Portfolio of Gianluca Schiralli (GianVisual), VFX Artist / Designer. 17 projects. Website: https://gianvisual.com/
+> Portfolio of Gianluca Schiralli (GianVisual), VFX Artist / Designer. 18 projects. Website: https://gianvisual.com/
 
 Contact: gianvisualart@gmail.com
 Instagram: https://www.instagram.com/gianvisual/
@@ -16,6 +16,16 @@ Instagram: https://www.instagram.com/gianvisual/
 - Year: 2026
 
 Took care of the sequence on the alien planet, from landing to departure
+
+### Satellite ◑ - Mace
+- Link: https://gianvisual.com/#satellite-mace
+- Client: MACE
+- Type: Music video
+- Role: CGI
+- Studio: Borotalco.tv production
+- Year: 2026
+
+Media: https://www.youtube.com/watch?v=LtCkma9QzUI
 
 ### FIFA World Cup Hospitality
 - Link: https://gianvisual.com/#fifa-world-cup-hospitality
