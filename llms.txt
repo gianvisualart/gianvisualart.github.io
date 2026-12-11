@@ -75,16 +75,6 @@ Media: https://www.youtube.com/watch?v=EGV27DF0Z18&t=74 , https://www.instagram.
 
 Media: https://www.youtube.com/watch?v=LtCkma9QzUI
 
-### Giornate Perse
-- Link: https://gianvisual.com/#giornate-perse
-- Client: Marco Mengoni
-- Type: Music Video
-- Role: CGI
-- Studio: THE HILLS, 63FX
-- Year: 2026
-
-Media: https://www.youtube.com/watch?v=pzvhHsEqMzo , https://www.instagram.com/p/Deb8jrGDKJR/?img_index=1
-
 ### Crown
 - Link: https://gianvisual.com/#crown
 - Client: EXO · SM Entertainment
@@ -96,6 +86,16 @@ Media: https://www.youtube.com/watch?v=pzvhHsEqMzo , https://www.instagram.com/p
 Official music video for EXO’s “Crown”, produced by SL8 for SM Entertainment. With Giovanni De Luca at 63FX I created the crown scene.
 
 Media: https://www.youtube.com/watch?v=BWfKkqo1Mk8 , https://www.instagram.com/p/DTvbTeKDXvg/
+
+### Giornate Perse
+- Link: https://gianvisual.com/#giornate-perse
+- Client: Marco Mengoni
+- Type: Music Video
+- Role: CGI
+- Studio: THE HILLS, 63FX
+- Year: 2026
+
+Media: https://www.youtube.com/watch?v=pzvhHsEqMzo , https://www.instagram.com/p/Deb8jrGDKJR/?img_index=1
 
 ### PUNG!
 - Link: https://gianvisual.com/#pung
