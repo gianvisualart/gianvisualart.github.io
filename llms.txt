@@ -75,18 +75,6 @@ Official music video for EXO’s “Crown”, produced by SL8 for SM Entertainme
 
 Media: https://www.youtube.com/watch?v=BWfKkqo1Mk8 , https://www.instagram.com/p/DTvbTeKDXvg/
 
-### PUNG!
-- Link: https://gianvisual.com/#pung
-- Client: MADEIN
-- Type: Music Video
-- Role: CG Lighting
-- Studio: 63FX
-- Year: 2025
-
-Official music video for MADEIN’s “PUNG!”. Post production by 815POST; at 63FX I handled lighting and GI.
-
-Media: https://www.youtube.com/watch?v=aer_X9NmhTc , https://www.instagram.com/reel/DVdfUZXgcue/
-
 ### Kai Cenat x NBA
 - Link: https://gianvisual.com/#going-professional
 - Client: Kai Cenat
@@ -98,6 +86,18 @@ Media: https://www.youtube.com/watch?v=aer_X9NmhTc , https://www.instagram.com/r
 Produced by Blackscreen Productions, VFX by Shortcut Creatives. I designed the graffiti.
 
 Media: https://www.youtube.com/watch?v=EGV27DF0Z18&t=74 , https://www.instagram.com/p/DAau8SdOZ3P/
+
+### PUNG!
+- Link: https://gianvisual.com/#pung
+- Client: MADEIN
+- Type: Music Video
+- Role: CG Lighting
+- Studio: 63FX
+- Year: 2025
+
+Official music video for MADEIN’s “PUNG!”. Post production by 815POST; at 63FX I handled lighting and GI.
+
+Media: https://www.youtube.com/watch?v=aer_X9NmhTc , https://www.instagram.com/reel/DVdfUZXgcue/
 
 ### HomeRUN
 - Link: https://gianvisual.com/#homerun
