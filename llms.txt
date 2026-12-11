@@ -17,16 +17,6 @@ Instagram: https://www.instagram.com/gianvisual/
 
 Media: https://www.youtube.com/watch?v=NzPBTOqJoTE , https://www.instagram.com/p/DfNADZnE2e1/?img_index=1
 
-### Denver Nuggets 26/27
-- Link: https://gianvisual.com/#denver-nuggets-26-27
-- Client: Denver Nuggets
-- Type: Spot
-- Role: CG Lead
-- Studio: MAJOR MEDIA AGENCY, 63FX
-- Year: 2026
-
-Media: https://www.youtube.com/watch?v=4Qi5oKaPHe4 , https://www.instagram.com/p/DfCfhscAcxn/?img_index=1
-
 ### FIFA World Cup Hospitality
 - Link: https://gianvisual.com/#fifa-world-cup-hospitality
 - Client: FIFA 
@@ -38,6 +28,16 @@ Media: https://www.youtube.com/watch?v=4Qi5oKaPHe4 , https://www.instagram.com/p
 Official FIFA World Cup Hospitality campaign. VFX by 63FXStudio
 
 Media: https://www-ccv.adobe.io/v1/player/ccv/C52hrSJrxY5/embed?bgcolor=%23191919&lazyLoading=true&api_key=BehancePro2View , https://www.instagram.com/p/DYwwchHsWxj/
+
+### Denver Nuggets 26/27
+- Link: https://gianvisual.com/#denver-nuggets-26-27
+- Client: Denver Nuggets
+- Type: Spot
+- Role: CG Lead
+- Studio: MAJOR MEDIA AGENCY, 63FX
+- Year: 2026
+
+Media: https://www.youtube.com/watch?v=4Qi5oKaPHe4 , https://www.instagram.com/p/DfCfhscAcxn/?img_index=1
 
 ### One Star, One Team
 - Link: https://gianvisual.com/#one-star-one-team
