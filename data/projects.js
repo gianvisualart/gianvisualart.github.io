@@ -1,6 +1,6 @@
 window.SITE={
  "version": 1,
- "updated": "2026-12-11T09:03:33.887Z",
+ "updated": "2026-12-11T09:03:36.900Z",
  "settings": {
   "name": "Gianluca Schiralli",
   "role": "VFX Artist / Designer",
@@ -309,25 +309,6 @@ window.SITE={
    "id": "old-bianca",
    "slug": "bianca",
    "h": 64
-  },
-  {
-   "t": "Altomare / Whisky",
-   "c": "Vins",
-   "k": "Trailer",
-   "ru": "CGI",
-   "s": "Expresso × Shortcut Creatives",
-   "y": 2025,
-   "media": [
-    {
-     "type": "embed",
-     "src": "https://www-ccv.adobe.io/v1/player/ccv/Qj8mbNGbXCk/embed?bgcolor=%23191919&lazyLoading=true&api_key=BehancePro2View",
-     "ar": "16/9"
-    }
-   ],
-   "d": "Trailer and content for Vins, directed by Domzdaay. I handled the CGI.",
-   "id": "old-altomare-whisky",
-   "slug": "altomare-whisky",
-   "h": 117
   },
   {
    "t": "Going Hard 3",
