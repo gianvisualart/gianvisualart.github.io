@@ -1,6 +1,6 @@
 window.SITE={
  "version": 1,
- "updated": "2026-12-11T09:33:20.247Z",
+ "updated": "2026-12-11T11:47:57.334Z",
  "settings": {
   "name": "Gianluca Schiralli",
   "role": "VFX Artist / Designer",
@@ -268,24 +268,6 @@ window.SITE={
    "h": 159
   },
   {
-   "t": "HomeRUN",
-   "c": "Nowz",
-   "k": "Music Video",
-   "ru": "Lighting",
-   "s": "63FX",
-   "y": 2025,
-   "media": [
-    {
-     "type": "youtube",
-     "id": "7f8P8eg7Olw"
-    }
-   ],
-   "d": "Official music video for Nowz’s “HomeRUN”. Lighting, within the 3D team led by 6iod3.",
-   "id": "old-homerun",
-   "slug": "homerun",
-   "h": 212
-  },
-  {
    "t": "Kai Cenat x NBA",
    "c": "Kai Cenat",
    "k": "Music Video",
@@ -331,6 +313,24 @@ window.SITE={
      }
     ]
    }
+  },
+  {
+   "t": "HomeRUN",
+   "c": "Nowz",
+   "k": "Music Video",
+   "ru": "Lighting",
+   "s": "63FX",
+   "y": 2025,
+   "media": [
+    {
+     "type": "youtube",
+     "id": "7f8P8eg7Olw"
+    }
+   ],
+   "d": "Official music video for Nowz’s “HomeRUN”. Lighting, within the 3D team led by 6iod3.",
+   "id": "old-homerun",
+   "slug": "homerun",
+   "h": 212
   },
   {
    "t": "Pilates",
