@@ -21,9 +21,9 @@ Media: https://www-ccv.adobe.io/v1/player/ccv/C52hrSJrxY5/embed?bgcolor=%2319191
 
 ### Dr. Bombay x Deel
 - Link: https://gianvisual.com/#dr-bombay-x-deel
-- Client: Campaign
+- Client: Deel
 - Type: Commercial
-- Role: Lead CG Artist
+- Role: Lead CGI
 - Studio: 63FX
 - Year: 2025
 
