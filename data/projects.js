@@ -1,6 +1,6 @@
 window.SITE={
  "version": 1,
- "updated": "2026-12-11T08:53:09.134Z",
+ "updated": "2026-12-11T09:03:08.408Z",
  "settings": {
   "name": "Gianluca Schiralli",
   "role": "VFX Artist / Designer",
@@ -8,6 +8,44 @@ window.SITE={
   "instagram": "https://www.instagram.com/gianvisual/"
  },
  "projects": [
+  {
+   "id": "pabd64lmm",
+   "t": "One Star, One Team",
+   "media": [],
+   "c": "Dallas Cowboys",
+   "s": "MAJOR MEDIA AGENCY, 63FX",
+   "k": "Commercial",
+   "ru": "CGI",
+   "y": 2026,
+   "d": "Took care of the sequence on the alien planet, from landing to departure",
+   "cover": {
+    "src": "media/pabd64lmm/hf-20261211-090115-8ba5f40d-7eea-45a7-8d-abmv-3840.webp",
+    "w": 3840,
+    "h": 2160,
+    "set": [
+     {
+      "w": 480,
+      "src": "media/pabd64lmm/hf-20261211-090115-8ba5f40d-7eea-45a7-8d-abmv-480.webp"
+     },
+     {
+      "w": 960,
+      "src": "media/pabd64lmm/hf-20261211-090115-8ba5f40d-7eea-45a7-8d-abmv-960.webp"
+     },
+     {
+      "w": 1600,
+      "src": "media/pabd64lmm/hf-20261211-090115-8ba5f40d-7eea-45a7-8d-abmv-1600.webp"
+     },
+     {
+      "w": 2560,
+      "src": "media/pabd64lmm/hf-20261211-090115-8ba5f40d-7eea-45a7-8d-abmv-2560.webp"
+     },
+     {
+      "w": 3840,
+      "src": "media/pabd64lmm/hf-20261211-090115-8ba5f40d-7eea-45a7-8d-abmv-3840.webp"
+     }
+    ]
+   }
+  },
   {
    "t": "FIFA World Cup Hospitality",
    "c": "FIFA ",
