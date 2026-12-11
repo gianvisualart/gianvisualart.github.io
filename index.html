@@ -81,7 +81,7 @@ html:not(.kb) :focus-visible{outline:none}
 #stage.list .meta{opacity:1;pointer-events:auto}
 /* lista con un progetto aperto: resta al suo posto e si capisce che è quello selezionato */
 #stage.list .card img,#stage.list .meta{transition:opacity .45s}
-#stage.list.sel .card:not(.osel) img,#stage.list.sel .card:not(.osel) .meta{opacity:.28}
+#stage.list.sel .card.osel img{opacity:.35}
 #stage.list .card.osel .meta b::after{content:" ●";font-size:.45em;vertical-align:.45em;margin-left:.2em}
 #stage.list.pull #hub{opacity:1}
 #stage.list .co,#stage.list .ro,#stage[data-m=ruote] .co,#stage[data-m=ruote] .ro{opacity:0}
@@ -254,7 +254,7 @@ body.insp .ibk{opacity:1;visibility:visible;pointer-events:auto;transform:none;f
 .info{padding:22px 4px 28px;max-width:640px;opacity:0;transition:opacity .25s}
 #view.full .info,#view.full .vbar{opacity:1}.vbar{opacity:0;transition:opacity .25s}
 #vbody{padding:0 20px}
-#view.dock #vbody{padding:0}
+#view.dock #vbody{padding:0;width:min(100%,var(--cw,100%));margin-left:auto}
 .info .ix{margin:0 0 6px;font:12px var(--mono);color:var(--dim)}
 .info h2{font-size:clamp(36px,4.2vw,56px);line-height:.95;margin:0;font-weight:700;letter-spacing:-.03em;text-wrap:balance}
 .info .cl{font-size:clamp(18px,1.7vw,23px);line-height:1.15;color:var(--dim);margin:3px 0 0;letter-spacing:-.01em}
@@ -567,7 +567,8 @@ function mediaItem(m,i,k,big){const ar=esc(m.ar||'16/9'),X=big?'':MX;
   return `<div class="mi" style="--ar:${ar}"><canvas class="dm" data-s="${i+k*5}" width="${w}" height="${h}"></canvas>${X}</div>`}
 function fill(i){const p=P[i],dk=V.classList.contains('dock'),r=dk?dockR():fullR();V.setAttribute('aria-label',p.t);
   const M=p.media,m0=M[0]||{},a0=String(m0.type==='youtube'?'16/9':m0.ar||'16/9').split('/').map(Number),ar0=(a0[0]/a0[1])||16/9,
-    mh=dk?Math.min(r.width/ar0,r.height*(ar0>=1.3?.56:.6)):Math.min(r.width/ar0,r.height*.86);
+    mh=dk?Math.min(r.width/ar0,ar0>=1.3?Math.max(r.height*.52,r.height-400):r.height*.6):Math.min(r.width/ar0,r.height*.86);
+  $('#vbody').style.setProperty('--cw',dk&&M.length?Math.round(Math.max(Math.min(r.width,mh*ar0),Math.min(r.width,560)))+'px':'100%');
   $('#vbody').innerHTML=`<div class="media"${M.length?'':' hidden'}><div class="mc${dk?'':' fitw'}" style="--mh:${Math.round(mh)}px">${M.map((m,k)=>mediaItem(m,i,k)).join('')}</div>
     ${M.length>1?`<div class="mnav"><span>1 / ${M.length}</span><button data-m="-1" aria-label="Previous media">←</button><button data-m="1" aria-label="Next media">→</button></div>`:''}</div>
     <div class="info"><h2 data-f="t"></h2>${p.c?'<p class="cl" data-f="c"></p>':''}
@@ -811,7 +812,7 @@ function frame(){
       bx=m*m*m*hx+3*m*m*t*c1x+3*m*t*t*c2x+t*t*t*px,by=m*m*m*hy+3*m*m*t*c1y+3*m*t*t*c2y+t*t*t*py,
       n=(Math.sin(t*21+tm*3+i*5)*.62+Math.sin(t*37-tm*4.3+i)*.38)*1.3*Math.sin(t*Math.PI);
       pts[k]=[bx+nx*n,by+ny*n]}
-    const sl=isOpen&&mode==='lista'&&OC>=0,h=i===hov||(sl&&i===OC);ctx.globalAlpha=Math.min(1,s.o*(h?1:sl?.25:.6));ctx.strokeStyle=ctx.fillStyle=INK;ctx.lineWidth=h?1.3:.7;
+    const sl=isOpen&&mode==='lista'&&OC>=0,h=i===hov||(sl&&i===OC);ctx.globalAlpha=Math.min(1,s.o*(h?1:.6));ctx.strokeStyle=ctx.fillStyle=INK;ctx.lineWidth=h?1.3:.7;
     sm(pts,S);
     for(const k of [19,34]){const a=Math.atan2(pts[k+1][1]-pts[k-1][1],pts[k+1][0]-pts[k-1][0]),[bx,by]=pts[k],z=h?4.5:3.5;
       ctx.beginPath();ctx.moveTo(bx+Math.cos(a)*z,by+Math.sin(a)*z);ctx.lineTo(bx+Math.cos(a+2.5)*z,by+Math.sin(a+2.5)*z);
