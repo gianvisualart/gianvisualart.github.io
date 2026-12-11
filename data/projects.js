@@ -1,6 +1,6 @@
 window.SITE={
  "version": 1,
- "updated": "2026-12-11T09:03:08.408Z",
+ "updated": "2026-12-11T09:03:20.998Z",
  "settings": {
   "name": "Gianluca Schiralli",
   "role": "VFX Artist / Designer",
@@ -42,6 +42,48 @@ window.SITE={
      {
       "w": 3840,
       "src": "media/pabd64lmm/hf-20261211-090115-8ba5f40d-7eea-45a7-8d-abmv-3840.webp"
+     }
+    ]
+   }
+  },
+  {
+   "id": "pvvzm8eud",
+   "t": "Satellite ◑ - Mace",
+   "media": [
+    {
+     "type": "youtube",
+     "id": "LtCkma9QzUI"
+    }
+   ],
+   "s": "Borotalco.tv production",
+   "c": "MACE",
+   "k": "Music video",
+   "ru": "CGI",
+   "y": 2026,
+   "cover": {
+    "src": "media/pvvzm8eud/hf-20261211-084916-6c9cf1a4-12d4-4823-bd-esoz-3840.webp",
+    "w": 3840,
+    "h": 2160,
+    "set": [
+     {
+      "w": 480,
+      "src": "media/pvvzm8eud/hf-20261211-084916-6c9cf1a4-12d4-4823-bd-esoz-480.webp"
+     },
+     {
+      "w": 960,
+      "src": "media/pvvzm8eud/hf-20261211-084916-6c9cf1a4-12d4-4823-bd-esoz-960.webp"
+     },
+     {
+      "w": 1600,
+      "src": "media/pvvzm8eud/hf-20261211-084916-6c9cf1a4-12d4-4823-bd-esoz-1600.webp"
+     },
+     {
+      "w": 2560,
+      "src": "media/pvvzm8eud/hf-20261211-084916-6c9cf1a4-12d4-4823-bd-esoz-2560.webp"
+     },
+     {
+      "w": 3840,
+      "src": "media/pvvzm8eud/hf-20261211-084916-6c9cf1a4-12d4-4823-bd-esoz-3840.webp"
      }
     ]
    }
