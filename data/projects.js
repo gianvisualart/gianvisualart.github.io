@@ -1,6 +1,6 @@
 window.SITE={
  "version": 1,
- "updated": "2026-12-11T11:49:27.149Z",
+ "updated": "2026-12-11T12:02:41.355Z",
  "settings": {
   "name": "Gianluca Schiralli",
   "role": "VFX Artist / Designer",
@@ -8,6 +8,49 @@ window.SITE={
   "instagram": "https://www.instagram.com/gianvisual/"
  },
  "projects": [
+  {
+   "id": "ps2scpkvo",
+   "t": "Giornate Perse",
+   "media": [
+    {
+     "type": "youtube",
+     "id": "pzvhHsEqMzo"
+    }
+   ],
+   "c": "Marco Mengoni",
+   "s": "THE HILLS, 63FX",
+   "k": "Music Video",
+   "ru": "CGI",
+   "y": 2026,
+   "ig": "https://www.instagram.com/p/Deb8jrGDKJR/?img_index=1",
+   "cover": {
+    "src": "media/ps2scpkvo/hf-20261211-120114-87197510-94f4-4274-bf-vk0s-3840.webp",
+    "w": 3840,
+    "h": 2160,
+    "set": [
+     {
+      "w": 480,
+      "src": "media/ps2scpkvo/hf-20261211-120114-87197510-94f4-4274-bf-vk0s-480.webp"
+     },
+     {
+      "w": 960,
+      "src": "media/ps2scpkvo/hf-20261211-120114-87197510-94f4-4274-bf-vk0s-960.webp"
+     },
+     {
+      "w": 1600,
+      "src": "media/ps2scpkvo/hf-20261211-120114-87197510-94f4-4274-bf-vk0s-1600.webp"
+     },
+     {
+      "w": 2560,
+      "src": "media/ps2scpkvo/hf-20261211-120114-87197510-94f4-4274-bf-vk0s-2560.webp"
+     },
+     {
+      "w": 3840,
+      "src": "media/ps2scpkvo/hf-20261211-120114-87197510-94f4-4274-bf-vk0s-3840.webp"
+     }
+    ]
+   }
+  },
   {
    "id": "ppl4xxoel",
    "t": "Denver Nuggets 26/27",
