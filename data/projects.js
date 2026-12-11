@@ -1,6 +1,6 @@
 window.SITE={
  "version": 1,
- "updated": "2026-12-11T08:38:26.647Z",
+ "updated": "2026-12-11T08:44:43.274Z",
  "settings": {
   "name": "Gianluca Schiralli",
   "role": "VFX Artist / Designer",
@@ -57,9 +57,9 @@ window.SITE={
   },
   {
    "t": "Dr. Bombay x Deel",
-   "c": "Campaign",
+   "c": "Deel",
    "k": "Commercial",
-   "ru": "Lead CG Artist",
+   "ru": "Lead CGI",
    "s": "63FX",
    "y": 2025,
    "media": [
@@ -72,7 +72,34 @@ window.SITE={
    "d": "Dr. Bombay x Deel campaign with VFX by 63FX. Lead CG Artist; compositing by Giovanni De Luca, screen replacement and roto by Gennaro Prisco and Tanver Ahammed Akash.",
    "id": "old-dr-bombay-x-deel",
    "slug": "dr-bombay-x-deel",
-   "h": 53
+   "h": 53,
+   "cover": {
+    "src": "media/old-dr-bombay-x-deel/hf-20261211-084318-762e4f74-7644-47ff-8a-y7wu-3840.webp",
+    "w": 3840,
+    "h": 2160,
+    "set": [
+     {
+      "w": 480,
+      "src": "media/old-dr-bombay-x-deel/hf-20261211-084318-762e4f74-7644-47ff-8a-y7wu-480.webp"
+     },
+     {
+      "w": 960,
+      "src": "media/old-dr-bombay-x-deel/hf-20261211-084318-762e4f74-7644-47ff-8a-y7wu-960.webp"
+     },
+     {
+      "w": 1600,
+      "src": "media/old-dr-bombay-x-deel/hf-20261211-084318-762e4f74-7644-47ff-8a-y7wu-1600.webp"
+     },
+     {
+      "w": 2560,
+      "src": "media/old-dr-bombay-x-deel/hf-20261211-084318-762e4f74-7644-47ff-8a-y7wu-2560.webp"
+     },
+     {
+      "w": 3840,
+      "src": "media/old-dr-bombay-x-deel/hf-20261211-084318-762e4f74-7644-47ff-8a-y7wu-3840.webp"
+     }
+    ]
+   }
   },
   {
    "t": "Crown",
