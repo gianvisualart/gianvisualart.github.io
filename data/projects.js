@@ -1,6 +1,6 @@
 window.SITE={
  "version": 1,
- "updated": "2026-12-11T09:03:43.332Z",
+ "updated": "2026-12-11T09:09:16.326Z",
  "settings": {
   "name": "Gianluca Schiralli",
   "role": "VFX Artist / Designer",
@@ -11,7 +11,12 @@ window.SITE={
   {
    "id": "pabd64lmm",
    "t": "One Star, One Team",
-   "media": [],
+   "media": [
+    {
+     "type": "youtube",
+     "id": "HfOJkDS6RDI"
+    }
+   ],
    "c": "Dallas Cowboys",
    "s": "MAJOR MEDIA AGENCY, 63FX",
    "k": "Commercial",
