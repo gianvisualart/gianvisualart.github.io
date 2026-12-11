@@ -1,6 +1,6 @@
 window.SITE={
  "version": 1,
- "updated": "2026-12-11T11:47:57.334Z",
+ "updated": "2026-12-11T11:47:59.884Z",
  "settings": {
   "name": "Gianluca Schiralli",
   "role": "VFX Artist / Designer",
@@ -249,25 +249,6 @@ window.SITE={
    "h": 106
   },
   {
-   "t": "PUNG!",
-   "c": "MADEIN",
-   "k": "Music Video",
-   "ru": "CG Lighting",
-   "s": "63FX",
-   "y": 2025,
-   "media": [
-    {
-     "type": "youtube",
-     "id": "aer_X9NmhTc"
-    }
-   ],
-   "ig": "https://www.instagram.com/reel/DVdfUZXgcue/",
-   "d": "Official music video for MADEIN’s “PUNG!”. Post production by 815POST; at 63FX I handled lighting and GI.",
-   "id": "old-pung",
-   "slug": "pung",
-   "h": 159
-  },
-  {
    "t": "Kai Cenat x NBA",
    "c": "Kai Cenat",
    "k": "Music Video",
@@ -313,6 +294,25 @@ window.SITE={
      }
     ]
    }
+  },
+  {
+   "t": "PUNG!",
+   "c": "MADEIN",
+   "k": "Music Video",
+   "ru": "CG Lighting",
+   "s": "63FX",
+   "y": 2025,
+   "media": [
+    {
+     "type": "youtube",
+     "id": "aer_X9NmhTc"
+    }
+   ],
+   "ig": "https://www.instagram.com/reel/DVdfUZXgcue/",
+   "d": "Official music video for MADEIN’s “PUNG!”. Post production by 815POST; at 63FX I handled lighting and GI.",
+   "id": "old-pung",
+   "slug": "pung",
+   "h": 159
   },
   {
    "t": "HomeRUN",
