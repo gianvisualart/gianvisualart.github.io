@@ -1,6 +1,6 @@
 window.SITE={
  "version": 1,
- "updated": "2026-12-12T10:57:40.044Z",
+ "updated": "2026-12-12T10:57:41.043Z",
  "settings": {
   "name": "Gianluca Schiralli",
   "role": "VFX Artist / Designer",
@@ -492,25 +492,6 @@ window.SITE={
    "h": 170
   },
   {
-   "t": "Calcolatrici",
-   "c": "Sfera Ebbasta",
-   "k": "Music Video",
-   "ru": "Title Card & HUD",
-   "s": "Shortcut Creatives",
-   "y": 2024,
-   "media": [
-    {
-     "type": "youtube",
-     "id": "N4pqbTEvM_8"
-    }
-   ],
-   "ig": "https://www.instagram.com/p/C2xLlDtNB_S/",
-   "d": "Official music video for “Calcolatrici”, directed by Reyken. I created the title card and the GPS HUD graphics.",
-   "id": "old-calcolatrici",
-   "slug": "calcolatrici",
-   "h": 223
-  },
-  {
    "id": "pewb1n80i",
    "t": "A BoomBox Tale",
    "k": "Personal Project",
@@ -681,6 +662,25 @@ window.SITE={
     }
    ],
    "d": "A Boombox Tale is a visual project born from the desire to freeze a culture before it disappeared. What started as a simple object becomes a narrative device: the boombox as a symbol of a time when music lived in the streets, not on screens.\n\nThrough 3D environments, the project retraces the journey of hip hop from its raw, urban origins to its transformation into a curated, institutionalized artifact.\n\nA Boombox Tale is not about nostalgia, but about observation. It explores what happens when something alive is removed from its context and placed under a different light — where sound becomes silence, and culture becomes display."
+  },
+  {
+   "t": "Calcolatrici",
+   "c": "Sfera Ebbasta",
+   "k": "Music Video",
+   "ru": "Title Card & HUD",
+   "s": "Shortcut Creatives",
+   "y": 2024,
+   "media": [
+    {
+     "type": "youtube",
+     "id": "N4pqbTEvM_8"
+    }
+   ],
+   "ig": "https://www.instagram.com/p/C2xLlDtNB_S/",
+   "d": "Official music video for “Calcolatrici”, directed by Reyken. I created the title card and the GPS HUD graphics.",
+   "id": "old-calcolatrici",
+   "slug": "calcolatrici",
+   "h": 223
   },
   {
    "t": "PLUH",
