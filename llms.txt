@@ -153,17 +153,6 @@ Official music video for “NMB”, produced by Oceancode and directed by Late M
 
 Media: https://www.youtube.com/watch?v=cOYBSHln0Ag , https://www.instagram.com/p/DBLyoeONkkg/
 
-### BIANCA
-- Link: https://gianvisual.com/#bianca
-- Client: Rrari dal Tacco ft. Kid Yugi
-- Type: Visual
-- Role: CGI
-- Year: 2025
-
-Visuals for “BIANCA”, made for Spotify and YouTube, created entirely in 3D. Creative direction by Domzdaay.
-
-Media: https://www.youtube.com/watch?v=1Xv4K9B052s
-
 ### A BoomBox Tale
 - Link: https://gianvisual.com/#a-boombox-tale
 - Type: Personal Project
@@ -174,6 +163,17 @@ A Boombox Tale is a visual project born from the desire to freeze a culture befo
 Through 3D environments, the project retraces the journey of hip hop from its raw, urban origins to its transformation into a curated, institutionalized artifact.
 
 A Boombox Tale is not about nostalgia, but about observation. It explores what happens when something alive is removed from its context and placed under a different light — where sound becomes silence, and culture becomes display.
+
+### BIANCA
+- Link: https://gianvisual.com/#bianca
+- Client: Rrari dal Tacco ft. Kid Yugi
+- Type: Visual
+- Role: CGI
+- Year: 2025
+
+Visuals for “BIANCA”, made for Spotify and YouTube, created entirely in 3D. Creative direction by Domzdaay.
+
+Media: https://www.youtube.com/watch?v=1Xv4K9B052s
 
 ### Going Hard 3
 - Link: https://gianvisual.com/#going-hard-3
