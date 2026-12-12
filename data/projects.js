@@ -1,6 +1,6 @@
 window.SITE={
  "version": 1,
- "updated": "2026-12-11T12:58:51.385Z",
+ "updated": "2026-12-12T10:38:25.412Z",
  "settings": {
   "name": "Gianluca Schiralli",
   "role": "VFX Artist / Designer",
@@ -527,6 +527,178 @@ window.SITE={
    "id": "old-pluh",
    "slug": "pluh",
    "h": 329
+  },
+  {
+   "id": "pewb1n80i",
+   "t": "A BoomBox Tale",
+   "k": "Personal Project",
+   "y": 2026,
+   "cover": {
+    "src": "media/pewb1n80i/cover-1916.webp",
+    "w": 1916,
+    "h": 1080,
+    "set": [
+     {
+      "w": 480,
+      "src": "media/pewb1n80i/cover-480.webp"
+     },
+     {
+      "w": 960,
+      "src": "media/pewb1n80i/cover-960.webp"
+     },
+     {
+      "w": 1600,
+      "src": "media/pewb1n80i/cover-1600.webp"
+     },
+     {
+      "w": 1916,
+      "src": "media/pewb1n80i/cover-1916.webp"
+     }
+    ]
+   },
+   "media": [
+    {
+     "type": "image",
+     "src": "media/pewb1n80i/boombox-1-3840.webp",
+     "w": 3840,
+     "h": 4800,
+     "set": [
+      {
+       "w": 480,
+       "src": "media/pewb1n80i/boombox-1-480.webp"
+      },
+      {
+       "w": 960,
+       "src": "media/pewb1n80i/boombox-1-960.webp"
+      },
+      {
+       "w": 1600,
+       "src": "media/pewb1n80i/boombox-1-1600.webp"
+      },
+      {
+       "w": 2560,
+       "src": "media/pewb1n80i/boombox-1-2560.webp"
+      },
+      {
+       "w": 3840,
+       "src": "media/pewb1n80i/boombox-1-3840.webp"
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "src": "media/pewb1n80i/boombox-2-1295.webp",
+     "w": 1295,
+     "h": 971,
+     "set": [
+      {
+       "w": 480,
+       "src": "media/pewb1n80i/boombox-2-480.webp"
+      },
+      {
+       "w": 960,
+       "src": "media/pewb1n80i/boombox-2-960.webp"
+      },
+      {
+       "w": 1295,
+       "src": "media/pewb1n80i/boombox-2-1295.webp"
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "src": "media/pewb1n80i/boombox-3-1920.webp",
+     "w": 1920,
+     "h": 2560,
+     "set": [
+      {
+       "w": 480,
+       "src": "media/pewb1n80i/boombox-3-480.webp"
+      },
+      {
+       "w": 960,
+       "src": "media/pewb1n80i/boombox-3-960.webp"
+      },
+      {
+       "w": 1600,
+       "src": "media/pewb1n80i/boombox-3-1600.webp"
+      },
+      {
+       "w": 1920,
+       "src": "media/pewb1n80i/boombox-3-1920.webp"
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "src": "media/pewb1n80i/boombox-4-1920.webp",
+     "w": 1920,
+     "h": 2400,
+     "set": [
+      {
+       "w": 480,
+       "src": "media/pewb1n80i/boombox-4-480.webp"
+      },
+      {
+       "w": 960,
+       "src": "media/pewb1n80i/boombox-4-960.webp"
+      },
+      {
+       "w": 1600,
+       "src": "media/pewb1n80i/boombox-4-1600.webp"
+      },
+      {
+       "w": 1920,
+       "src": "media/pewb1n80i/boombox-4-1920.webp"
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "src": "media/pewb1n80i/boombox-5-1920.webp",
+     "w": 1920,
+     "h": 2560,
+     "set": [
+      {
+       "w": 480,
+       "src": "media/pewb1n80i/boombox-5-480.webp"
+      },
+      {
+       "w": 960,
+       "src": "media/pewb1n80i/boombox-5-960.webp"
+      },
+      {
+       "w": 1600,
+       "src": "media/pewb1n80i/boombox-5-1600.webp"
+      },
+      {
+       "w": 1920,
+       "src": "media/pewb1n80i/boombox-5-1920.webp"
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "src": "media/pewb1n80i/boombox-6-1500.webp",
+     "w": 1500,
+     "h": 500,
+     "set": [
+      {
+       "w": 480,
+       "src": "media/pewb1n80i/boombox-6-480.webp"
+      },
+      {
+       "w": 960,
+       "src": "media/pewb1n80i/boombox-6-960.webp"
+      },
+      {
+       "w": 1500,
+       "src": "media/pewb1n80i/boombox-6-1500.webp"
+      }
+     ]
+    }
+   ],
+   "d": "A Boombox Tale is a visual project born from the desire to freeze a culture before it disappeared. What started as a simple object becomes a narrative device: the boombox as a symbol of a time when music lived in the streets, not on screens.\n\nThrough 3D environments, the project retraces the journey of hip hop from its raw, urban origins to its transformation into a curated, institutionalized artifact.\n\nA Boombox Tale is not about nostalgia, but about observation. It explores what happens when something alive is removed from its context and placed under a different light — where sound becomes silence, and culture becomes display."
   }
  ],
  "inspirations": [
