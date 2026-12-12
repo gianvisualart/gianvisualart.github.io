@@ -1,6 +1,6 @@
 window.SITE={
  "version": 1,
- "updated": "2026-12-12T10:57:41.043Z",
+ "updated": "2026-12-12T10:57:41.883Z",
  "settings": {
   "name": "Gianluca Schiralli",
   "role": "VFX Artist / Designer",
@@ -473,25 +473,6 @@ window.SITE={
    "h": 64
   },
   {
-   "t": "Going Hard 3",
-   "c": "Tony Boy",
-   "k": "Trailer",
-   "ru": "CGI",
-   "s": "Shortcut Creatives",
-   "y": 2025,
-   "media": [
-    {
-     "type": "embed",
-     "src": "https://www-ccv.adobe.io/v1/player/ccv/RE4cbXrVN5N/embed?bgcolor=%23191919&lazyLoading=true&api_key=BehancePro2View",
-     "ar": "16/9"
-    }
-   ],
-   "d": "Trailer for Tony Boy’s Going Hard 3, directed by Lorenzo Coltella. VFX by Shortcut Creatives, supervised by Mario Stabile; part of the CGI team.",
-   "id": "old-going-hard-3",
-   "slug": "going-hard-3",
-   "h": 170
-  },
-  {
    "id": "pewb1n80i",
    "t": "A BoomBox Tale",
    "k": "Personal Project",
@@ -662,6 +643,25 @@ window.SITE={
     }
    ],
    "d": "A Boombox Tale is a visual project born from the desire to freeze a culture before it disappeared. What started as a simple object becomes a narrative device: the boombox as a symbol of a time when music lived in the streets, not on screens.\n\nThrough 3D environments, the project retraces the journey of hip hop from its raw, urban origins to its transformation into a curated, institutionalized artifact.\n\nA Boombox Tale is not about nostalgia, but about observation. It explores what happens when something alive is removed from its context and placed under a different light — where sound becomes silence, and culture becomes display."
+  },
+  {
+   "t": "Going Hard 3",
+   "c": "Tony Boy",
+   "k": "Trailer",
+   "ru": "CGI",
+   "s": "Shortcut Creatives",
+   "y": 2025,
+   "media": [
+    {
+     "type": "embed",
+     "src": "https://www-ccv.adobe.io/v1/player/ccv/RE4cbXrVN5N/embed?bgcolor=%23191919&lazyLoading=true&api_key=BehancePro2View",
+     "ar": "16/9"
+    }
+   ],
+   "d": "Trailer for Tony Boy’s Going Hard 3, directed by Lorenzo Coltella. VFX by Shortcut Creatives, supervised by Mario Stabile; part of the CGI team.",
+   "id": "old-going-hard-3",
+   "slug": "going-hard-3",
+   "h": 170
   },
   {
    "t": "Calcolatrici",
