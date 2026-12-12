@@ -176,6 +176,17 @@ Trailer for Tony Boy’s Going Hard 3, directed by Lorenzo Coltella. VFX by Shor
 
 Media: https://www-ccv.adobe.io/v1/player/ccv/RE4cbXrVN5N/embed?bgcolor=%23191919&lazyLoading=true&api_key=BehancePro2View
 
+### A BoomBox Tale
+- Link: https://gianvisual.com/#a-boombox-tale
+- Type: Personal Project
+- Year: 2026
+
+A Boombox Tale is a visual project born from the desire to freeze a culture before it disappeared. What started as a simple object becomes a narrative device: the boombox as a symbol of a time when music lived in the streets, not on screens.
+
+Through 3D environments, the project retraces the journey of hip hop from its raw, urban origins to its transformation into a curated, institutionalized artifact.
+
+A Boombox Tale is not about nostalgia, but about observation. It explores what happens when something alive is removed from its context and placed under a different light — where sound becomes silence, and culture becomes display.
+
 ### Calcolatrici
 - Link: https://gianvisual.com/#calcolatrici
 - Client: Sfera Ebbasta
@@ -187,17 +198,6 @@ Media: https://www-ccv.adobe.io/v1/player/ccv/RE4cbXrVN5N/embed?bgcolor=%2319191
 Official music video for “Calcolatrici”, directed by Reyken. I created the title card and the GPS HUD graphics.
 
 Media: https://www.youtube.com/watch?v=N4pqbTEvM_8 , https://www.instagram.com/p/C2xLlDtNB_S/
-
-### A BoomBox Tale
-- Link: https://gianvisual.com/#a-boombox-tale
-- Type: Personal Project
-- Year: 2026
-
-A Boombox Tale is a visual project born from the desire to freeze a culture before it disappeared. What started as a simple object becomes a narrative device: the boombox as a symbol of a time when music lived in the streets, not on screens.
-
-Through 3D environments, the project retraces the journey of hip hop from its raw, urban origins to its transformation into a curated, institutionalized artifact.
-
-A Boombox Tale is not about nostalgia, but about observation. It explores what happens when something alive is removed from its context and placed under a different light — where sound becomes silence, and culture becomes display.
 
 ### PLUH
 - Link: https://gianvisual.com/#pluh
