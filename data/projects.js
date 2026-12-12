@@ -1,11 +1,12 @@
 window.SITE={
  "version": 1,
- "updated": "2026-12-12T10:57:50.251Z",
+ "updated": "2026-12-12T11:06:12.499Z",
  "settings": {
   "name": "Gianluca Schiralli",
   "role": "VFX Artist / Designer",
   "email": "gianvisualart@gmail.com",
-  "instagram": "https://www.instagram.com/gianvisual/"
+  "instagram": "https://www.instagram.com/gianvisual/",
+  "fx": false
  },
  "projects": [
   {
