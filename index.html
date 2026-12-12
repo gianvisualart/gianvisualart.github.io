@@ -593,11 +593,22 @@ const YI={play:'<svg viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></svg>',pa
   vol:'<svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4zM16 8.5a4.5 4.5 0 0 1 0 7M18.5 6a8 8 0 0 1 0 12" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M4 9h4l5-4v14l-5-4H4z"/></svg>',
   mute:'<svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="1.6"/></svg>',
   fs:'<svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" stroke="currentColor" stroke-width="1.8" fill="none"/></svg>'};
+const ctrlBar=big=>`<div class="ytc"><button data-y="pp" aria-label="Play or pause">${YI.play}</button><span class="tm">0:00 / 0:00</span><input type="range" min="0" max="1000" value="0" aria-label="Seek"><button data-y="mu" aria-label="Mute">${YI.vol}</button>${big&&document.fullscreenEnabled?`<button data-y="fs" aria-label="Fullscreen">${YI.fs}</button>`:''}</div>`;
+/* video caricati: stesso player (stessi comandi e stessa estetica dei video YouTube) */
+function vStart(el){const v=el.querySelector('video');if(!el._v){el._v=v;el.classList.add('on');const tm=el.querySelector('.tm'),rg=el.querySelector('.ytc input'),pp=el.querySelector('[data-y="pp"]');let idle;
+    const wake=()=>{el.classList.remove('idle');clearTimeout(idle);idle=setTimeout(()=>el.classList.add('idle'),2200)};el.addEventListener('pointermove',wake);wake();
+    const up=()=>{const d=v.duration||0,c=v.currentTime||0;tm.textContent=`${fmt(c)} / ${fmt(d)}`;if(!rg._drag&&d){rg.value=c/d*1000;rg.style.setProperty('--p',c/d*100+'%')}};
+    v.addEventListener('timeupdate',up);v.addEventListener('loadedmetadata',up);
+    v.addEventListener('play',()=>{el.classList.add('play');pp.innerHTML=YI.pause});v.addEventListener('pause',()=>{el.classList.remove('play');pp.innerHTML=YI.play});
+    v.addEventListener('ended',()=>{el.classList.remove('play');pp.innerHTML=YI.play});
+    rg.addEventListener('input',()=>{rg._drag=true;rg.style.setProperty('--p',rg.value/10+'%')});
+    rg.addEventListener('change',()=>{if(v.duration)v.currentTime=rg.value/1000*v.duration;rg._drag=false})}
+  v.paused?v.play().catch(()=>{}):v.pause()}
 /* player YouTube: si carica solo al primo clic */
 let YTP=null;function ytAPI(){return YTP||(YTP=new Promise(ok=>{if(window.YT&&YT.Player)return ok();const p=window.onYouTubeIframeAPIReady;window.onYouTubeIframeAPIReady=()=>{p&&p();ok()};
   const sc=document.createElement('script');sc.src='https://www.youtube.com/iframe_api';document.head.appendChild(sc)}))}
 const fmt=t=>{t=Math.max(0,t|0);return `${t/60|0}:${String(t%60).padStart(2,'0')}`};
-function ytPause(el){if(el._p&&el._p.pauseVideo)try{el._p.pauseVideo()}catch(e){}}
+function ytPause(el){if(el._v){el._v.pause();return}if(el._p&&el._p.pauseVideo)try{el._p.pauseVideo()}catch(e){}}
 async function ytStart(el){if(el._p){const st=el._p.getPlayerState?el._p.getPlayerState():-1;st===1?el._p.pauseVideo():el._p.playVideo();return}
   el.classList.add('on','load');await ytAPI();const host=document.createElement('div');el.querySelector('.ytw').appendChild(host);
   const touch=matchMedia('(hover:none)').matches;let started=false;
@@ -613,6 +624,10 @@ async function ytStart(el){if(el._p){const st=el._p.getPlayerState?el._p.getPlay
   rg.addEventListener('change',()=>{const p=el._p,d=p.getDuration?p.getDuration():0;if(d)p.seekTo(rg.value/1000*d,true);rg._drag=false})}
 document.addEventListener('click',e=>{const el=e.target.closest('.yt-c');if(!el||e.target.closest('.mx'))return;
   const b=e.target.closest('[data-y]');if(e.target.closest('input'))return;e.stopPropagation();el.classList.remove('idle');
+  if(el.dataset.v){const v=el.querySelector('video'),y=b&&el._v?b.dataset.y:'';
+    if(y==='mu'){v.muted=!v.muted;b.innerHTML=v.muted?YI.mute:YI.vol;return}
+    if(y==='fs'){if(document.fullscreenElement)document.exitFullscreen();else if(el.requestFullscreen)el.requestFullscreen();else if(v.webkitEnterFullscreen)v.webkitEnterFullscreen();return}
+    return vStart(el)}
   if(b&&el._p){const p=el._p,y=b.dataset.y;
     if(y==='pp')return ytStart(el);
     if(y==='mu'){el._mu=!el._mu;el._mu?p.mute():p.unMute();b.innerHTML=el._mu?YI.mute:YI.vol;return}
@@ -624,9 +639,10 @@ function mediaItem(m,i,k,big){const ar=esc(m.ar||(m.w&&m.h?m.w+'/'+m.h:'16/9')),
     return `<div class="mi yt-c" style="--ar:16/9" data-yt="${id}" data-st="${+m.start||0}"><div class="ytw"></div>
       <img class="ytp" src="https://i.ytimg.com/vi/${id}/maxresdefault.jpg" onload="if(this.naturalWidth<200)this.src='https://i.ytimg.com/vi/${id}/hqdefault.jpg'" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${id}/hqdefault.jpg'" alt="" loading="lazy">
       <button class="ytb" aria-label="Play"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></svg></button>
-      <div class="ytc"><button data-y="pp" aria-label="Play or pause">${YI.play}</button><span class="tm">0:00 / 0:00</span><input type="range" min="0" max="1000" value="0" aria-label="Seek"><button data-y="mu" aria-label="Mute">${YI.vol}</button>${big&&document.fullscreenEnabled?`<button data-y="fs" aria-label="Fullscreen">${YI.fs}</button>`:''}</div>${X}</div>`}
+      ${ctrlBar(big)}${X}</div>`}
   if(m.type==='embed'&&/^https:\/\//.test(m.src||''))return `<div class="mi" style="--ar:${ar}"><iframe src="${esc(m.src.replace(/([?&]bgcolor=)[^&]*/i,'$1%23000000'))}" title="Video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe>${X}</div>`;
-  if(m.type==='video')return `<div class="mi" style="--ar:${ar}"><video src="${esc(m.src)}" ${m.poster?`poster="${esc(m.poster)}"`:''} controls playsinline preload="metadata"></video>${X}</div>`;
+  if(m.type==='video')return `<div class="mi yt-c" data-v="1" style="--ar:${ar}"><video src="${esc(m.src)}" ${m.poster?`poster="${esc(m.poster)}"`:''} playsinline preload="metadata"></video>
+      <button class="ytb" aria-label="Play"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></svg></button>${ctrlBar(big)}${X}</div>`;
   if(m.type==='image'){const set=(m.set||[]).map(v=>`${esc(v.src)} ${+v.w}w`).join(', ');
     return `<div class="mi" style="--ar:${ar}"><img src="${esc(m.src)}"${set?` srcset="${set}" sizes="${big?'92vw':'(max-width:999px) 100vw, 55vw'}"`:''} alt="" loading="lazy" decoding="async">${X}</div>`}
   const [a,b]=ar.split('/').map(Number),r=(a/b)||16/9,Z=big?640:360,w=r>=1?Z:Math.round(Z*r),h=r>=1?Math.round(Z/r):Z;
