@@ -592,6 +592,7 @@ function renderSettings(){const S=DB.settings,T=$('#t-settings');
   T.innerHTML=`<div class="box"><h2>Sito</h2>
      <div class="row"><div class="f"><label for="st-name">Nome</label><input type="text" id="st-name" value="${esc(S.name)}"></div><div class="f"><label for="st-role">Sottotitolo</label><input type="text" id="st-role" value="${esc(S.role)}"></div></div>
      <div class="row"><div class="f"><label for="st-email">Email</label><input type="email" id="st-email" value="${esc(S.email)}"></div><div class="f"><label for="st-ig">Profilo Instagram (link completo)</label><input type="url" id="st-ig" value="${esc(S.instagram)}"></div></div>
+     <label class="chk" style="display:flex;gap:10px;align-items:center;margin:4px 0 18px;cursor:pointer"><input type="checkbox" id="st-fx" ${S.fx===false?'':'checked'} style="width:18px;height:18px;min-height:0"> Grana e righe sullo schermo (effetto retro). Togli la spunta per spegnerli su tutto il sito.</label>
      <button class="btn pri" id="st-save">Salva</button></div>
    <div class="box"><h2>Archivio</h2><p>Dati salvati in: <b>${esc(store.label())}</b></p>
      <p class="dim" style="font-size:14px">Quando il sito sarà su GitHub, collega il repository: le modifiche fatte da qui, anche dal telefono, andranno online da sole in circa un minuto.</p>
@@ -601,7 +602,7 @@ function renderSettings(){const S=DB.settings,T=$('#t-settings');
      <div class="row"><div class="f"><label for="pw-n1">Nuova password</label><input type="password" id="pw-n1" autocomplete="new-password" required></div><div class="f"><label for="pw-n2">Ripeti</label><input type="password" id="pw-n2" autocomplete="new-password" required></div></div>
      <p class="err" id="e-pw" hidden></p><div class="row"><button class="btn pri">Cambia password</button><button type="button" class="btn" id="st-code">Nuovo codice di recupero</button></div></form></div>`;
   $('#st-save').onclick=async()=>{const ig=$('#st-ig').value.trim();if(ig&&!/^https?:\/\//.test(ig))return toast('Il link Instagram deve iniziare con https://');
-    DB.settings={name:$('#st-name').value.trim(),role:$('#st-role').value.trim(),email:$('#st-email').value.trim(),instagram:ig};if(await guard('Salvo…',()=>saveDB('Aggiorna impostazioni')))toast('Impostazioni salvate')};
+    DB.settings={name:$('#st-name').value.trim(),role:$('#st-role').value.trim(),email:$('#st-email').value.trim(),instagram:ig,fx:$('#st-fx').checked};if(await guard('Salvo…',()=>saveDB('Aggiorna impostazioni')))toast('Impostazioni salvate')};
   $('#st-gh').onclick=()=>{err('e-gh','');$('#gh-note').textContent='Le modifiche verranno salvate direttamente nel repository del sito.';$('#gh-back').hidden=false;$('#gh-back').onclick=()=>show('v-app');show('v-github')};
   const sl=$('#st-local');if(sl)sl.onclick=async()=>{try{const s=new LocalStore(await pickDir());const cfg={backend:'local'};VAULT.cfg=await seal(DK,enc.encode(JSON.stringify(cfg)));CFG=cfg;await writeVault(s);await store.write('admin/vault.js',vaultText()).catch(()=>{});store=s;await enter();toast('Ora salvo nella cartella')}catch(x){toast(x.message||String(x))}};
   $('#f-pw').onsubmit=async e=>{e.preventDefault();err('e-pw','');const bad=pwCheck($('#pw-n1').value,$('#pw-n2').value);if(bad)return err('e-pw',bad);
