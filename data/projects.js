@@ -1,6 +1,6 @@
 window.SITE={
  "version": 1,
- "updated": "2026-12-12T10:57:43.756Z",
+ "updated": "2026-12-12T10:57:46.508Z",
  "settings": {
   "name": "Gianluca Schiralli",
   "role": "VFX Artist / Designer",
@@ -438,24 +438,6 @@ window.SITE={
    "h": 318
   },
   {
-   "t": "NMB",
-   "c": "Sfera Ebbasta & Shiva",
-   "k": "Music Video",
-   "ru": "VFX",
-   "y": 2025,
-   "media": [
-    {
-     "type": "youtube",
-     "id": "cOYBSHln0Ag"
-    }
-   ],
-   "ig": "https://www.instagram.com/p/DBLyoeONkkg/",
-   "d": "Official music video for “NMB”, produced by Oceancode and directed by Late Milk. VFX artist alongside 6iod3 and Alessandro Manoli.",
-   "id": "old-nmb",
-   "slug": "nmb",
-   "h": 11
-  },
-  {
    "id": "pewb1n80i",
    "t": "A BoomBox Tale",
    "k": "Personal Project",
@@ -626,6 +608,24 @@ window.SITE={
     }
    ],
    "d": "A Boombox Tale is a visual project born from the desire to freeze a culture before it disappeared. What started as a simple object becomes a narrative device: the boombox as a symbol of a time when music lived in the streets, not on screens.\n\nThrough 3D environments, the project retraces the journey of hip hop from its raw, urban origins to its transformation into a curated, institutionalized artifact.\n\nA Boombox Tale is not about nostalgia, but about observation. It explores what happens when something alive is removed from its context and placed under a different light — where sound becomes silence, and culture becomes display."
+  },
+  {
+   "t": "NMB",
+   "c": "Sfera Ebbasta & Shiva",
+   "k": "Music Video",
+   "ru": "VFX",
+   "y": 2025,
+   "media": [
+    {
+     "type": "youtube",
+     "id": "cOYBSHln0Ag"
+    }
+   ],
+   "ig": "https://www.instagram.com/p/DBLyoeONkkg/",
+   "d": "Official music video for “NMB”, produced by Oceancode and directed by Late Milk. VFX artist alongside 6iod3 and Alessandro Manoli.",
+   "id": "old-nmb",
+   "slug": "nmb",
+   "h": 11
   },
   {
    "t": "BIANCA",
