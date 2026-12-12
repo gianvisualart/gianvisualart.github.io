@@ -1,6 +1,6 @@
 window.SITE={
  "version": 1,
- "updated": "2026-12-12T10:57:39.371Z",
+ "updated": "2026-12-12T10:57:40.044Z",
  "settings": {
   "name": "Gianluca Schiralli",
   "role": "VFX Artist / Designer",
