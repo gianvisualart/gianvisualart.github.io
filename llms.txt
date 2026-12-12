@@ -142,17 +142,6 @@ Official music video for Kairo Keiz’s “Pilates”, produced by DON Productio
 
 Media: https://www.youtube.com/watch?v=i4dy_WG_ouI , https://www.instagram.com/p/DNLHmIGMcZO/
 
-### NMB
-- Link: https://gianvisual.com/#nmb
-- Client: Sfera Ebbasta & Shiva
-- Type: Music Video
-- Role: VFX
-- Year: 2025
-
-Official music video for “NMB”, produced by Oceancode and directed by Late Milk. VFX artist alongside 6iod3 and Alessandro Manoli.
-
-Media: https://www.youtube.com/watch?v=cOYBSHln0Ag , https://www.instagram.com/p/DBLyoeONkkg/
-
 ### A BoomBox Tale
 - Link: https://gianvisual.com/#a-boombox-tale
 - Type: Personal Project
@@ -163,6 +152,17 @@ A Boombox Tale is a visual project born from the desire to freeze a culture befo
 Through 3D environments, the project retraces the journey of hip hop from its raw, urban origins to its transformation into a curated, institutionalized artifact.
 
 A Boombox Tale is not about nostalgia, but about observation. It explores what happens when something alive is removed from its context and placed under a different light — where sound becomes silence, and culture becomes display.
+
+### NMB
+- Link: https://gianvisual.com/#nmb
+- Client: Sfera Ebbasta & Shiva
+- Type: Music Video
+- Role: VFX
+- Year: 2025
+
+Official music video for “NMB”, produced by Oceancode and directed by Late Milk. VFX artist alongside 6iod3 and Alessandro Manoli.
+
+Media: https://www.youtube.com/watch?v=cOYBSHln0Ag , https://www.instagram.com/p/DBLyoeONkkg/
 
 ### BIANCA
 - Link: https://gianvisual.com/#bianca
