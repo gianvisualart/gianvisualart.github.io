@@ -1,6 +1,6 @@
 window.SITE={
  "version": 1,
- "updated": "2026-12-12T10:57:38.683Z",
+ "updated": "2026-12-12T10:57:39.371Z",
  "settings": {
   "name": "Gianluca Schiralli",
   "role": "VFX Artist / Designer",
@@ -511,24 +511,6 @@ window.SITE={
    "h": 223
   },
   {
-   "t": "PLUH",
-   "c": "Shiva",
-   "k": "Music Video",
-   "ru": "Title Design",
-   "s": "Shortcut Creatives",
-   "y": 2024,
-   "media": [
-    {
-     "type": "youtube",
-     "id": "aZ7ijVhq0zw"
-    }
-   ],
-   "d": "Official music video for Shiva’s “PLUH”. Title design; VFX by 6iod3, 3D by Domo.",
-   "id": "old-pluh",
-   "slug": "pluh",
-   "h": 329
-  },
-  {
    "id": "pewb1n80i",
    "t": "A BoomBox Tale",
    "k": "Personal Project",
@@ -699,6 +681,24 @@ window.SITE={
     }
    ],
    "d": "A Boombox Tale is a visual project born from the desire to freeze a culture before it disappeared. What started as a simple object becomes a narrative device: the boombox as a symbol of a time when music lived in the streets, not on screens.\n\nThrough 3D environments, the project retraces the journey of hip hop from its raw, urban origins to its transformation into a curated, institutionalized artifact.\n\nA Boombox Tale is not about nostalgia, but about observation. It explores what happens when something alive is removed from its context and placed under a different light — where sound becomes silence, and culture becomes display."
+  },
+  {
+   "t": "PLUH",
+   "c": "Shiva",
+   "k": "Music Video",
+   "ru": "Title Design",
+   "s": "Shortcut Creatives",
+   "y": 2024,
+   "media": [
+    {
+     "type": "youtube",
+     "id": "aZ7ijVhq0zw"
+    }
+   ],
+   "d": "Official music video for Shiva’s “PLUH”. Title design; VFX by 6iod3, 3D by Domo.",
+   "id": "old-pluh",
+   "slug": "pluh",
+   "h": 329
   }
  ],
  "inspirations": [
