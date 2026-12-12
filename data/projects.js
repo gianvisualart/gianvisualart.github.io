@@ -1,6 +1,6 @@
 window.SITE={
  "version": 1,
- "updated": "2026-12-12T10:57:42.972Z",
+ "updated": "2026-12-12T10:57:43.756Z",
  "settings": {
   "name": "Gianluca Schiralli",
   "role": "VFX Artist / Designer",
@@ -456,23 +456,6 @@ window.SITE={
    "h": 11
   },
   {
-   "t": "BIANCA",
-   "c": "Rrari dal Tacco ft. Kid Yugi",
-   "k": "Visual",
-   "ru": "CGI",
-   "y": 2025,
-   "media": [
-    {
-     "type": "youtube",
-     "id": "1Xv4K9B052s"
-    }
-   ],
-   "d": "Visuals for “BIANCA”, made for Spotify and YouTube, created entirely in 3D. Creative direction by Domzdaay.",
-   "id": "old-bianca",
-   "slug": "bianca",
-   "h": 64
-  },
-  {
    "id": "pewb1n80i",
    "t": "A BoomBox Tale",
    "k": "Personal Project",
@@ -643,6 +626,23 @@ window.SITE={
     }
    ],
    "d": "A Boombox Tale is a visual project born from the desire to freeze a culture before it disappeared. What started as a simple object becomes a narrative device: the boombox as a symbol of a time when music lived in the streets, not on screens.\n\nThrough 3D environments, the project retraces the journey of hip hop from its raw, urban origins to its transformation into a curated, institutionalized artifact.\n\nA Boombox Tale is not about nostalgia, but about observation. It explores what happens when something alive is removed from its context and placed under a different light — where sound becomes silence, and culture becomes display."
+  },
+  {
+   "t": "BIANCA",
+   "c": "Rrari dal Tacco ft. Kid Yugi",
+   "k": "Visual",
+   "ru": "CGI",
+   "y": 2025,
+   "media": [
+    {
+     "type": "youtube",
+     "id": "1Xv4K9B052s"
+    }
+   ],
+   "d": "Visuals for “BIANCA”, made for Spotify and YouTube, created entirely in 3D. Creative direction by Domzdaay.",
+   "id": "old-bianca",
+   "slug": "bianca",
+   "h": 64
   },
   {
    "t": "Going Hard 3",
