@@ -83,7 +83,7 @@ A Boombox Tale is not about nostalgia, but about observation. It explores what h
 .card .ro{left:auto;right:0;transform-origin:100% 0;text-align:right}
 .card .ro{font-size:10px;line-height:12px}
 /* le scritte restano sempre su una riga e della stessa grandezza; il cliente si nasconde quando la copertina è troppo stretta per tutti e due */
-.card.nor .ro{opacity:0}
+.card.nor .ro{visibility:hidden}
 .meta{position:absolute;left:100%;top:0;transform-origin:0 0;width:var(--mw,250px);padding-left:16px;
   text-align:left;opacity:0;pointer-events:none;transition:opacity .4s}
 .meta b{display:block;font-weight:500;font-size:20px;line-height:1;margin-top:-.06em}
@@ -839,8 +839,12 @@ function frame(){
     if(!intro||now<intro+(RM?0:c*32)){tx=W/2;ty=H/2;ts=.05;to=0}
     const s=st[c],kk=direct?1:drag?.45:intro&&now<intro+1600?.075:.2;{if(s.os>=0)s.lo=s.os;const w=WH[s.lo||0];s.hw=L(s.hw||0,s.os>=0?1:0,.12);if(s.hw<.002)s.hw=0;s.hx=hx+(w[0]-hx)*s.hw;s.hy=hy+(w[1]-hy)*s.hw}s.x=L(s.x,tx,kk);s.y=L(s.y,ty,kk);s.s=L(s.s,ts,kk);s.o=L(s.o,to,direct?1:.15);s.z=tz;
     const el=cards[c];if(!(s.op===0&&to===0&&s.o<.005)){const tf=`translate3d(${(s.x-CW/2).toFixed(1)}px,${(s.y-CH/2).toFixed(1)}px,0) scale(${s.s.toFixed(4)})`;if(tf!==s.tf){s.tf=tf;el.style.transform=tf}}
-    {const is=Math.round(Math.min(3,1/s.s)*1000)/1000;if(is!==s.is){s.is=is;const L3=el._lb||(el._lb=[...el.children].filter(x=>/^(co|ro|meta)$/.test(x.className)));for(const x of L3)x.style.transform=`scale(${is})`}
-    if(mode==='sfera'&&s.o>.05){if(el._li!==CP[c]||!el._lw){el._li=CP[c];el._lw=el._lb[0].offsetWidth+el._lb[1].offsetWidth}const nr=s.s*CW<el._lw+(el._nr?14:6);if(nr!==el._nr){el._nr=nr;el.classList.toggle('nor',nr)}}
+    {const LB=el._lb||(el._lb=[...el.children].filter(x=>/^(co|ro|meta)$/.test(x.className)));
+      /* scritte a grandezza costante: si aggiornano a piccoli passi e solo per le copertine visibili (aggiornarle a ogni fotogramma rallenta il sito) */
+      if(el._li!==CP[c]){el._li=CP[c];el._lw=LB[0].offsetWidth+LB[1].offsetWidth+8}
+      if(s.o>.02||mode==='lista'){const is=Math.round(Math.min(3,1/s.s)*100)/100;
+        if(is!==s.is){s.is=is;LB[0].style.transform=LB[1].style.transform=`scale(${is})`;const nr=s.s*CW<el._lw;if(nr!==el._nr){el._nr=nr;el.classList.toggle('nor',nr)}}
+        if((mode==='lista'||blend>.01)&&s.mi!==is){s.mi=is;LB[2].style.transform=`scale(${is})`}}
      const op=Math.round(s.o*100)/100;if(op!==s.op){s.op=op;el.style.opacity=op}
      const zi=hv?1500:Math.round(1000-tz*400);if(zi!==s.zi){s.zi=zi;el.style.zIndex=zi}}
     const off=s.o<.15||(mode==='sfera'&&tz>.08&&!hv);if(off!==s.off){s.off=off;el.style.pointerEvents=off?'none':'';el.tabIndex=off?-1:0}
@@ -862,7 +866,7 @@ function frame(){
     const s=ist[j];s.x=L(s.x,tx,kk);s.y=L(s.y,ty,kk);s.s=L(s.s,ts,kk);s.o=L(s.o,to,ko);s.z=tz;
     const el=icards[j],w=el._w||120,h=el._h||120;
     if(!(s.op===0&&to===0&&s.o<.005)){const tf=`translate3d(${(s.x-w/2).toFixed(1)}px,${(s.y-h/2).toFixed(1)}px,0) scale(${s.s.toFixed(4)})`;if(tf!==s.tf){s.tf=tf;el.style.transform=tf}}
-    {const is=Math.round(Math.min(3,1/s.s)*1000)/1000;if(is!==s.is){s.is=is;const L3=el._lb||(el._lb=[...el.children].filter(x=>/^(co|ro|meta)$/.test(x.className)));for(const x of L3)x.style.transform=`scale(${is})`}
+    {const is=Math.round(Math.min(3,1/s.s)*50)/50;if(is!==s.is){s.is=is;const L3=el._lb||(el._lb=[...el.children].filter(x=>/^(co|ro|meta)$/.test(x.className)));for(const x of L3)x.style.transform=`scale(${is})`}
      const op=Math.round(s.o*100)/100;if(op!==s.op){s.op=op;el.style.opacity=op}
      const zi=hv?1500:Math.round(1000-tz*400);if(zi!==s.zi){s.zi=zi;el.style.zIndex=zi}
      const off=s.o<.15||(tz>.15&&!hv);if(off!==s.off){s.off=off;el.style.pointerEvents=off?'none':'';el.tabIndex=off?-1:0}
