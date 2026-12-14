@@ -1,6 +1,6 @@
 window.SITE={
  "version": 1,
- "updated": "2026-12-12T11:06:12.499Z",
+ "updated": "2026-12-14T15:41:00.842Z",
  "settings": {
   "name": "Gianluca Schiralli",
   "role": "VFX Artist / Designer",
@@ -147,8 +147,9 @@ window.SITE={
    "y": 2026,
    "media": [
     {
-     "type": "embed",
-     "src": "https://www-ccv.adobe.io/v1/player/ccv/C52hrSJrxY5/embed?bgcolor=%23191919&lazyLoading=true&api_key=BehancePro2View",
+     "type": "video",
+     "src": "media/old-fifa-world-cup-hospitality/video.mp4",
+     "poster": "media/old-fifa-world-cup-hospitality/video-poster.jpg",
      "ar": "16/9"
     }
    ],
@@ -194,8 +195,9 @@ window.SITE={
    "y": 2025,
    "media": [
     {
-     "type": "embed",
-     "src": "https://www-ccv.adobe.io/v1/player/ccv/SE6sgjHH55z/embed?bgcolor=%23000000&lazyLoading=true&api_key=BehancePro2View",
+     "type": "video",
+     "src": "media/old-dr-bombay-x-deel/video.mp4",
+     "poster": "media/old-dr-bombay-x-deel/video-poster.jpg",
      "ar": "4/3"
     }
    ],
@@ -654,8 +656,9 @@ window.SITE={
    "y": 2025,
    "media": [
     {
-     "type": "embed",
-     "src": "https://www-ccv.adobe.io/v1/player/ccv/RE4cbXrVN5N/embed?bgcolor=%23191919&lazyLoading=true&api_key=BehancePro2View",
+     "type": "video",
+     "src": "media/old-going-hard-3/video.mp4",
+     "poster": "media/old-going-hard-3/video-poster.jpg",
      "ar": "16/9"
     }
    ],
