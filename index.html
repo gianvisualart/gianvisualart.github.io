@@ -243,6 +243,14 @@ body.insp .ibk{opacity:1;visibility:visible;pointer-events:auto;transform:none;f
 <style>
 #view{position:fixed;z-index:5000;left:0;top:0;width:0;height:0;background:var(--bg);overflow:hidden;display:none;scrollbar-width:thin}
 #view.on{display:block}
+/* apertura e chiusura morbide: mentre il pannello cresce o si richiude si vede la copertina del progetto,
+   che sfuma nel contenuto solo quando il pannello è quasi a posto (e viceversa in chiusura) */
+#vcov{position:absolute;inset:0;z-index:5;background:var(--bg) center/cover no-repeat;pointer-events:none;opacity:1;transition:opacity .22s ease}
+#view.show #vcov{opacity:0;transition:opacity .4s ease .28s}
+#vbody{opacity:0;transition:opacity .16s ease}
+#view.show #vbody{opacity:1;transition:opacity .35s ease .3s}
+#view:not(.show) .vbar{opacity:0}
+@media (prefers-reduced-motion:reduce){#vcov,#vbody{transition:none!important}}
 #view.tr{transition:left .55s cubic-bezier(.7,0,.2,1),top .55s cubic-bezier(.7,0,.2,1),width .55s cubic-bezier(.7,0,.2,1),height .55s cubic-bezier(.7,0,.2,1)}
 #view.full{overflow-y:auto}
 .vbar{position:sticky;top:12px;z-index:3;display:flex;justify-content:flex-end;height:0;padding-right:12px}
@@ -310,7 +318,7 @@ body.insp .ibk{opacity:1;visibility:visible;pointer-events:auto;transform:none;f
 @media(max-width:700px){#vbody{padding:0}.mc{padding:0}.info{padding:18px 16px max(28px,env(safe-area-inset-bottom))}.mnav{padding:10px 16px 0}
   .info dl.ab{grid-template-columns:6.5em minmax(0,1fr);font-size:14px}.info .mt{gap:12px 26px;margin:22px 0 20px}.vnav button{flex:1}}
 </style>
-<div id="view" role="dialog" aria-label="Project" aria-hidden="true">
+<div id="view" role="dialog" aria-label="Project" aria-hidden="true"><div id="vcov"></div>
   <div class="vbar"><button id="close">Close ✕</button></div>
   <div id="vbody"></div>
 </div>
@@ -725,9 +733,10 @@ function openI(j,dir){if(busy||j<0||j>=NI)return;
       icards[OI].style.visibility='';OI=j;icards[j].style.visibility='hidden';fillI(j);
       if(!RM)b.animate([{opacity:0,transform:`translateX(${d*48}px)`},{opacity:1,transform:'none'}],{duration:340,easing:'cubic-bezier(.1,.6,.2,1)'});swapping=false});return}
   setIHov(-1);OI=j;V.classList.add('insp');V.classList.toggle('dock',dockOK());fillI(j);grow(icards[j],dockOK());icards[j].style.visibility='hidden'}
-function grow(el,dk){busy=true;const r=el.getBoundingClientRect();V.classList.remove('tr','full');V.classList.toggle('dock',dk);V.classList.add('on');
+function grow(el,dk){busy=true;const r=el.getBoundingClientRect();V.classList.remove('tr','full','show');
+  {const im=el.querySelector('img'),u=im&&(im.currentSrc||im.src);$('#vcov').style.backgroundImage=u&&im.naturalWidth?`url("${u}")`:'none'}V.classList.toggle('dock',dk);V.classList.add('on');
   V.setAttribute('aria-hidden','false');if(dk)V.removeAttribute('aria-modal');else V.setAttribute('aria-modal','true');
-  place(r);V.offsetWidth;V.classList.add('tr');place(dk?(OI>=0?inspR():dockR()):fullR());
+  place(r);V.offsetWidth;V.classList.add('tr','show');place(dk?(OI>=0?inspR():dockR()):fullR());
   setTimeout(()=>{V.classList.add('full');busy=false;$('#close').focus({preventScroll:true})},MS)}
 function scrollTo(i){scroll=Math.max(0,Math.min(G.maxS||0,G.top+i*G.rowH+G.ch/2-H/2));sv=0}
 function stopMedia(){pfsOff();for(const v of document.querySelectorAll('#vbody video'))v.pause();for(const e of document.querySelectorAll('#vbody .yt-c'))ytPause(e);for(const f of document.querySelectorAll('#vbody iframe'))f.remove()}
@@ -750,7 +759,7 @@ function openP(i,dir,src){if(busy)return;if(mode==='insp'){if(V.classList.contai
     if(c<0){for(let k=0;k<n;k++)if(st[k].z<bz){c=k;bz=st[k].z}setCard(c,i)}}}
   OC=c;open=i;V.classList.toggle('dock',dockOK());fill(i);grow(cards[c],dockOK());cards[c].style.visibility=mode==='lista'?'':'hidden';markSel();setURL(i)}
 function markSel(){const on=open>=0&&mode==='lista';stage.classList.toggle('sel',on);cards.forEach((b,c)=>b.classList.toggle('osel',on&&c===OC));if(on)cards[OC].style.visibility=''}
-function closeV(){if(busy||!V.classList.contains('on'))return;closeLB();busy=true;if(OI<0)setURL(-1);stopMedia();V.classList.remove('full');V.scrollTop=0;
+function closeV(){if(busy||!V.classList.contains('on'))return;closeLB();busy=true;if(OI<0)setURL(-1);stopMedia();V.classList.remove('full','show');V.scrollTop=0;
   const el=OI>=0?icards[OI]:open>=0&&OC>=0?cards[OC]:$('#brand');place(el.getBoundingClientRect());
   setTimeout(()=>{V.classList.remove('on','tr','dock');V.setAttribute('aria-hidden','true');$('#vbody').innerHTML='';
     if(OI>=0){icards[OI].style.visibility='';icards[OI].focus({preventScroll:true})}V.classList.remove('insp');
