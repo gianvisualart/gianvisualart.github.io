@@ -241,10 +241,10 @@ body.insp .ibk{opacity:1;visibility:visible;pointer-events:auto;transform:none;f
 </footer>
 
 <style>
-#view{position:fixed;z-index:5000;left:0;top:0;width:0;height:0;background:var(--bg);overflow:hidden;display:none;border:1px solid var(--line);scrollbar-width:thin}
+#view{position:fixed;z-index:5000;left:0;top:0;width:0;height:0;background:var(--bg);overflow:hidden;display:none;scrollbar-width:thin}
 #view.on{display:block}
 #view.tr{transition:left .55s cubic-bezier(.7,0,.2,1),top .55s cubic-bezier(.7,0,.2,1),width .55s cubic-bezier(.7,0,.2,1),height .55s cubic-bezier(.7,0,.2,1)}
-#view.full{border-color:transparent;overflow-y:auto}
+#view.full{overflow-y:auto}
 .vbar{position:sticky;top:12px;z-index:3;display:flex;justify-content:flex-end;height:0;padding-right:12px}
 .vbar button,.vnav button,.mnav button{min-height:42px;padding:0 16px;border:0;border-radius:999px;background:var(--pill);cursor:pointer;font-size:14px;transition:background .2s}
 .vbar button:hover,.vnav button:hover,.mnav button:hover{background:var(--ink);color:var(--bg)}
