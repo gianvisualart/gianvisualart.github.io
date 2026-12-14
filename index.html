@@ -243,15 +243,13 @@ body.insp .ibk{opacity:1;visibility:visible;pointer-events:auto;transform:none;f
 <style>
 #view{position:fixed;z-index:5000;left:0;top:0;width:0;height:0;background:var(--bg);overflow:hidden;display:none;scrollbar-width:thin}
 #view.on{display:block}
-/* apertura e chiusura morbide: mentre il pannello cresce o si richiude si vede la copertina del progetto,
-   che sfuma nel contenuto solo quando il pannello è quasi a posto (e viceversa in chiusura) */
-#vcov{position:absolute;inset:0;z-index:5;background:var(--bg) center/cover no-repeat;pointer-events:none;opacity:1;transition:opacity .22s ease}
-#view.show #vcov{opacity:0;transition:opacity .4s ease .28s}
-#vbody{opacity:0;transition:opacity .16s ease}
-#view.show #vbody{opacity:1;transition:opacity .35s ease .3s}
-#view:not(.show) .vbar{opacity:0}
-@media (prefers-reduced-motion:reduce){#vcov,#vbody{transition:none!important}}
-#view.tr{transition:left .55s cubic-bezier(.7,0,.2,1),top .55s cubic-bezier(.7,0,.2,1),width .55s cubic-bezier(.7,0,.2,1),height .55s cubic-bezier(.7,0,.2,1)}
+/* il progetto entra da destra come un pannello e esce allo stesso modo: nessun legame con la copertina */
+#vcov{display:none}
+#view{transform:translate3d(104%,0,0);transition:transform .5s cubic-bezier(.22,.8,.2,1)}
+#view.show{transform:none}
+#view:not(.show){transition:transform .38s cubic-bezier(.6,0,.8,.2)}
+@media (prefers-reduced-motion:reduce){#view{transition:none!important}}
+#view.tr.show{transition:transform .5s cubic-bezier(.22,.8,.2,1),left .55s cubic-bezier(.7,0,.2,1),top .55s cubic-bezier(.7,0,.2,1),width .55s cubic-bezier(.7,0,.2,1),height .55s cubic-bezier(.7,0,.2,1)}
 #view.full{overflow-y:auto}
 .vbar{position:sticky;top:12px;z-index:3;display:flex;justify-content:flex-end;height:0;padding-right:12px}
 .vbar button,.vnav button,.mnav button{min-height:42px;padding:0 16px;border:0;border-radius:999px;background:var(--pill);cursor:pointer;font-size:14px;transition:background .2s}
@@ -734,9 +732,9 @@ function openI(j,dir){if(busy||j<0||j>=NI)return;
       if(!RM)b.animate([{opacity:0,transform:`translateX(${d*48}px)`},{opacity:1,transform:'none'}],{duration:340,easing:'cubic-bezier(.1,.6,.2,1)'});swapping=false});return}
   setIHov(-1);OI=j;V.classList.add('insp');V.classList.toggle('dock',dockOK());fillI(j);grow(icards[j],dockOK());icards[j].style.visibility='hidden'}
 function grow(el,dk){busy=true;const r=el.getBoundingClientRect();V.classList.remove('tr','full','show');
-  {const im=el.querySelector('img'),u=im&&(im.currentSrc||im.src);$('#vcov').style.backgroundImage=u&&im.naturalWidth?`url("${u}")`:'none'}V.classList.toggle('dock',dk);V.classList.add('on');
+V.classList.toggle('dock',dk);V.classList.add('on');
   V.setAttribute('aria-hidden','false');if(dk)V.removeAttribute('aria-modal');else V.setAttribute('aria-modal','true');
-  place(r);V.offsetWidth;V.classList.add('tr','show');place(dk?(OI>=0?inspR():dockR()):fullR());
+  place(dk?(OI>=0?inspR():dockR()):fullR());V.offsetWidth;V.classList.add('tr','show');
   setTimeout(()=>{V.classList.add('full');busy=false;$('#close').focus({preventScroll:true})},MS)}
 function scrollTo(i){scroll=Math.max(0,Math.min(G.maxS||0,G.top+i*G.rowH+G.ch/2-H/2));sv=0}
 function stopMedia(){pfsOff();for(const v of document.querySelectorAll('#vbody video'))v.pause();for(const e of document.querySelectorAll('#vbody .yt-c'))ytPause(e);for(const f of document.querySelectorAll('#vbody iframe'))f.remove()}
@@ -760,7 +758,6 @@ function openP(i,dir,src){if(busy)return;if(mode==='insp'){if(V.classList.contai
   OC=c;open=i;V.classList.toggle('dock',dockOK());fill(i);grow(cards[c],dockOK());cards[c].style.visibility=mode==='lista'?'':'hidden';markSel();setURL(i)}
 function markSel(){const on=open>=0&&mode==='lista';stage.classList.toggle('sel',on);cards.forEach((b,c)=>b.classList.toggle('osel',on&&c===OC));if(on)cards[OC].style.visibility=''}
 function closeV(){if(busy||!V.classList.contains('on'))return;closeLB();busy=true;if(OI<0)setURL(-1);stopMedia();V.classList.remove('full','show');V.scrollTop=0;
-  const el=OI>=0?icards[OI]:open>=0&&OC>=0?cards[OC]:$('#brand');place(el.getBoundingClientRect());
   setTimeout(()=>{V.classList.remove('on','tr','dock');V.setAttribute('aria-hidden','true');$('#vbody').innerHTML='';
     if(OI>=0){icards[OI].style.visibility='';icards[OI].focus({preventScroll:true})}V.classList.remove('insp');
     if(open>=0&&OC>=0){cards[OC].style.visibility='';cards[OC].focus({preventScroll:true})}open=-1;OC=-1;OI=-1;busy=false;markSel();if(G.wm)applyMap()},MS)}
