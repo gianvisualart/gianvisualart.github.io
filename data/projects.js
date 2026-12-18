@@ -1,6 +1,6 @@
 window.SITE={
  "version": 1,
- "updated": "2026-12-14T15:41:00.842Z",
+ "updated": "2026-12-18T10:28:23.792Z",
  "settings": {
   "name": "Gianluca Schiralli",
   "role": "VFX Artist / Designer",
@@ -399,10 +399,37 @@ window.SITE={
     }
    ],
    "ig": "https://www.instagram.com/reel/DVdfUZXgcue/",
-   "d": "Official music video for MADEIN’s “PUNG!”. Post production by 815POST; at 63FX I handled lighting and GI.",
+   "d": "Official music video for MADEIN’s “PUNG!”. Post production by 815POST",
    "id": "old-pung",
    "slug": "pung",
-   "h": 159
+   "h": 159,
+   "cover": {
+    "src": "media/old-pung/hf-20261218-102602-dbb20527-2b5d-4eb4-8e-7xys-3840.webp",
+    "w": 3840,
+    "h": 2143,
+    "set": [
+     {
+      "w": 480,
+      "src": "media/old-pung/hf-20261218-102602-dbb20527-2b5d-4eb4-8e-7xys-480.webp"
+     },
+     {
+      "w": 960,
+      "src": "media/old-pung/hf-20261218-102602-dbb20527-2b5d-4eb4-8e-7xys-960.webp"
+     },
+     {
+      "w": 1600,
+      "src": "media/old-pung/hf-20261218-102602-dbb20527-2b5d-4eb4-8e-7xys-1600.webp"
+     },
+     {
+      "w": 2560,
+      "src": "media/old-pung/hf-20261218-102602-dbb20527-2b5d-4eb4-8e-7xys-2560.webp"
+     },
+     {
+      "w": 3840,
+      "src": "media/old-pung/hf-20261218-102602-dbb20527-2b5d-4eb4-8e-7xys-3840.webp"
+     }
+    ]
+   }
   },
   {
    "id": "pewb1n80i",
