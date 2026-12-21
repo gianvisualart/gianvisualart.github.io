@@ -945,11 +945,15 @@ function frame(){
 }
 {const nm=SET.name||'Gianluca Schiralli',rl=SET.role||'';document.title=nm;
   $('#brand').firstChild.textContent=nm;
-  /* macchina da scrivere (senza cursore): Gianluca Schiralli ⇄ GianVisual, cancella fino alla parte in comune e riscrive */
-  if(!RM){const tn=$('#brand').firstChild,NM=[nm,'GianVisual'];let w=0;const sl=ms=>new Promise(r=>setTimeout(r,ms));
-    (async()=>{await sl(7000);for(;;){const a=NM[w],b=NM[w^1];let k=0;while(k<a.length&&k<b.length&&a[k]===b[k])k++;
-      for(let n=a.length;n>k;n--){tn.textContent=a.slice(0,n-1);await sl(38+Math.random()*30)}await sl(260);
-      for(let n=k+1;n<=b.length;n++){tn.textContent=b.slice(0,n);await sl(70+Math.random()*70)}w^=1;await sl(6500)}})()}$('#brand span').textContent=rl;$('#ld h1').textContent=nm;$('#ld p').textContent=rl;
+  /* macchina da scrivere (senza cursore): Gianluca Schiralli ⇄ GianVisual e, sotto, VFX Artist / Designer ⇄ 20 yo, Italy;
+     ognuna cancella fino alla parte in comune e riscrive */
+  if(!RM){const sl=ms=>new Promise(r=>setTimeout(r,ms)),tn=$('#brand').firstChild,rs=$('#brand span');
+    const tw=async(set,a,b)=>{let k=0;while(k<a.length&&k<b.length&&a[k]===b[k])k++;
+      for(let n=a.length;n>k;n--){set(a.slice(0,n-1));await sl(38+Math.random()*30)}await sl(260);
+      for(let n=k+1;n<=b.length;n++){set(b.slice(0,n));await sl(70+Math.random()*70)}};
+    const NM=[nm,'GianVisual'],RL=[rl,'20 yo, Italy'];let w=0;
+    (async()=>{await sl(7000);for(;;){await Promise.all([tw(t=>tn.textContent=t,NM[w],NM[w^1]),sl(350).then(()=>tw(t=>rs.textContent=t||'\u00a0',RL[w],RL[w^1]))]);w^=1;await sl(6500)}})()}
+  $('#brand span').textContent=rl;$('#ld h1').textContent=nm;$('#ld p').textContent=rl;
   const ig=$('#ig');if(SET.instagram&&/^https?:\/\//.test(SET.instagram))ig.href=SET.instagram;else ig.hidden=true;
   const ml=document.querySelector('header a[href^="mailto:"]');if(SET.email){ml.href='mailto:'+SET.email;ml.setAttribute('aria-label','Email '+SET.email);ml.querySelector('.tx').textContent=SET.email}else ml.hidden=true;
   if(!N){const e=document.createElement('p');e.textContent='No projects yet.';e.style.cssText='position:fixed;left:0;right:0;top:50%;text-align:center;margin:20px 0 0;color:var(--dim);font:13px var(--mono);z-index:10';document.body.appendChild(e)}
