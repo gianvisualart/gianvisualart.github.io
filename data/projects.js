@@ -1,6 +1,6 @@
 window.SITE={
  "version": 1,
- "updated": "2026-12-21T08:18:23.369Z",
+ "updated": "2026-12-21T08:18:51.384Z",
  "settings": {
   "name": "Gianluca Schiralli",
   "role": "VFX Artist / Designer",
@@ -237,8 +237,8 @@ window.SITE={
   {
    "t": "Kai Cenat x NBA",
    "c": "Kai Cenat",
-   "k": "Music Video",
-   "ru": "Graffiti Design",
+   "k": "Spot",
+   "ru": "Graphic Design",
    "s": "Shortcut Creatives",
    "y": 2024,
    "media": [
