@@ -135,11 +135,11 @@ A Boombox Tale is not about nostalgia, but about observation. It explores what h
 - Link: https://gianvisual.com/#homerun
 - Client: Nowz
 - Type: Music Video
-- Role: Lighting
+- Role: CGI
 - Studio: 63FX
 - Year: 2025
 
-Official music video for Nowz’s “HomeRUN”. Lighting, within the 3D team led by 6iod3.
+Official music video for Nowz’s “HomeRUN”.
 
 Media: https://www.youtube.com/watch?v=7f8P8eg7Olw
 
