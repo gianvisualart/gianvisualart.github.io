@@ -1,6 +1,6 @@
 window.SITE={
  "version": 1,
- "updated": "2026-12-21T08:24:33.259Z",
+ "updated": "2026-12-21T08:28:14.423Z",
  "settings": {
   "name": "Gianluca Schiralli",
   "role": "VFX Artist / Designer",
@@ -734,6 +734,28 @@ window.SITE={
   }
  ],
  "inspirations": [
+  {
+   "id": "iexm0iiur",
+   "t": "The Karate Kid",
+   "k": "Film",
+   "y": 1984,
+   "a": "John G. Avildsen",
+   "img": {
+    "src": "media/insp/iexm0iiur/karate-qk1x-800.webp",
+    "w": 800,
+    "h": 1200,
+    "set": [
+     {
+      "w": 480,
+      "src": "media/insp/iexm0iiur/karate-qk1x-480.webp"
+     },
+     {
+      "w": 800,
+      "src": "media/insp/iexm0iiur/karate-qk1x-800.webp"
+     }
+    ]
+   }
+  },
   {
    "id": "ik6mtmsik",
    "t": "Da cosa nasce cosa",
