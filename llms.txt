@@ -55,7 +55,7 @@ Media: https://www.instagram.com/p/DYwwchHsWxj/
 - Link: https://gianvisual.com/#dr-bombay-x-deel
 - Client: Deel
 - Type: Commercial
-- Role: Lead CG
+- Role: CGI
 - Studio: 63FX
 - Year: 2025
 
