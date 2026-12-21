@@ -111,7 +111,7 @@ Media: https://www.youtube.com/watch?v=pzvhHsEqMzo , https://www.instagram.com/p
 - Link: https://gianvisual.com/#pung
 - Client: MADEIN
 - Type: Music Video
-- Role: CG Lighting
+- Role: CGI
 - Studio: 63FX
 - Year: 2025
 
