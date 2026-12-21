@@ -1,6 +1,6 @@
 window.SITE={
  "version": 1,
- "updated": "2026-12-21T08:17:59.285Z",
+ "updated": "2026-12-21T08:18:23.369Z",
  "settings": {
   "name": "Gianluca Schiralli",
   "role": "VFX Artist / Designer",
@@ -190,7 +190,7 @@ window.SITE={
    "t": "Dr. Bombay x Deel",
    "c": "Deel",
    "k": "Commercial",
-   "ru": "Lead CG",
+   "ru": "CGI",
    "s": "63FX",
    "y": 2025,
    "media": [
