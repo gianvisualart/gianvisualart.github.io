@@ -1,6 +1,6 @@
 window.SITE={
  "version": 1,
- "updated": "2026-12-21T08:18:51.384Z",
+ "updated": "2026-12-21T08:19:25.767Z",
  "settings": {
   "name": "Gianluca Schiralli",
   "role": "VFX Artist / Designer",
@@ -608,7 +608,7 @@ window.SITE={
    "t": "HomeRUN",
    "c": "Nowz",
    "k": "Music Video",
-   "ru": "Lighting",
+   "ru": "CGI",
    "s": "63FX",
    "y": 2025,
    "media": [
@@ -617,7 +617,7 @@ window.SITE={
      "id": "7f8P8eg7Olw"
     }
    ],
-   "d": "Official music video for Nowz’s “HomeRUN”. Lighting, within the 3D team led by 6iod3.",
+   "d": "Official music video for Nowz’s “HomeRUN”.",
    "id": "old-homerun",
    "slug": "homerun",
    "h": 212
