@@ -122,6 +122,7 @@ Media: https://www.youtube.com/watch?v=aer_X9NmhTc , https://www.instagram.com/r
 ### A BoomBox Tale
 - Link: https://gianvisual.com/#a-boombox-tale
 - Type: Personal Project
+- Role: CGI, Graphic Design
 - Year: 2026
 
 A Boombox Tale is a visual project born from the desire to freeze a culture before it disappeared. What started as a simple object becomes a narrative device: the boombox as a symbol of a time when music lived in the streets, not on screens.
