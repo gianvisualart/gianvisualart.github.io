@@ -1,6 +1,6 @@
 window.SITE={
  "version": 1,
- "updated": "2026-12-18T10:28:23.792Z",
+ "updated": "2026-12-21T08:17:59.285Z",
  "settings": {
   "name": "Gianluca Schiralli",
   "role": "VFX Artist / Designer",
@@ -601,7 +601,8 @@ window.SITE={
      ]
     }
    ],
-   "d": "A Boombox Tale is a visual project born from the desire to freeze a culture before it disappeared. What started as a simple object becomes a narrative device: the boombox as a symbol of a time when music lived in the streets, not on screens.\n\nThrough 3D environments, the project retraces the journey of hip hop from its raw, urban origins to its transformation into a curated, institutionalized artifact.\n\nA Boombox Tale is not about nostalgia, but about observation. It explores what happens when something alive is removed from its context and placed under a different light — where sound becomes silence, and culture becomes display."
+   "d": "A Boombox Tale is a visual project born from the desire to freeze a culture before it disappeared. What started as a simple object becomes a narrative device: the boombox as a symbol of a time when music lived in the streets, not on screens.\n\nThrough 3D environments, the project retraces the journey of hip hop from its raw, urban origins to its transformation into a curated, institutionalized artifact.\n\nA Boombox Tale is not about nostalgia, but about observation. It explores what happens when something alive is removed from its context and placed under a different light — where sound becomes silence, and culture becomes display.",
+   "ru": "CGI, Graphic Design"
   },
   {
    "t": "HomeRUN",
