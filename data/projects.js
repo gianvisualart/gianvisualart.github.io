@@ -1,6 +1,6 @@
 window.SITE={
  "version": 1,
- "updated": "2026-12-21T08:22:50.998Z",
+ "updated": "2026-12-21T08:24:33.259Z",
  "settings": {
   "name": "Gianluca Schiralli",
   "role": "VFX Artist / Designer",
@@ -734,6 +734,28 @@ window.SITE={
   }
  ],
  "inspirations": [
+  {
+   "id": "ik6mtmsik",
+   "t": "Da cosa nasce cosa",
+   "k": "Book",
+   "a": "Bruno Munari",
+   "y": 1981,
+   "img": {
+    "src": "media/insp/ik6mtmsik/9788858128770-d0hu-800.webp",
+    "w": 800,
+    "h": 1200,
+    "set": [
+     {
+      "w": 480,
+      "src": "media/insp/ik6mtmsik/9788858128770-d0hu-480.webp"
+     },
+     {
+      "w": 800,
+      "src": "media/insp/ik6mtmsik/9788858128770-d0hu-800.webp"
+     }
+    ]
+   }
+  },
   {
    "id": "izat9s24b",
    "t": "Bloodborne",
