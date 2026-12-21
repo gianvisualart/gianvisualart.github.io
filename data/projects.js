@@ -1,6 +1,6 @@
 window.SITE={
  "version": 1,
- "updated": "2026-12-21T08:19:57.784Z",
+ "updated": "2026-12-21T08:20:28.817Z",
  "settings": {
   "name": "Gianluca Schiralli",
   "role": "VFX Artist / Designer",
@@ -718,7 +718,7 @@ window.SITE={
    "t": "PLUH",
    "c": "Shiva",
    "k": "Music Video",
-   "ru": "Title Design",
+   "ru": "Graphic Design",
    "s": "Shortcut Creatives",
    "y": 2024,
    "media": [
