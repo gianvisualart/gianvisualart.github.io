@@ -1,6 +1,6 @@
 window.SITE={
  "version": 1,
- "updated": "2026-12-21T08:20:28.817Z",
+ "updated": "2026-12-21T08:22:50.998Z",
  "settings": {
   "name": "Gianluca Schiralli",
   "role": "VFX Artist / Designer",
@@ -815,13 +815,17 @@ window.SITE={
    "a": "Daniel Keyes",
    "y": 1966,
    "img": {
-    "src": "media/insp/iqhffbnz4/flowers-for-algernon-tv8g-cnui-276.webp",
-    "w": 276,
-    "h": 500,
+    "src": "media/insp/iqhffbnz4/nzo-6wkk-600.webp",
+    "w": 600,
+    "h": 922,
     "set": [
      {
-      "w": 276,
-      "src": "media/insp/iqhffbnz4/flowers-for-algernon-tv8g-cnui-276.webp"
+      "w": 480,
+      "src": "media/insp/iqhffbnz4/nzo-6wkk-480.webp"
+     },
+     {
+      "w": 600,
+      "src": "media/insp/iqhffbnz4/nzo-6wkk-600.webp"
      }
     ]
    }
