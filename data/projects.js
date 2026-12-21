@@ -1,6 +1,6 @@
 window.SITE={
  "version": 1,
- "updated": "2026-12-21T08:19:25.767Z",
+ "updated": "2026-12-21T08:19:57.784Z",
  "settings": {
   "name": "Gianluca Schiralli",
   "role": "VFX Artist / Designer",
@@ -389,7 +389,7 @@ window.SITE={
    "t": "PUNG!",
    "c": "MADEIN",
    "k": "Music Video",
-   "ru": "CG Lighting",
+   "ru": "CGI",
    "s": "63FX",
    "y": 2025,
    "media": [
